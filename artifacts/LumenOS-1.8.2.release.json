@@ -1,0 +1,37 @@
+{
+  "name": "LumenOS-1.8.2.apk",
+  "version": "1.8.2",
+  "versionCode": "20",
+  "bytes": 3097091,
+  "sha256": "1d2abf80f2c8a52f0174b22eee43a49163cbcc13dfb0f85468280b287362dc25",
+  "signerDn": "CN=Lumen OS, O=Lumen, C=PT",
+  "signerSha256": "83950a41a693671569b7498912da17a3a964dd82ec98ac247710d460d538c962",
+  "homeActivity": "os.lumen.cover.MainScreenActivity",
+  "bundledJsSha256": "9a7ca75013cb43b1caae12442caed5752051f64703ed654af881a429cc082d86",
+  "builtAt": "2026-11-12T02:21:19Z",
+  "gates": [
+    "typecheck",
+    "capability-coverage",
+    "design-contract",
+    "theme-contract",
+    "platform-contract",
+    "import-fixture",
+    "surface-diagnostics-docs",
+    "native-jvm-tests",
+    "manifest-home",
+    "signature",
+    "bundle-parity",
+    "strings",
+    "reproducible-build",
+    "docs-metadata",
+    "handoff-bundle"
+  ],
+  "liveVerification": {
+    "verifiedAt": "2026-11-12T03:35:27Z",
+    "publicationGate": "pass",
+    "browserSmoke": "pass",
+    "negativeFramingProbe": "pass",
+    "production": "https://site-727d5a46481c4912a1be087e382585ef.freebuff.page",
+    "preview": "https://site-41bd93530c734b86a6c3feab6bae60d6.freebuff.page"
+  }
+}

@@ -1,0 +1,466 @@
+{
+  "v": 2,
+  "surface": "main",
+  "screens": {
+    "home": {
+      "background": {
+        "color": "#0B0C11"
+      },
+      "layers": [
+        {
+          "id": "tile-0",
+          "nodeId": "home/tile/0",
+          "kind": "shape",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 0,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "badge"
+          }
+        },
+        {
+          "id": "tile-1",
+          "nodeId": "home/tile/1",
+          "kind": "shape",
+          "rect": {
+            "x": 25,
+            "y": 0,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 1,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "rect"
+          }
+        },
+        {
+          "id": "tile-2",
+          "nodeId": "home/tile/2",
+          "kind": "shape",
+          "rect": {
+            "x": 50,
+            "y": 0,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 2,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "rect"
+          }
+        },
+        {
+          "id": "tile-3",
+          "nodeId": "home/tile/3",
+          "kind": "shape",
+          "rect": {
+            "x": 75,
+            "y": 0,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 3,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "badge"
+          }
+        },
+        {
+          "id": "tile-4",
+          "nodeId": "home/tile/4",
+          "kind": "shape",
+          "rect": {
+            "x": 0,
+            "y": 24,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 4,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "rect"
+          }
+        },
+        {
+          "id": "tile-5",
+          "nodeId": "home/tile/5",
+          "kind": "shape",
+          "rect": {
+            "x": 25,
+            "y": 24,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 5,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "rect"
+          }
+        },
+        {
+          "id": "tile-6",
+          "nodeId": "home/tile/6",
+          "kind": "shape",
+          "rect": {
+            "x": 50,
+            "y": 24,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 6,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "badge"
+          }
+        },
+        {
+          "id": "tile-7",
+          "nodeId": "home/tile/7",
+          "kind": "shape",
+          "rect": {
+            "x": 75,
+            "y": 24,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 7,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "rect"
+          }
+        },
+        {
+          "id": "tile-8",
+          "nodeId": "home/tile/8",
+          "kind": "shape",
+          "rect": {
+            "x": 0,
+            "y": 48,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 8,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "rect"
+          }
+        },
+        {
+          "id": "tile-9",
+          "nodeId": "home/tile/9",
+          "kind": "shape",
+          "rect": {
+            "x": 25,
+            "y": 48,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 9,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "badge"
+          }
+        },
+        {
+          "id": "tile-10",
+          "nodeId": "home/tile/10",
+          "kind": "shape",
+          "rect": {
+            "x": 50,
+            "y": 48,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 10,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "rect"
+          }
+        },
+        {
+          "id": "tile-11",
+          "nodeId": "home/tile/11",
+          "kind": "shape",
+          "rect": {
+            "x": 75,
+            "y": 48,
+            "w": 22,
+            "h": 20
+          },
+          "rotation": 0,
+          "scale": {
+            "x": 1,
+            "y": 1
+          },
+          "skew": {
+            "x": 0,
+            "y": 0
+          },
+          "opacity": 1,
+          "blend": "normal",
+          "z": 11,
+          "anchor": {
+            "x": "center",
+            "y": "top"
+          },
+          "constraints": {},
+          "props": {
+            "kind": "shape",
+            "shape": "rect"
+          }
+        }
+      ]
+    },
+    "lock": {
+      "background": {
+        "color": "#0B0C11"
+      },
+      "layers": []
+    },
+    "shade": {
+      "background": {
+        "color": "#0B0C11"
+      },
+      "layers": []
+    },
+    "drawer": {
+      "background": {
+        "color": "#0B0C11"
+      },
+      "layers": []
+    },
+    "recents": {
+      "background": {
+        "color": "#0B0C11"
+      },
+      "layers": []
+    },
+    "split": {
+      "background": {
+        "color": "#0B0C11"
+      },
+      "layers": []
+    },
+    "folder": {
+      "background": {
+        "color": "#0B0C11"
+      },
+      "layers": []
+    },
+    "search": {
+      "background": {
+        "color": "#0B0C11"
+      },
+      "layers": []
+    },
+    "quick": {
+      "background": {
+        "color": "#0B0C11"
+      },
+      "layers": []
+    }
+  },
+  "grid": {
+    "cols": 16,
+    "rows": 32,
+    "gutter": 4,
+    "margin": 12,
+    "baseline": 4,
+    "snap": "baseline",
+    "visible": true
+  },
+  "pageGrid": {},
+  "stacks": [],
+  "artDirection": {
+    "recipe": "blank",
+    "negativeSpace": "medium",
+    "symmetry": "asymmetric"
+  },
+  "safeArea": {
+    "top": 0,
+    "bottom": 0,
+    "sides": 0
+  }
+}

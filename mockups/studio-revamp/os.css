@@ -1,0 +1,488 @@
+/* Material Symbols Rounded, self-hosted, subset to the glyphs in use.
+ * Apache-2.0 (fonts/MATERIAL-SYMBOLS-LICENSE.txt). The FILL axis is the point:
+ * the same family renders outline at FILL 0 and solid at FILL 1, so a selected
+ * control is one glyph at two fill values rather than two separate icons. */
+@font-face {
+  font-family: "Material Symbols Rounded";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url("./assets/fonts/material-symbols-subset.woff2") format("woff2");
+}
+
+.ms {
+  font-family: "Material Symbols Rounded", system-ui, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: nowrap;
+  direction: ltr;
+  display: inline-block;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: "FILL" var(--ms-fill, 0), "wght" 400, "opsz" 24;
+}
+.ms[data-fill="1"], .ms.is-filled { --ms-fill: 1; }
+
+/* Material Symbols in the phone's own controls. The active appearance option
+ * is the filled form of the same glyph family. */
+.artboard[data-surface] .segmented button .ms {
+  font-size: var(--md-sys-typescale-title-medium-size);
+  margin-right: calc(6px * var(--md-canvas-scale));
+}
+.artboard[data-surface] .segmented button.is-active .ms { --ms-fill: 1; }
+
+/* Lawnicons (Apache-2.0) supply the app glyphs. They are masks, so the plate
+ * colour still comes from the tint class, and no raster is needed. */
+.artboard[data-surface] .app-icon[data-lawn] {
+  position: relative;
+}
+.artboard[data-surface] .app-icon[data-lawn] > svg { visibility: hidden; }
+.artboard[data-surface] .app-icon[data-lawn]::after {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  background-color: rgba(255, 255, 255, .95);
+  -webkit-mask: var(--lawn) center / contain no-repeat;
+  mask: var(--lawn) center / contain no-repeat;
+}
+.artboard[data-surface] .app-icon[data-lawn="weather"] { --lawn: url("./assets/lawnicons/weather.svg"); }
+.artboard[data-surface] .app-icon[data-lawn="notes"] { --lawn: url("./assets/lawnicons/note.svg"); }
+.artboard[data-surface] .app-icon[data-lawn="clock"] { --lawn: url("./assets/lawnicons/calendar.svg"); }
+
+/* OS layer: the phone behaviours that a design system cannot supply.
+ *
+ * Loaded after surface.css so it can override the artboard without touching the
+ * studio chrome. Everything is scoped to .artboard[data-surface] so the
+ * per-surface rules in surface.css (0,3,0) are matched and beaten by cascade
+ * order rather than by !important.
+ */
+
+.artboard[data-surface] {
+  /* Motion: the two easing variables every transition in the mockup reads. */
+  --ease: var(--md-sys-motion-expressive-default-spatial-curve);
+  --ease-editorial: var(--md-sys-motion-expressive-fast-spatial-curve);
+  /* Keyboard inset, published by os.js from visualViewport. */
+  --kb-inset: 0px;
+}
+
+/* ---- type, at true device scale ---------------------------------------
+ * 948 canvas px == 411 device px, so one sp is --md-canvas-scale canvas px.
+ * These replace the hand-picked 16–23 px values that made the phone read as a
+ * scaled-down web page. Display numerals keep their size; body and label text
+ * roughly double.
+ */
+.artboard[data-surface] .date-line {
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.5;
+  letter-spacing: .06em;
+}
+.artboard[data-surface] .masthead h1 {
+  font-size: var(--md-sys-typescale-display-medium-size);
+  line-height: 1.2;
+  letter-spacing: -.015em;
+}
+.artboard[data-surface] .masthead p {
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.5;
+  letter-spacing: 0;
+  max-width: 34ch;
+}
+.artboard[data-surface] .widget-top,
+.artboard[data-surface] .weather-place,
+.artboard[data-surface] .weather-card small,
+.artboard[data-surface] .weather-foot,
+.artboard[data-surface] .weather-retry {
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 1.45;
+}
+.artboard[data-surface] .weather-card strong {
+  font-size: var(--md-sys-typescale-display-medium-size);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.artboard[data-surface] .app > span:last-child {
+  font-size: var(--md-sys-typescale-body-small-size);
+  letter-spacing: .01em;
+}
+.artboard[data-surface] .native-empty strong {
+  font-size: var(--md-sys-typescale-title-medium-size);
+  line-height: 1.5;
+}
+.artboard[data-surface] .native-empty p {
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 1.5;
+}
+.artboard[data-surface] .shade-head span,
+.artboard[data-surface] .shade-label {
+  font-size: var(--md-sys-typescale-body-small-size);
+  letter-spacing: .1em;
+}
+.artboard[data-surface] .shade-head em {
+  font-size: var(--md-sys-typescale-label-small-size);
+}
+.artboard[data-surface] .shade-switch {
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+.artboard[data-surface] .shade-native p {
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 1.5;
+}
+.artboard[data-surface] .shade-controls .segmented button {
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+/* The inner panel is 2.28× taller, so the same dp is the same canvas px. These
+ * neutralise surface.css's bespoke inner-screen sizes, which were compensating
+ * for the old too-small scale. */
+.artboard[data-surface="inner"] .masthead p,
+.artboard[data-surface="inner"] .weather-card small,
+.artboard[data-surface="inner"] .shade-native p {
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+.artboard[data-surface="inner"] .app > span:last-child,
+.artboard[data-surface="inner"] .shade-label {
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+.artboard[data-surface="inner"] .shade-switch {
+  font-size: var(--md-sys-typescale-body-medium-size);
+}
+
+/* ---- tonal surfaces, not borders --------------------------------------
+ * M3 separates with surface-container roles and tinted elevation. Every 1px
+ * border and drop shadow inside the phone is removed here; depth comes from a
+ * translucent surface layer over the wallpaper, which is what a real shell does
+ * with blur.
+ */
+.artboard[data-surface] .weather-card,
+.artboard[data-surface] .dock,
+.artboard[data-surface] .native-empty,
+.artboard[data-surface] .shade-card {
+  border: 0;
+  box-shadow: none;
+  background: rgba(255, 255, 255, .08);
+  backdrop-filter: blur(22px) saturate(1.25);
+  -webkit-backdrop-filter: blur(22px) saturate(1.25);
+}
+.artboard.mode-light[data-surface] .weather-card,
+.artboard.mode-light[data-surface] .dock,
+.artboard.mode-light[data-surface] .native-empty,
+.artboard.mode-light[data-surface] .shade-card {
+  border: 0;
+  box-shadow: none;
+  background: rgba(255, 255, 255, .62);
+}
+.artboard[data-surface] .app-icon {
+  box-shadow: none;
+  border-radius: 28%;
+  transition: transform var(--md-sys-motion-expressive-fast-spatial);
+}
+
+/* Measured at 70 × 18.6 dp, the location button was the one control under the
+ * 44 dp minimum. It becomes a pill with a full touch target. */
+.artboard[data-surface] .weather-place {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--md-sys-touch-target);
+  padding: 0 calc(12px * var(--md-canvas-scale));
+  border-radius: var(--md-sys-shape-full);
+}
+
+/* The dock icons measured 39.9 dp square. A launcher's dock is the most-used
+ * row on the phone, so it gets the full target. */
+.artboard[data-surface] .dock-app {
+  min-width: var(--md-sys-touch-target);
+  min-height: var(--md-sys-touch-target);
+}
+
+/* The gesture bar needs 48dp of clear space; the dock sat inside it. Lift the
+ * dock by 47 design px so the bar passes below the icons, not through them. */
+.artboard[data-surface] .dock {
+  bottom: 91px;
+}
+
+/* Safe areas: on a real phone with a notch or a gesture bar the shell must keep
+ * its own chrome clear of the insets. The artboard models the phone, but the
+ * studio around it also runs inside one. */
+.app-shell,
+.stage {
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+}
+
+/* An em dash for an unknown temperature should not shout at display size. */
+.artboard[data-surface] .weather-card[data-state="idle"] strong {
+  font-size: var(--md-sys-typescale-headline-medium-size);
+  color: rgba(255, 255, 255, .38);
+}
+.artboard.mode-light .weather-card[data-state="idle"] strong {
+  color: rgba(20, 21, 19, .38);
+}
+.artboard.mode-light[data-surface] .app-icon {
+  box-shadow: none;
+}
+
+/* ---- shade drag -------------------------------------------------------- */
+/* The panel tracks the pointer through the whole gesture: the transform and the
+ * scrim opacity are both derived from one 0..1 value, so there is no state where
+ * the artwork and the hit area disagree. */
+.artboard[data-surface] .screen-shade .shade-layout {
+  transform: translate3d(0, calc((1 - var(--shade-progress, 1)) * 42%), 0);
+  opacity: calc(0.35 + 0.65 * var(--shade-progress, 1));
+  transition: transform var(--md-sys-motion-expressive-default-spatial), opacity var(--md-sys-motion-expressive-fast-effects);
+}
+.artboard[data-surface] .screen-shade .shade-scrim {
+  opacity: var(--shade-progress, 1);
+  transition: opacity var(--md-sys-motion-expressive-default-effects);
+}
+.artboard[data-surface] .screen-shade.is-dragging .shade-layout,
+.artboard[data-surface] .screen-shade.is-dragging .shade-scrim {
+  transition: none;
+}
+
+/* ---- gesture bar ------------------------------------------------------- */
+/* Guides and the selection box belong to the editor. They are noise once the
+ * OS surface is in front of the phone. */
+.artboard[data-os="app"] .overlay,
+.artboard[data-os="recents"] .overlay,
+.artboard[data-os="app"] #selection,
+.artboard[data-os="recents"] #selection {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.os-home {
+  position: absolute;
+  left: 50%;
+  bottom: calc(6px * var(--md-canvas-scale));
+  transform: translateX(-50%);
+  width: calc(140px * var(--md-canvas-scale));
+  height: var(--md-sys-touch-target);
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  z-index: 24;
+  cursor: pointer;
+  color: inherit;
+}
+.os-home::after {
+  content: "";
+  width: calc(108px * var(--md-canvas-scale));
+  height: calc(4px * var(--md-canvas-scale));
+  border-radius: var(--md-sys-shape-full);
+  background: rgba(255, 255, 255, .55);
+  transition: width var(--md-sys-motion-expressive-fast-spatial), background var(--md-sys-motion-expressive-fast-effects);
+}
+.artboard.mode-light .os-home::after { background: rgba(20, 21, 19, .42); }
+.os-home:hover::after { width: calc(128px * var(--md-canvas-scale)); }
+.os-home:focus-visible { outline: none; }
+.os-home:focus-visible::after {
+  box-shadow: 0 0 0 calc(3px * var(--md-canvas-scale)) var(--signal);
+}
+
+/* ---- the app surface --------------------------------------------------- */
+.os-app {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  display: none;
+  flex-direction: column;
+  padding: calc(56px * var(--md-canvas-scale)) calc(24px * var(--md-canvas-scale));
+  padding-bottom: calc(var(--kb-inset, 0px) + 48px * var(--md-canvas-scale));
+  background: rgba(12, 14, 20, .82);
+  backdrop-filter: blur(28px) saturate(1.2);
+  -webkit-backdrop-filter: blur(28px) saturate(1.2);
+  color: rgba(255, 255, 255, .9);
+  view-transition-name: os-app;
+}
+.artboard.mode-light .os-app {
+  background: rgba(247, 243, 234, .9);
+  color: #141513;
+}
+.artboard[data-os="app"] .os-app { display: flex; }
+
+.os-app-bar {
+  display: flex;
+  align-items: center;
+  gap: calc(12px * var(--md-canvas-scale));
+  min-height: var(--md-sys-touch-target);
+}
+.os-app-back {
+  width: var(--md-sys-touch-target);
+  height: var(--md-sys-touch-target);
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: var(--md-sys-shape-full);
+  background: rgba(255, 255, 255, .1);
+  color: inherit;
+  cursor: pointer;
+}
+.os-app-back .glyph { width: calc(20px * var(--md-canvas-scale)); height: calc(20px * var(--md-canvas-scale)); }
+.os-app-title {
+  font-size: var(--md-sys-typescale-title-large-size);
+  line-height: 1.2;
+  font-weight: 500;
+}
+.os-app-body {
+  white-space: pre-line;
+  margin-top: calc(28px * var(--md-canvas-scale));
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .68);
+  max-width: 34ch;
+}
+.artboard.mode-light .os-app-body { color: rgba(20, 21, 19, .68); }
+.os-app-value {
+  display: block;
+  font-size: var(--md-sys-typescale-display-medium-size);
+  line-height: 1.2;
+  color: rgba(255, 255, 255, .94);
+  margin-bottom: calc(10px * var(--md-canvas-scale));
+}
+.artboard.mode-light .os-app-value { color: #141513; }
+
+/* ---- recents ----------------------------------------------------------- */
+.os-recents {
+  position: absolute;
+  inset: 0;
+  z-index: 31;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: calc(14px * var(--md-canvas-scale));
+  padding: calc(24px * var(--md-canvas-scale)) calc(24px * var(--md-canvas-scale))
+    calc(48px * var(--md-canvas-scale));
+  background: rgba(8, 10, 14, .58);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.artboard[data-os="recents"] .os-recents { display: flex; }
+.os-recents-head {
+  font-size: var(--md-sys-typescale-body-small-size);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .5);
+}
+.os-recents-list {
+  display: flex;
+  gap: calc(14px * var(--md-canvas-scale));
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: calc(6px * var(--md-canvas-scale));
+  scrollbar-width: none;
+}
+.os-recents-list::-webkit-scrollbar { display: none; }
+.os-recents-empty {
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .55);
+  padding: calc(18px * var(--md-canvas-scale)) 0;
+}
+.os-recent {
+  gap: calc(10px * var(--md-canvas-scale));
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  width: calc(232px * var(--md-canvas-scale));
+  min-height: calc(300px * var(--md-canvas-scale));
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(16px * var(--md-canvas-scale));
+  border: 0;
+  border-radius: var(--md-sys-shape-xl);
+  background: rgba(255, 255, 255, .1);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: pan-y;
+  transition: transform var(--md-sys-motion-expressive-fast-spatial);
+}
+.os-recent:active { transform: scale(.98); }
+.os-recent { touch-action: pan-y; }
+.os-recent-close, .os-recent-icon { touch-action: manipulation; }
+.os-recent[data-dismissed="true"] { transform: translateY(120%) scale(.9); opacity: 0; }
+.os-recents-launch {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(8px * var(--md-canvas-scale));
+  padding-top: calc(8px * var(--md-canvas-scale));
+}
+.os-launch {
+  min-height: var(--md-sys-touch-target);
+  min-width: var(--md-sys-touch-target);
+  padding: 0 calc(18px * var(--md-canvas-scale));
+  border: 0;
+  border-radius: var(--md-sys-shape-full);
+  background: rgba(255, 255, 255, .14);
+  color: rgba(255, 255, 255, .9);
+  font: inherit;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  cursor: pointer;
+  transition: transform var(--md-sys-motion-expressive-fast-spatial), background var(--md-sys-motion-expressive-fast-effects);
+}
+.os-launch:hover { background: rgba(255, 255, 255, .2); }
+.os-launch:active { transform: scale(.97); }
+.os-recent-icon {
+  width: calc(44px * var(--md-canvas-scale));
+  height: calc(44px * var(--md-canvas-scale));
+  display: grid;
+  place-items: center;
+  border-radius: var(--md-sys-shape-md);
+  background: rgba(255, 255, 255, .12);
+  color: rgba(255, 255, 255, .85);
+}
+.os-recent-icon .glyph {
+  width: calc(22px * var(--md-canvas-scale));
+  height: calc(22px * var(--md-canvas-scale));
+}
+.os-recent-name {
+  display: block;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: 1.4;
+  font-weight: 500;
+}
+.os-recent-note {
+  display: block;
+  margin-top: calc(4px * var(--md-canvas-scale));
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 1.45;
+  color: rgba(255, 255, 255, .6);
+}
+.os-recent-close {
+  align-self: flex-end;
+  width: calc(32px * var(--md-canvas-scale));
+  height: calc(32px * var(--md-canvas-scale));
+  border: 0;
+  border-radius: var(--md-sys-shape-full);
+  background: rgba(255, 255, 255, .14);
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.os-recent-close .glyph { width: calc(14px * var(--md-canvas-scale)); height: calc(14px * var(--md-canvas-scale)); }
+
+/* ---- view transitions -------------------------------------------------- */
+::view-transition-old(os-app),
+::view-transition-new(os-app) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+}
+::view-transition-group(os-app) {
+  animation-duration: 350ms;
+  animation-timing-function: cubic-bezier(0.42, 1.67, 0.21, 0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .artboard[data-surface] { --ease: linear; --ease-editorial: linear; }
+  ::view-transition-old(os-app),
+  ::view-transition-new(os-app),
+  ::view-transition-group(os-app) { animation-duration: 1ms; }
+  .os-recent { transition: none; }
+}

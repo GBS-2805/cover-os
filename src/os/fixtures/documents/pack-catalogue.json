@@ -1,0 +1,326 @@
+{
+  "kind": "lumen.pack",
+  "v": 1,
+  "id": "catalogue",
+  "name": "Catalogue",
+  "version": "1.0.0",
+  "documents": {
+    "layout": {
+      "v": 2,
+      "surface": "cover",
+      "screens": {
+        "home": {
+          "background": {
+            "color": "#0B0C11"
+          },
+          "layers": [
+            {
+              "id": "masthead",
+              "nodeId": "home/masthead",
+              "kind": "text",
+              "rect": {
+                "x": 6,
+                "y": 10,
+                "w": 64,
+                "h": 12
+              },
+              "rotation": 0,
+              "scale": {
+                "x": 1,
+                "y": 1
+              },
+              "skew": {
+                "x": 0,
+                "y": 0
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "z": 5,
+              "anchor": {
+                "x": "center",
+                "y": "top"
+              },
+              "constraints": {},
+              "props": {
+                "kind": "text",
+                "text": "Lumen",
+                "role": "display",
+                "align": "left"
+              }
+            },
+            {
+              "id": "rule",
+              "nodeId": "home/rule",
+              "kind": "shape",
+              "rect": {
+                "x": 6,
+                "y": 24,
+                "w": 30,
+                "h": 1
+              },
+              "rotation": 0,
+              "scale": {
+                "x": 1,
+                "y": 1
+              },
+              "skew": {
+                "x": 0,
+                "y": 0
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "z": 6,
+              "anchor": {
+                "x": "center",
+                "y": "top"
+              },
+              "constraints": {},
+              "props": {
+                "kind": "shape",
+                "shape": "rule"
+              }
+            },
+            {
+              "id": "today-widget",
+              "nodeId": "home/today-widget",
+              "kind": "widget",
+              "rect": {
+                "x": 52,
+                "y": 12,
+                "w": 40,
+                "h": 20
+              },
+              "rotation": 0,
+              "scale": {
+                "x": 1,
+                "y": 1
+              },
+              "skew": {
+                "x": 0,
+                "y": 0
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "z": 10,
+              "anchor": {
+                "x": "center",
+                "y": "top"
+              },
+              "constraints": {},
+              "props": {
+                "kind": "widget",
+                "widgetId": "today"
+              }
+            },
+            {
+              "id": "portrait",
+              "nodeId": "home/portrait",
+              "kind": "image",
+              "rect": {
+                "x": 8,
+                "y": 34,
+                "w": 44,
+                "h": 34
+              },
+              "rotation": 0,
+              "scale": {
+                "x": 1,
+                "y": 1
+              },
+              "skew": {
+                "x": 0,
+                "y": 0
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "z": 8,
+              "anchor": {
+                "x": "center",
+                "y": "top"
+              },
+              "constraints": {},
+              "props": {
+                "kind": "image",
+                "assetId": "wall-great-wave",
+                "fit": "cover"
+              }
+            },
+            {
+              "id": "apps",
+              "nodeId": "home/apps",
+              "kind": "apps",
+              "rect": {
+                "x": 58,
+                "y": 40,
+                "w": 34,
+                "h": 38
+              },
+              "rotation": 0,
+              "scale": {
+                "x": 1,
+                "y": 1
+              },
+              "skew": {
+                "x": 0,
+                "y": 0
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "z": 12,
+              "anchor": {
+                "x": "center",
+                "y": "top"
+              },
+              "constraints": {},
+              "props": {
+                "kind": "apps",
+                "page": "grid",
+                "showLabels": true
+              }
+            },
+            {
+              "id": "dock",
+              "nodeId": "home/dock",
+              "kind": "dock",
+              "rect": {
+                "x": 10,
+                "y": 86,
+                "w": 80,
+                "h": 10
+              },
+              "rotation": 0,
+              "scale": {
+                "x": 1,
+                "y": 1
+              },
+              "skew": {
+                "x": 0,
+                "y": 0
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "z": 20,
+              "anchor": {
+                "x": "center",
+                "y": "top"
+              },
+              "constraints": {},
+              "props": {
+                "kind": "dock"
+              }
+            }
+          ]
+        },
+        "lock": {
+          "background": {
+            "color": "#0B0C11"
+          },
+          "layers": [
+            {
+              "id": "clock",
+              "nodeId": "lock/clock",
+              "kind": "text",
+              "rect": {
+                "x": 8,
+                "y": 14,
+                "w": 84,
+                "h": 16
+              },
+              "rotation": 0,
+              "scale": {
+                "x": 1,
+                "y": 1
+              },
+              "skew": {
+                "x": 0,
+                "y": 0
+              },
+              "opacity": 1,
+              "blend": "normal",
+              "z": 5,
+              "anchor": {
+                "x": "center",
+                "y": "top"
+              },
+              "constraints": {},
+              "props": {
+                "kind": "text",
+                "text": "09:41",
+                "role": "display",
+                "align": "left"
+              }
+            }
+          ]
+        },
+        "shade": {
+          "background": {
+            "color": "#0B0C11"
+          },
+          "layers": []
+        },
+        "drawer": {
+          "background": {
+            "color": "#0B0C11"
+          },
+          "layers": []
+        },
+        "recents": {
+          "background": {
+            "color": "#0B0C11"
+          },
+          "layers": []
+        },
+        "split": {
+          "background": {
+            "color": "#0B0C11"
+          },
+          "layers": []
+        },
+        "folder": {
+          "background": {
+            "color": "#0B0C11"
+          },
+          "layers": []
+        },
+        "search": {
+          "background": {
+            "color": "#0B0C11"
+          },
+          "layers": []
+        },
+        "quick": {
+          "background": {
+            "color": "#0B0C11"
+          },
+          "layers": []
+        }
+      },
+      "grid": {
+        "cols": 16,
+        "rows": 32,
+        "gutter": 8,
+        "margin": 20,
+        "baseline": 8,
+        "snap": "grid",
+        "visible": false
+      },
+      "pageGrid": {},
+      "stacks": [],
+      "artDirection": {
+        "recipe": "editorial",
+        "negativeSpace": "high",
+        "symmetry": "asymmetric",
+        "focalPoint": {
+          "x": 0.32,
+          "y": 0.28
+        }
+      },
+      "safeArea": {
+        "top": 8,
+        "bottom": 6,
+        "sides": 6
+      }
+    }
+  },
+  "assets": []
+}

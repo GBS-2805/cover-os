@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "widgets": [
+    {
+      "id": "today",
+      "name": "Today",
+      "recipe": "clock",
+      "size": "large"
+    },
+    {
+      "id": "weather",
+      "name": "Weather",
+      "recipe": "metric",
+      "size": "medium"
+    },
+    {
+      "id": "music",
+      "name": "Now playing",
+      "recipe": "photo",
+      "size": "medium"
+    },
+    {
+      "id": "calendar",
+      "name": "Calendar",
+      "recipe": "feed",
+      "size": "large"
+    },
+    {
+      "id": "fitness",
+      "name": "Fitness",
+      "recipe": "chart",
+      "size": "small"
+    },
+    {
+      "id": "battery",
+      "name": "Battery",
+      "recipe": "metric",
+      "size": "small"
+    },
+    {
+      "id": "quick",
+      "name": "Quick settings",
+      "recipe": "index",
+      "size": "medium"
+    },
+    {
+      "id": "world",
+      "name": "World clock",
+      "recipe": "clock",
+      "size": "small"
+    },
+    {
+      "id": "note",
+      "name": "Pinned note",
+      "recipe": "quote",
+      "size": "medium"
+    },
+    {
+      "id": "steps",
+      "name": "Steps",
+      "recipe": "chart",
+      "size": "small"
+    },
+    {
+      "id": "wallet",
+      "name": "Wallet",
+      "recipe": "wallet",
+      "size": "large"
+    },
+    {
+      "id": "signal",
+      "name": "Signal",
+      "recipe": "custom",
+      "size": "lock"
+    }
+  ]
+}

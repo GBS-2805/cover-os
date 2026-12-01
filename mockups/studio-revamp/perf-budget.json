@@ -1,0 +1,11 @@
+{
+  "note": "Budgets the mockup must stay inside. Measured values live in perf-report.json; scripts/verify-mockup.mjs fails when a measured value exceeds its budget.",
+  "budget": {
+    "lcpMs": 2500,
+    "cls": 0.1,
+    "inpMs": 200,
+    "domContentLoadedMs": 1500,
+    "loadMs": 2500,
+    "transferKB": 400
+  }
+}

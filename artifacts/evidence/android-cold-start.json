@@ -1,0 +1,58 @@
+{
+  "ok": true,
+  "capturedAt": "2026-11-12T22:09:00Z",
+  "device": {
+    "avd": "lumen-lite",
+    "model": "Android SDK built for x86_64",
+    "androidSdk": 30,
+    "androidRelease": "11",
+    "display": "540x960",
+    "physicalDensity": 420,
+    "densityOverride": 240
+  },
+  "webview": {
+    "package": "com.android.webview",
+    "version": "83.0.4103.120",
+    "source": "adb shell dumpsys webviewupdate"
+  },
+  "app": {
+    "package": "os.lumen.cover",
+    "activity": "os.lumen.cover/.MainScreenActivity",
+    "versionName": "1.9.1",
+    "versionCode": 22,
+    "resumedActivity": "os.lumen.cover/.MainScreenActivity"
+  },
+  "coldStart": {
+    "method": "adb shell am force-stop os.lumen.cover; adb shell am start -n os.lumen.cover/.MainScreenActivity",
+    "displayed": "+14s474ms",
+    "source": "ActivityTaskManager line in android-logcat-suggestions.txt"
+  },
+  "suggestions": {
+    "visible": true,
+    "heading": "SUGGESTED NOW",
+    "cards": [
+      {
+        "app": "breathe",
+        "label": "Wind down",
+        "detail": "Breathe · Four rounds of 4·4·6·2 breathing"
+      },
+      {
+        "app": "settings",
+        "label": "Continue with Settings",
+        "detail": "Settings · Recently opened on this screen"
+      }
+    ],
+    "note": "Labels were read from the captured drawer screenshot. The Android UI hierarchy exposes the WebView as one node without text, so this is a visual capture rather than a DOM dump."
+  },
+  "artifacts": {
+    "screenshot": "artifacts/evidence/android-drawer.png",
+    "homeScreenshot": "artifacts/evidence/android-home.png",
+    "uiHierarchy": "artifacts/evidence/android-window.xml",
+    "logcat": "artifacts/evidence/android-logcat-suggestions.txt",
+    "webviewDump": "artifacts/evidence/android-webview.txt"
+  },
+  "limitations": [
+    "The emulator has no KVM permission in this workspace, so it ran with software x86 emulation and repeatedly raised System UI ANR dialogs; the final screenshot was taken after dismissing the dialog and disabling further error dialogs.",
+    "The screenshot is a real API 30 / WebView 83 app render, not a DOM assertion. The browser proof (suggestions-proof.json) carries the DOM and storage assertions."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "device": "samsung SM-F766U (Android 17)",
+  "webview": "Android WebView 156.0.8078.47",
+  "serial": "in-app",
+  "capturedAt": "2026-11-11T01:40:23.778Z",
+  "features": {
+    "css-variables": { "supported": true },
+    "variable-fonts": { "supported": true },
+    "opentype": { "supported": true },
+    "background-clip-text": { "supported": true },
+    "mix-blend-mode": { "supported": true },
+    "backdrop-filter": { "supported": true },
+    "mask-image": { "supported": true },
+    "container-queries": { "supported": true },
+    "resize-observer": { "supported": true },
+    "web-animations": { "supported": true },
+    "indexeddb": { "supported": true },
+    "intl-zones": { "supported": true }
+  }
+}

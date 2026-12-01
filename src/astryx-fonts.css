@@ -1,0 +1,12 @@
+/*
+ * Astryx's neutral package loads Figtree from Google Fonts. Lumen forbids
+ * cross-origin requests, so this file replaces that stylesheet with the
+ * bundled Figtree variable font and points the theme's body/heading tokens at
+ * the self-hosted family name.
+ */
+@import '@fontsource-variable/figtree/index.css';
+
+[data-astryx-theme='neutral'] {
+  --font-family-body: 'Figtree Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-family-heading: 'Figtree Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}

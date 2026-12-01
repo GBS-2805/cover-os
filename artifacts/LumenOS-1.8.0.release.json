@@ -1,0 +1,13 @@
+{
+  "name": "LumenOS-1.8.0.apk",
+  "version": "1.8.0",
+  "versionCode": "18",
+  "bytes": 3092995,
+  "sha256": "52ae96a2cdea6c24c16817e716f38ef9d512d5f8216ba5bf62d4e78986444a4a",
+  "signerDn": "CN=Lumen OS, O=Lumen, C=PT",
+  "signerSha256": "83950a41a693671569b7498912da17a3a964dd82ec98ac247710d460d538c962",
+  "homeActivity": "os.lumen.cover.MainScreenActivity",
+  "bundledJsSha256": "917ac16ba1bdc28fffb6fef442fb396bf232df7039037f9ed8412dec4fcfeee6",
+  "builtAt": "2026-11-12T00:37:26Z",
+  "gates": ["typecheck", "capability-coverage", "design-contract", "theme-contract", "platform-contract", "import-fixture", "surface-diagnostics-docs", "native-jvm-tests", "manifest-home", "signature", "bundle-parity", "strings", "reproducible-build", "docs-metadata", "handoff-bundle"]
+}

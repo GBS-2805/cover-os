@@ -1,0 +1,65 @@
+{
+  "kind": "lumen.pack",
+  "v": 1,
+  "id": "motion-study",
+  "name": "Motion study",
+  "version": "1.0.0",
+  "documents": {
+    "motion": {
+      "v": 1,
+      "character": "precise",
+      "choreography": "sequential",
+      "easing": {
+        "standard": [
+          0.4,
+          0,
+          0.2,
+          1
+        ],
+        "decelerate": [
+          0,
+          0,
+          0.2,
+          1
+        ],
+        "accelerate": [
+          0.4,
+          0,
+          1,
+          1
+        ]
+      },
+      "durations": {
+        "short": 175,
+        "medium": 250,
+        "long": 350
+      },
+      "page": {
+        "kind": "fade",
+        "duration": 250,
+        "easing": "standard",
+        "distance": 16
+      },
+      "panel": {
+        "kind": "slide",
+        "duration": 250,
+        "easing": "enter",
+        "distance": 32
+      },
+      "lock": {
+        "kind": "scale",
+        "duration": 350,
+        "easing": "standard",
+        "distance": 16
+      },
+      "elements": [],
+      "values": [],
+      "press": {
+        "scale": 0.98,
+        "haptic": "light"
+      },
+      "reduceMotion": "system"
+    }
+  },
+  "assets": []
+}

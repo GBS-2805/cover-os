@@ -1,7 +1,11 @@
 // Strips files the Sites uploader refuses (hidden files and source maps)
 // from the build output, so `deploy.json` can point straight at dist/.
-import { readdirSync, rmSync, statSync } from 'node:fs'
+import { existsSync, readdirSync, rmSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+
+// `vite build` writes dist/, `LUMEN_NATIVE=1 vite build` writes dist-native/.
+// Cleaning a directory the build never wrote fails on a fresh checkout.
+const OUT = new URL(process.env.LUMEN_NATIVE === '1' ? '../dist-native' : '../dist', import.meta.url).pathname
 
 function clean(dir) {
   for (const name of readdirSync(dir)) {
@@ -14,4 +18,4 @@ function clean(dir) {
   }
 }
 
-clean(new URL('../dist', import.meta.url).pathname)
+if (existsSync(OUT)) clean(OUT)

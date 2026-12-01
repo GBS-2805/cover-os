@@ -1,0 +1,6 @@
+Starting: Intent { cmp=os.lumen.cover/.MainScreenActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: os.lumen.cover/.MainScreenActivity
+WaitTime: 21666
+Complete

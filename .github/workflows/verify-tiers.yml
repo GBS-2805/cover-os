@@ -1,0 +1,156 @@
+name: Verify tiers
+
+# Both non-default tiers of scripts/verify-all.mjs, each in its own job so a
+# failure in one never hides the other. The tier's wall-clock budget lives in
+# the script, so a run that is slower than release=420 s / faults=1800 s fails
+# here for the same reason it fails locally; job timeouts are only a backstop.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: verify-tiers-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  tier:
+    name: verify:gates --tier=${{ matrix.tier }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        tier: [release, faults]
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 34
+        run: |
+          set -euo pipefail
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          sdkmanager --list_installed | grep -F "build-tools;34.0.0"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/aapt"
+          test -f "$ANDROID_HOME/platforms/android-34/android.jar"
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android/gradle/wrapper/gradle-wrapper.properties', 'android/build.gradle', 'android/app/build.gradle') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
+      # release.sh pins the signer key, and the APK is signed from this keystore.
+      # Fail with a clear message rather than letting build-apk.sh mint a
+      # throwaway key whose digest the signature gate would then reject.
+      - name: Restore release signing key
+        env:
+          LUMEN_KEYSTORE_B64: ${{ secrets.LUMEN_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${LUMEN_KEYSTORE_B64:-}" ]; then
+            echo "::error::Missing secret LUMEN_KEYSTORE_B64. Add the base64 of android/lumen-release.jks (the key the signature gate pins) and LUMEN_KEYSTORE_PASS, then rerun."
+            exit 1
+          fi
+          printf '%s' "$LUMEN_KEYSTORE_B64" | base64 -d > android/lumen-release.jks
+          test -s android/lumen-release.jks
+          chmod 600 android/lumen-release.jks
+
+      - name: Run the ${{ matrix.tier }} tier
+        env:
+          LUMEN_KEYSTORE_PASS: ${{ secrets.LUMEN_KEYSTORE_PASS }}
+        run: bun run verify:gates --tier=${{ matrix.tier }}
+
+      - name: Upload verification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-${{ matrix.tier }}
+          path: |
+            artifacts/evidence/verify-all-*.log
+            artifacts/evidence/verify-all-*.json
+            artifacts/evidence/browser-verification.log
+            artifacts/evidence/browser-verification.json
+            artifacts/LumenOS-*.release.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Screenshot drift is visual, so it gets its own runner: no JDK, Android SDK
+  # or signing key is needed, only the pinned Chromium runtime the harness uses.
+  baselines:
+    name: verify:baselines
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright Chromium
+        run: bunx playwright install --with-deps chromium
+
+      # Full storage migration and first-paint/reload proof. This builds dist,
+      # then the baseline step rebuilds it for the frozen screenshot runs.
+      - name: Prove suggestions stay on across storage
+        run: bun run verify:suggestions
+
+      # The script builds dist itself, captures the ten Phase 0 screens and
+      # compares them pixel by pixel with artifacts/baselines/phase-0/.
+      - name: Compare the Phase 0 screenshot baselines
+        run: bun run verify:baselines
+
+      - name: Upload the captures that drifted
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: baselines-actual
+          path: |
+            artifacts/evidence/baselines-actual/*.png
+            artifacts/baselines/phase-0/manifest.json
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Upload the suggestions proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: suggestions-proof
+          path: |
+            artifacts/evidence/suggestions-proof.json
+            artifacts/evidence/suggestions-always-on.png
+          if-no-files-found: ignore
+          retention-days: 7

@@ -1,0 +1,17 @@
+{
+  "siteId": "7d3f2a68-1c4b-4e9f-9a52-8c6b1f0e4d21",
+  "name": "Lumen OS — live site",
+  "live": "preview",
+  "manifest": "site-app-deploy.json",
+  "app": {
+    "root": "/",
+    "handoff": "/handoff/"
+  },
+  "environments": {
+    "preview": "https://cover-os-editor-asxlv3-preview.freebuff.site",
+    "production": "https://cover-os-editor-asxlv3.freebuff.site"
+  },
+  "security": {
+    "frameAncestors": "'self' https://freebuff.com https://*.freebuff.com"
+  }
+}

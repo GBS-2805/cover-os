@@ -1,0 +1,124 @@
+{
+  "ok": true,
+  "startedAt": "2026-11-12T22:59:39.436Z",
+  "checks": 25,
+  "failures": [],
+  "pure": {
+    "real": [
+      {
+        "key": "event",
+        "appId": "calendar",
+        "label": "Design review",
+        "detail": "Happening now · Studio"
+      },
+      {
+        "key": "battery",
+        "appId": "settings",
+        "label": "Battery at 18%",
+        "detail": "Open power settings"
+      },
+      {
+        "key": "notification",
+        "appId": "pkg:com.example.chat",
+        "label": "Open Chat",
+        "detail": "Maya"
+      }
+    ],
+    "media": [
+      {
+        "key": "music",
+        "appId": "music",
+        "label": "Resume Real Song",
+        "detail": "Real Artist · Paused"
+      },
+      {
+        "key": "app-notes",
+        "appId": "notes",
+        "label": "Open Notes",
+        "detail": "From your available apps"
+      }
+    ],
+    "emptyish": [
+      {
+        "key": "app-notes",
+        "appId": "notes",
+        "label": "Open Notes",
+        "detail": "From your available apps"
+      }
+    ],
+    "nothing": [],
+    "deterministic": [
+      {
+        "key": "event",
+        "appId": "calendar",
+        "label": "Lunch",
+        "detail": "In 60 min · Cafe"
+      },
+      {
+        "key": "app-notes",
+        "appId": "notes",
+        "label": "Continue with Notes",
+        "detail": "Recently opened on this screen"
+      }
+    ]
+  },
+  "browser": {
+    "passes": [],
+    "screenshot": "/workspace/chats/ae78fc5c6d35ff7ffeb810b7/artifacts/evidence/suggestions-always-on.png",
+    "cards": {
+      "firstPaint": [
+        {
+          "app": "messages",
+          "label": "Reply to Maya",
+          "detail": "Messages · Perfect. Bringing the prints to show you 🖤"
+        },
+        {
+          "app": "music",
+          "label": "Resume Soft Focus",
+          "detail": "Music · Nocturne · Paused"
+        },
+        {
+          "app": "breathe",
+          "label": "Wind down",
+          "detail": "Breathe · Four rounds of 4·4·6·2 breathing"
+        }
+      ],
+      "afterReload": [
+        {
+          "app": "messages",
+          "label": "Reply to Maya",
+          "detail": "Messages · Perfect. Bringing the prints to show you 🖤"
+        },
+        {
+          "app": "music",
+          "label": "Resume Soft Focus",
+          "detail": "Music · Nocturne · Paused"
+        },
+        {
+          "app": "breathe",
+          "label": "Wind down",
+          "detail": "Breathe · Four rounds of 4·4·6·2 breathing"
+        }
+      ],
+      "shared": [
+        {
+          "app": "messages",
+          "label": "Reply to Maya",
+          "detail": "Messages · Perfect. Bringing the prints to show you 🖤"
+        },
+        {
+          "app": "music",
+          "label": "Resume Soft Focus",
+          "detail": "Music · Nocturne · Paused"
+        },
+        {
+          "app": "breathe",
+          "label": "Wind down",
+          "detail": "Breathe · Four rounds of 4·4·6·2 breathing"
+        }
+      ]
+    }
+  },
+  "browserErrors": [],
+  "screenshot": "/workspace/chats/ae78fc5c6d35ff7ffeb810b7/artifacts/evidence/suggestions-always-on.png"
+}

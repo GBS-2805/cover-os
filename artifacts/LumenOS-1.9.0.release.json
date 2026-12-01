@@ -1,0 +1,13 @@
+{
+  "name": "LumenOS-1.9.0.apk",
+  "version": "1.9.0",
+  "versionCode": "21",
+  "bytes": 3101187,
+  "sha256": "98d02ff10bc22ddca5892507914fa257fa1c13470abb9c2a8048de13f089dcc8",
+  "signerDn": "CN=Lumen OS, O=Lumen, C=PT",
+  "signerSha256": "83950a41a693671569b7498912da17a3a964dd82ec98ac247710d460d538c962",
+  "homeActivity": "os.lumen.cover.MainScreenActivity",
+  "bundledJsSha256": "b79849080335d0f9d3b4e95aae3443153d84b083d61182dd51a782376c4e35ee",
+  "builtAt": "2026-11-12T05:37:43Z",
+  "gates": ["typecheck", "capability-coverage", "design-contract", "theme-contract", "platform-contract", "import-fixture", "surface-diagnostics-docs", "native-jvm-tests", "manifest-home", "signature", "bundle-parity", "strings", "reproducible-build", "docs-metadata", "handoff-bundle"]
+}

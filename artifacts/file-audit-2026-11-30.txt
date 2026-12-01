@@ -1,0 +1,119 @@
+# File audit — 2026-11-30
+Scope: all 859 git-tracked files. Sizes in bytes. Duplicates by sha256 (waste = (copies-1) x bytes).
+"A source file is unreferenced" = no tracked text file outside itself contains its basename; imports omit
+extensions so the basename is the key. Runtime-built path strings are invisible to this method.
+
+## 1. Inventory
+342 artifacts · 211 src · 112 site · 55 scripts · 37 docs · 36 mockups · 33 android · 24 root · 5 handoff · 1 public
+Total tracked: 859 files.
+
+## 2. Bytes by top-level directory (tracked)
+artifacts   101,799,265
+mockups       7,421,091
+site          6,410,709
+src           5,078,389
+scripts         867,885
+docs            495,892
+android         260,107
+handoff         177,789
+plans            33,137
+
+The OS itself — `src/` — is 5.0 MB, 4% of the repository. Evidence and published copies are 108 MB, 89%.
+
+## 3. Largest tracked files
+mockups/studio-revamp/fonts/material-symbols-rounded.woff2   5,438,332
+site/artifacts/LumenOS-1.10.0.apk                           3,867,327  (duplicate)
+artifacts/LumenOS-1.10.0.apk                                3,867,327
+artifacts/LumenOS-1.9.1.apk                                 3,846,847
+artifacts/LumenOS-1.9.0.apk                                 3,101,187
+artifacts/LumenOS-1.8.2.apk                                 3,097,091
+artifacts/LumenOS-1.8.1.apk                                 3,092,995
+artifacts/LumenOS-1.8.0.apk                                 3,092,995
+artifacts/device-emulation/home-max-1.8x-4col-long-name.png 1,590,643
+artifacts/baselines/phase-0/inner-lock.png                  1,473,991
+
+## 4. Exact duplicates (waste >= 50 KB)
+site/artifacts/LumenOS-1.10.0.apk = artifacts/LumenOS-1.10.0.apk        3,867,327 wasted
+site/handoff/shots/editorial-inner.webp = handoff/shots/editorial-inner.webp  1,017,163 wasted
+artifacts/p1/p1-home-3.png = artifacts/p1/p1-home-3-reload.png            270,703 wasted
+artifacts/device-run/64b-diagnostics-cover-scrolled.png = 64-diagnostics-cover-scrolled.png 270,483
+artifacts/device-run/57-guest-page-final.png = 56-guest-final2.png        270,151
+artifacts/device-run/54-now.png = 51-studio-evolve.png = 50b-studio.png   214,218
+plus 20 smaller pairs in artifacts/device-run and artifacts/review.
+Total wasted by exact duplication: about 5.4 MB, all of it inside artifacts/ and site/.
+
+## 5. Source files with no reference outside themselves (6)
+scripts/handoff-desktop.mjs
+scripts/verify-camera-live.mjs
+scripts/verify-device-emulation.mjs
+scripts/verify-published.mjs
+src/os/data.native.ts        — resolved by the `.native` platform split, important, not dead
+src/os/tracks.native.ts      — same
+
+Four scripts have no caller: no package.json script, no gate, no doc. `verify:published` in package.json
+runs `scripts/audit-live.mjs`, not `scripts/verify-published.mjs`.
+
+## 6. Root files (24)
+.env.example, .gitignore, AGENTS.md, CONSTRAINTS.md, GEMINI.md, NOTICE.md, README.md, bun.lock,
+deploy.json, index.html, package.json, site-app-deploy.json, site-deploy.json, site.manifest.json,
+site.publish.json, tsconfig.json, version.json, vite.config.ts, wrangler.jsonc (+ generated markers).
+
+Five deploy descriptors overlap: `site.publish.json` (13 references), `deploy.json` (13),
+`site-app-deploy.json` (8), `site-deploy.json` (5), `site.manifest.json` (1 — itself). The manifest the
+deploy docs name is `site-app-deploy.json`, and its `assetsDirectory` is `./dist/site`, not `./site`.
+
+## 7. artifacts/ by subdirectory (tracked)
+device-run          154 files   40,982,245
+revamp               29 files   11,499,929
+device-emulation      7 files    8,147,683
+review               57 files    6,753,497
+baselines            11 files    6,565,632
+evidence             15 files    1,066,438
+p6                    3 files      957,726
+p1                    4 files      525,900
+w0                    3 files      340,341
+fixtures              1 file           712
+58 further files sit at artifacts/ root, 14 of them APKs (1.6.2 through 1.10.0, about 17 MB).
+
+## 8. site/ — the release output, not a stale copy (corrected 30 Nov)
+112 tracked files, 6.4 MB. First read as a stale published copy because the Sites path builds `dist/site`,
+but `scripts/release.sh` writes the verified bundle here, `scripts/verify-published.mjs` requires it,
+`scripts/verify-handoff-links.mjs` walks it and `scripts/verify-site-budget.mjs` measures it against the 10 MiB
+hosting allowance. Deleting it breaks four release gates. It stays.
+
+## 9. handoff/
+5 files, 178 KB: index.html + four webp shots. Current, referenced by the deploy config.
+
+## 10. Findings
+
+Useless or stale (safe to remove after a separate instruction):
+1. ~~`site/`~~ — withdrawn: it is the release output four gates depend on (section 8). Kept.
+2. Four scripts with no caller: `handoff-desktop.mjs`, `verify-camera-live.mjs`, `verify-device-emulation.mjs`,
+   `verify-published.mjs` (the working published gate is `audit-live.mjs`).
+3. `site.manifest.json` — one reference, itself.
+4. Thirteen superseded APKs at `artifacts/` root (~13 MB) beside the current 1.10.0; `version.json` names one.
+5. Duplicate evidence images: `p1-home-3.png`/`p1-home-3-reload.png` and four device-run pairs (~1.5 MB).
+6. `artifacts/device-run/` is 41 MB of 154 screenshots; `artifacts/evidence/` is regenerated by the gates.
+
+Important, keep:
+- `src/os` (211 files, 5 MB) — contracts, schema, the capability registry, cover painter, revamp shell.
+- `docs/agents` (build order, cover brief, Astryx, publishing) and `docs/superpowers/plans` — the design record
+  the next session reads first.
+- `scripts/verify-*.mjs` — 32 wired gates; `CONSTRAINTS.md` calls them the bar.
+- `handoff/` and `site-app-deploy.json`, `site.publish.json`, `deploy.json` — the live-site release path.
+- `mockups/studio-revamp/` — standalone mockup with its own gate; heavy at 7.4 MB, 5.4 MB of it one font.
+- `src/os/*.native.ts` — platform-split files, referenced by resolution rather than by name.
+
+## 11. Trim performed 30 November 2026
+
+Removed from the tree after this audit, keeping every cited file:
+
+device-run png: 112 files, 32,597,197 bytes
+apk: 12 files, 20,177,582 bytes
+p1 duplicate: 1 files, 142,588 bytes
+site.manifest: 1 files, 263 bytes
+total: 126 files, 52,917,630 bytes
+
+Kept deliberately: `site/` (release output), `artifacts/LumenOS-1.7.6.apk` (named with its sha256 in
+`docs/phase-0-todo.md`), `artifacts/LumenOS-1.10.0.apk` and its published copy, and the 27 device-run screenshots
+that `artifacts/device-run/REPORT.md` cites as evidence.

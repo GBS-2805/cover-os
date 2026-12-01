@@ -1,0 +1,13 @@
+{
+  "name": "LumenOS-1.7.4.apk",
+  "version": "1.7.4",
+  "versionCode": "15",
+  "bytes": 567877,
+  "sha256": "6f920dc421a33a316afafff1fbe6d8a2ded76b527c90f175f193647c8af6c363",
+  "signerDn": "CN=Lumen OS, O=Lumen, C=PT",
+  "signerSha256": "83950a41a693671569b7498912da17a3a964dd82ec98ac247710d460d538c962",
+  "homeActivity": "os.lumen.cover.MainScreenActivity",
+  "bundledJsSha256": "ec9df5d3d2b0456d8c83cdd89b62f8e159c108f14ba07bf903739e32072ac2e5",
+  "builtAt": "2026-11-11T01:54:44Z",
+  "gates": ["typecheck", "capability-coverage", "design-contract", "platform-contract", "import-fixture", "surface-diagnostics-docs", "native-jvm-tests", "manifest-home", "signature", "bundle-parity", "strings", "reproducible-build", "docs-metadata", "handoff-bundle"]
+}

@@ -1,0 +1,982 @@
+/* Folio — the editorial default.
+   The handoff is the design authority: paper, ink and one signal colour, hard
+   rules, one oversized clock and a ruled app field. The page carries exactly
+   four type sizes, and they are declared once, on .ed-home. */
+
+.revamp-os {
+  --ed-paper: var(--rv-bg);
+  --ed-paper-2: var(--rv-surface);
+  --ed-ink: var(--rv-ink);
+  --ed-muted: var(--rv-muted);
+  --ed-rule: var(--rv-line);
+  --ed-signal: var(--rv-accent);
+  --ed-cobalt: var(--rv-accent-2);
+  background: var(--ed-paper);
+  color: var(--ed-ink);
+  font-family: var(--rv-sans, var(--font-space-grotesk, sans-serif));
+}
+
+/* Masthead ----------------------------------------------------------- */
+
+.ed-masthead {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  flex: 0 0 140px;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.2fr);
+  align-items: flex-end;
+  gap: 20px;
+  height: 140px;
+  padding: 0 36px 20px;
+  border-bottom: 3px solid var(--ed-signal);
+  background: #11120f;
+  color: #f2efe6;
+  font-family: var(--font-ibm-plex-mono, monospace);
+}
+
+.ed-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.ed-wordmark {
+  font-family: var(--font-space-grotesk, sans-serif);
+  font-size: calc(32px * var(--rv-text-scale, 1));
+  font-weight: 850;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.ed-os {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 2px 6px;
+  border: 1px solid rgba(242, 239, 230, 0.35);
+  color: var(--ed-signal);
+  font-size: calc(13px * var(--rv-text-scale, 1));
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.ed-mast-meta {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: rgba(242, 239, 230, 0.48);
+  font-size: calc(14px * var(--rv-text-scale, 1));
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ed-mast-meta span + span {
+  position: relative;
+  padding-left: 12px;
+}
+
+.ed-mast-meta span + span::before {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 3px;
+  height: 1px;
+  content: '';
+  background: var(--ed-signal);
+}
+
+.ed-mast-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  min-width: 0;
+  color: rgba(242, 239, 230, 0.72);
+  font-size: calc(15px * var(--rv-text-scale, 1));
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.ed-mast-time {
+  color: #f2efe6;
+  font-size: calc(17px * var(--rv-text-scale, 1));
+}
+
+.ed-mast-battery {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: rgba(242, 239, 230, 0.72);
+}
+
+.ed-mast-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  /* P9: the audit measures this box, so the nav's words are a 44 px target; the masthead's height is fixed and
+     bottom-aligned, so the box grows upward without moving anything else on the page. */
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: rgba(242, 239, 230, 0.72);
+  font: 500 15px/1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ed-mast-link:hover {
+  color: var(--ed-signal);
+}
+
+.ed-mast-link svg {
+  stroke-width: 1.5;
+}
+
+/* Page ---------------------------------------------------------------- */
+
+.ed-home {
+  /* The whole page draws from these four sizes; no home rule sets its own. */
+  --ed-size-display: calc(104px * var(--rv-text-scale, 1));
+  --ed-size-figure: calc(40px * var(--rv-text-scale, 1));
+  --ed-size-body: calc(19px * var(--rv-text-scale, 1));
+  --ed-size-meta: calc(12px * var(--rv-text-scale, 1));
+  --ed-pad: 24px;
+  --ed-row: 104px;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background-color: var(--ed-paper);
+  background-image:
+    linear-gradient(rgba(17, 18, 15, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 18, 15, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  color: var(--ed-ink);
+}
+
+.ed-home.is-preview {
+  background-image: none;
+}
+
+.ed-preview-bar {
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 24px;
+  border-bottom: 2px solid var(--ed-signal);
+  background: #11120f;
+  color: #f2efe6;
+  font: 500 var(--ed-size-meta) / 1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.ed-preview-bar span:last-child {
+  color: rgba(242, 239, 230, 0.55);
+}
+
+.ed-sheet {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 16px var(--ed-pad) 0;
+  overflow: hidden;
+}
+
+.ed-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid var(--ed-ink);
+}
+
+.ed-page-rail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.ed-kicker {
+  margin: 0;
+  color: var(--ed-muted);
+  font: 500 var(--ed-size-meta) / 1.35 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.105em;
+  text-transform: uppercase;
+}
+
+.ed-folio {
+  margin-right: 8px;
+  color: var(--ed-ink);
+}
+
+.ed-hero-edition {
+  color: var(--ed-ink);
+  text-align: right;
+}
+
+.ed-clock {
+  margin: 0;
+  color: var(--ed-ink);
+  font-family: var(--rv-display, var(--font-fraunces, Georgia, serif));
+  font-size: var(--ed-size-display);
+  font-weight: 400;
+  letter-spacing: -0.06em;
+  line-height: 0.84;
+  white-space: nowrap;
+}
+
+.ed-date {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  color: var(--ed-ink);
+  font: 500 var(--ed-size-body) / 1.2 var(--font-space-grotesk, sans-serif);
+  letter-spacing: -0.01em;
+}
+
+.ed-year {
+  padding-left: 12px;
+  border-left: 1px solid var(--ed-rule);
+  color: var(--ed-muted);
+  font: 500 var(--ed-size-meta) / 1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.06em;
+}
+
+/* The one raised surface on the page, and the one place the signal colour is
+   allowed to sit above a rule. */
+.ed-brief {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  margin-top: 20px;
+  border: 1px solid var(--ed-ink);
+  border-top: 3px solid var(--ed-signal);
+  background: var(--ed-paper-2);
+}
+
+.ed-brief-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 20px;
+}
+
+.ed-brief-block + .ed-brief-block {
+  border-left: 1px solid var(--ed-rule);
+}
+
+.ed-brief-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: var(--ed-muted);
+  font: 500 var(--ed-size-meta) / 1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.ed-brief-label span {
+  color: var(--ed-ink);
+  letter-spacing: 0.03em;
+}
+
+.ed-brief-figure {
+  margin: 0;
+  color: var(--ed-ink);
+  font-family: var(--rv-display, var(--font-fraunces, Georgia, serif));
+  font-size: var(--ed-size-figure);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.ed-brief-main {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  color: var(--ed-ink);
+  font: 600 var(--ed-size-body) / 1.25 var(--font-space-grotesk, sans-serif);
+  letter-spacing: -0.015em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ed-brief-detail {
+  margin: 0;
+  color: var(--ed-muted);
+  font: 400 var(--ed-size-body) / 1.35 var(--font-space-grotesk, sans-serif);
+}
+
+/* Apps --------------------------------------------------------------- */
+
+.ed-apps-head {
+  display: flex;
+  flex: 0 0 56px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.ed-app-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(var(--ed-app-cols, 4), minmax(0, 1fr));
+  grid-auto-rows: var(--ed-row);
+  align-content: start;
+  column-gap: var(--ed-app-gap, 16px);
+  row-gap: 8px;
+  min-height: 0;
+  padding: 16px 0;
+  overflow: hidden;
+}
+
+.ed-app-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ed-ink);
+  text-align: left;
+}
+
+.ed-app-frame {
+  position: relative;
+  display: block;
+}
+
+/* One frame for every app glyph. The drawn glyph never changes size; only the
+   frame around it is allowed to differ by context. */
+.ed-app-icon {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border: 1px solid var(--ed-rule);
+  border-radius: 0;
+  background: var(--ed-paper-2);
+  color: var(--ed-ink);
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+.ed-app-tile:hover .ed-app-icon,
+.ed-dock-app:hover .ed-app-icon {
+  border-color: var(--ed-ink);
+}
+
+.ed-app-tile:active .ed-app-icon {
+  background: var(--ed-ink);
+  color: var(--ed-paper);
+}
+
+.ed-app-icon.has-native-icon {
+  background: #f7f3e9;
+}
+
+.ed-app-image {
+  display: block;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.15) brightness(0.94);
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+}
+
+.ed-app-letter {
+  font-family: var(--rv-display, Georgia, serif);
+  font-size: var(--ed-size-figure);
+  line-height: 1;
+}
+
+.ed-app-name {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  color: var(--ed-ink);
+  font: 500 var(--ed-size-body) / 1.2 var(--font-space-grotesk, sans-serif);
+  letter-spacing: -0.01em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ed-badge {
+  position: absolute;
+  top: -10px;
+  left: -10px;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  border: 1px solid var(--ed-paper);
+  background: var(--ed-signal);
+  color: var(--ed-ink);
+  font: 600 var(--ed-size-meta) / 1 var(--font-ibm-plex-mono, monospace);
+}
+
+.ed-foot {
+  display: flex;
+  flex: 0 0 64px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--ed-rule);
+  color: var(--ed-muted);
+  font: 500 var(--ed-size-meta) / 1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ed-foot-sep {
+  color: var(--ed-rule);
+}
+
+/* Dock --------------------------------------------------------------- */
+
+.ed-dock {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 22px;
+  padding: 16px var(--ed-pad) 24px;
+  border-top: 2px solid var(--ed-ink);
+}
+
+.ed-dock-app {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ed-ink);
+}
+
+.ed-dock-app .ed-app-icon {
+  width: 72px;
+  height: 72px;
+}
+
+.ed-dock-app .ed-app-image {
+  width: 32px;
+  height: 32px;
+}
+
+.ed-dock-app span:last-child {
+  overflow: hidden;
+  font: 500 var(--ed-size-meta) / 1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.06em;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ed-dock-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  /* P9: 12 px type in a 27 px box is not a target a thumb can hit. The box is 44 tall now; the equal negative
+     margin keeps the dock's own 114 px height, so the bar the design drew does not move. */
+  min-height: 44px;
+  margin-block: -8.5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ed-ink);
+  font: 500 var(--ed-size-meta) / 1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ed-dock-all:hover {
+  border-bottom: 1px solid currentColor;
+}
+
+/* Main display ------------------------------------------------------- */
+
+.revamp-os[data-surface='main'] .ed-home {
+  --ed-size-display: calc(176px * var(--rv-text-scale, 1));
+  --ed-size-figure: calc(64px * var(--rv-text-scale, 1));
+  --ed-size-body: calc(30px * var(--rv-text-scale, 1));
+  --ed-size-meta: calc(19px * var(--rv-text-scale, 1));
+  --ed-pad: 46px;
+  --ed-row: 190px;
+  background-size: 88px 88px;
+}
+
+.revamp-os[data-surface='main'] .ed-sheet {
+  padding-top: 24px;
+}
+
+.revamp-os[data-surface='main'] .ed-hero {
+  padding-bottom: 28px;
+}
+
+.revamp-os[data-surface='main'] .ed-brief {
+  margin-top: 28px;
+}
+
+.revamp-os[data-surface='main'] .ed-app-grid {
+  column-gap: 24px;
+  padding-top: 24px;
+}
+
+/* A preview is the same page in a 948 x 1048 card, whatever display it depicts. */
+.revamp-os[data-surface] .ed-home.is-preview {
+  --ed-size-display: calc(104px * var(--rv-text-scale, 1));
+  --ed-size-figure: calc(40px * var(--rv-text-scale, 1));
+  --ed-size-body: calc(19px * var(--rv-text-scale, 1));
+  --ed-size-meta: calc(12px * var(--rv-text-scale, 1));
+  --ed-pad: 24px;
+  --ed-row: 104px;
+}
+
+/* Lock --------------------------------------------------------------- */
+
+.ed-lock {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background-color: var(--ed-paper);
+  background-image:
+    linear-gradient(rgba(17, 18, 15, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(17, 18, 15, 0.035) 1px, transparent 1px);
+  background-size: 72px 72px;
+  color: var(--ed-ink);
+  font-family: var(--rv-sans, var(--font-space-grotesk, sans-serif));
+}
+
+.ed-lock-body {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1.07fr) minmax(320px, 0.93fr);
+  gap: 0;
+  min-height: 0;
+  padding: 26px 28px 18px;
+}
+
+.ed-lock-clock-block {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-right: 28px;
+  border-right: 2px solid var(--ed-ink);
+}
+
+.ed-lock-rail {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  align-items: center;
+  gap: 9px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.ed-lock-day {
+  margin: 18px 0 3px;
+  color: var(--ed-signal);
+  font: 500 13px/1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ed-lock-clock {
+  margin: 0;
+  color: var(--ed-ink);
+  font-family: var(--rv-display, var(--font-fraunces, Georgia, serif));
+  font-size: calc(126px * var(--rv-text-scale, 1));
+  font-weight: 400;
+  letter-spacing: -0.07em;
+  line-height: 0.8;
+  white-space: nowrap;
+}
+
+.ed-lock-date {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 10px 0 0;
+  color: var(--ed-ink);
+  font: 500 18px/1.1 var(--font-space-grotesk, sans-serif);
+}
+
+.ed-lock-date span {
+  padding-left: 10px;
+  border-left: 1px solid var(--ed-rule);
+  color: var(--ed-muted);
+  font: 500 10px/1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.05em;
+}
+
+.ed-lock-ledger {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin-top: 22px;
+  border-top: 2px solid var(--ed-ink);
+}
+
+.ed-lock-ledger-row {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+  min-height: 0;
+  padding: 17px 0 12px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.ed-lock-ledger-kicker {
+  padding-top: 3px;
+  color: var(--ed-signal);
+  font: 500 9px/1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.ed-lock-ledger-copy {
+  min-width: 0;
+}
+
+.ed-lock-ledger-copy p {
+  margin: 0;
+  color: var(--ed-ink);
+  font: 600 23px/1.04 var(--font-space-grotesk, sans-serif);
+  letter-spacing: -0.035em;
+}
+
+.ed-lock-ledger-copy small {
+  display: block;
+  margin-top: 6px;
+  color: var(--ed-muted);
+  font: 400 11.5px/1.4 var(--font-space-grotesk, sans-serif);
+}
+
+.ed-lock-ledger-value {
+  padding-top: 1px;
+  color: var(--ed-ink);
+  font: 400 30px/1 var(--rv-display, var(--font-fraunces, Georgia, serif));
+  letter-spacing: -0.055em;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ed-lock-source {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 10px 0 0;
+  color: var(--ed-muted);
+  font: 500 8px/1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ed-lock-source span {
+  color: var(--ed-cobalt);
+}
+
+.ed-lock-rail-column {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: 26px;
+}
+
+.ed-lock-rail-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 11px;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.ed-text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ed-cobalt);
+  font: 500 9px/1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.ed-lock-notifs {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ed-lock-notif {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--ed-rule);
+}
+
+.ed-lock-notif-main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  min-height: 82px;
+  padding: 12px 6px 12px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ed-ink);
+  text-align: left;
+}
+
+.ed-lock-notif-main .ed-app-icon {
+  width: 56px;
+  height: 56px;
+}
+
+.ed-lock-notif-main .ed-app-image {
+  width: 26px;
+  height: 26px;
+}
+
+.ed-lock-notif-main:hover .ed-lock-notif-copy strong {
+  color: var(--ed-cobalt);
+}
+
+.ed-lock-notif-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ed-lock-notif-copy strong {
+  overflow: hidden;
+  color: var(--ed-ink);
+  font: 600 15px/1.15 var(--font-space-grotesk, sans-serif);
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ed-lock-notif-copy span {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--ed-muted);
+  font: 400 11.5px/1.35 var(--font-space-grotesk, sans-serif);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.ed-lock-notif-time {
+  align-self: flex-start;
+  padding-top: 2px;
+  color: var(--ed-signal);
+  font: 500 9px/1 var(--font-ibm-plex-mono, monospace);
+}
+
+.ed-lock-notif-x {
+  display: grid;
+  flex: 0 0 24px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ed-muted);
+}
+
+.ed-lock-notif-x:hover {
+  color: var(--ed-signal);
+}
+
+.ed-lock-empty {
+  margin: 18px 0 0;
+  color: var(--ed-muted);
+  font: 400 14px/1.45 var(--font-space-grotesk, sans-serif);
+}
+
+.ed-lock-privacy {
+  max-width: 34ch;
+  margin: auto 0 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--ed-rule);
+  color: var(--ed-muted);
+  font: 500 9px/1.5 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.ed-lock-foot {
+  display: flex;
+  flex: 0 0 78px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 78px;
+  padding: 0 28px;
+  border-top: 2px solid var(--ed-ink);
+  background: var(--ed-paper);
+}
+
+.ed-lock-shortcuts {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ed-lock-shortcuts button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 10px;
+  border: 1px solid var(--ed-rule);
+  background: transparent;
+  color: var(--ed-ink);
+  font: 500 9px/1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ed-lock-shortcuts button:hover {
+  border-color: var(--ed-signal);
+  color: var(--ed-signal);
+}
+
+.ed-unlock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 238px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--ed-ink);
+  background: var(--ed-ink);
+  color: var(--ed-paper);
+  font: 500 10px/1 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ed-unlock:hover {
+  border-color: var(--ed-signal);
+  background: var(--ed-signal);
+  color: var(--ed-ink);
+}
+
+.ed-lock-surface {
+  max-width: 188px;
+  overflow: hidden;
+  color: var(--ed-muted);
+  font: 500 8.5px/1.35 var(--font-ibm-plex-mono, monospace);
+  letter-spacing: 0.04em;
+  text-align: right;
+  text-transform: uppercase;
+}
+
+.revamp-os[data-surface='main'] .ed-lock-body {
+  grid-template-columns: minmax(0, 1.05fr) minmax(390px, 0.95fr);
+  padding: 38px 46px 28px;
+}
+
+.revamp-os[data-surface='main'] .ed-lock-clock-block {
+  padding-right: 40px;
+}
+
+.revamp-os[data-surface='main'] .ed-lock-rail-column {
+  padding-left: 38px;
+}
+
+.revamp-os[data-surface='main'] .ed-lock-clock {
+  font-size: calc(168px * var(--rv-text-scale, 1));
+}
+
+.revamp-os[data-surface='main'] .ed-lock-day {
+  font-size: calc(16px * var(--rv-text-scale, 1));
+}
+
+.revamp-os[data-surface='main'] .ed-lock-ledger-copy p {
+  font-size: calc(30px * var(--rv-text-scale, 1));
+}
+
+.revamp-os[data-surface='main'] .ed-lock-ledger-value {
+  font-size: calc(38px * var(--rv-text-scale, 1));
+}
+
+.revamp-os[data-surface='main'] .ed-lock-notif-main {
+  min-height: 103px;
+}
+
+.revamp-os[data-surface='main'] .ed-lock-notif-copy strong {
+  font-size: calc(18px * var(--rv-text-scale, 1));
+}
+
+.revamp-os[data-surface='main'] .ed-lock-notif-copy span {
+  font-size: calc(14px * var(--rv-text-scale, 1));
+}
+
+.ed-lock-empty {
+  color: var(--ed-muted);
+}
+
+/* Motion and accessibility ----------------------------------------- */
+
+.ed-app-tile:focus-visible,
+.ed-dock-app:focus-visible,
+.ed-dock-all:focus-visible,
+.ed-mast-link:focus-visible,
+.ed-lock-notif-main:focus-visible,
+.ed-lock-notif-x:focus-visible,
+.ed-unlock:focus-visible,
+.ed-text-button:focus-visible {
+  outline: 2px solid var(--ed-cobalt);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed-app-tile,
+  .ed-mast-link,
+  .ed-dock-app,
+  .ed-dock-all,
+  .ed-unlock {
+    transition-duration: 0.01ms !important;
+  }
+}

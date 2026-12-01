@@ -1,0 +1,99 @@
+name: Browser runtime from scratch
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: browser-runtime-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    name: bootstrap + 350-check suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Install Playwright Chromium (browser binary only, no system libraries)
+        run: bunx playwright install chromium
+
+      - name: Delete the prepared browser runtime and private APT state
+        run: |
+          set -euo pipefail
+          rm -rf "$HOME/chromium-libs" "$HOME/.cache/lumen-browser-runtime"
+          for dir in "$HOME/chromium-libs" "$HOME/.cache/lumen-browser-runtime"; do
+            if [ -e "$dir" ]; then
+              echo "still present after deletion: $dir"
+              exit 1
+            fi
+          done
+
+      - name: Bootstrap from empty state and run the 350-check suite
+        run: |
+          set -euo pipefail
+          unset LD_LIBRARY_PATH FONTCONFIG_PATH FONTCONFIG_FILE
+          bun run verify:browser 2>&1 | tee /tmp/browser.log
+          grep -q 'OK: 350 checks passed' /tmp/browser.log
+
+      - name: Assert the bootstrap carried no font package
+        run: |
+          set -euo pipefail
+          libs="$HOME/chromium-libs"
+          state="$HOME/.cache/lumen-browser-runtime"
+          mapfile -t debs < <(ls "$state"/apt/debs/*.deb)
+          echo "extracted packages: ${#debs[@]}"
+          if printf '%s\n' "${debs[@]}" | grep -qiE '/(fonts-|xfonts-|fontconfig-config_)'; then
+            echo "a font package leaked into the runtime"
+            exit 1
+          fi
+          declared=$(for deb in "${debs[@]}"; do dpkg -c "$deb"; done | grep -ciE '\.(ttf|otf|woff2?|ttc)$' || true)
+          echo "font files declared by packages: $declared"
+          [ "$declared" -eq 0 ]
+          installed=$(find "$libs" -type f \( -name '*.ttf' -o -name '*.otf' -o -name '*.woff2' \) | wc -l)
+          echo "font files in the runtime: $installed"
+          [ "$installed" -eq 2 ]
+
+      - name: Assert --check is offline and LUMEN_BROWSER_BOOTSTRAP=0 forbids downloads
+        run: |
+          set -euo pipefail
+          bash scripts/prepare-browser-runtime.sh --check
+          empty_libs=$(mktemp -d)
+          empty_state=$(mktemp -d)
+          trap 'rm -rf "$empty_libs" "$empty_state"' EXIT
+          if LUMEN_CHROMIUM_LIBS="$empty_libs" LUMEN_BROWSER_RUNTIME_DIR="$empty_state" \
+             LUMEN_BROWSER_BOOTSTRAP=0 bash scripts/prepare-browser-runtime.sh; then
+            echo "LUMEN_BROWSER_BOOTSTRAP=0 did not fail on an empty runtime"
+            exit 1
+          fi
+          [ "$(find "$empty_libs" "$empty_state" -type f | wc -l)" -eq 0 ]
+
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: browser-evidence
+          path: |
+            artifacts/evidence/browser-verification.log
+            artifacts/evidence/browser-verification.json
+            artifacts/evidence/*.png
+          if-no-files-found: ignore
+          retention-days: 7

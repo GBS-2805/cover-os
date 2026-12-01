@@ -1,0 +1,13 @@
+{
+  "entrypoint": "site-app-worker.js",
+  "compatibilityDate": "2026-10-26",
+  "modules": [
+    {
+      "name": "site-app-worker.js",
+      "type": "esm",
+      "path": "./scripts/site-app-worker.js"
+    }
+  ],
+  "assetsDirectory": "./dist/site",
+  "spa": true
+}

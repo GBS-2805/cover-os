@@ -1,0 +1,121 @@
+/* App PIN gate: a modal above the launcher, independent of Android's own
+   lock screen. Kept visually in the launcher's industrial language. */
+
+.pin-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 520;
+  display: grid;
+  place-items: center;
+  padding: 34px;
+  background: rgba(4, 5, 9, 0.76);
+  backdrop-filter: blur(18px);
+}
+
+.pin-gate-card {
+  width: min(560px, 100%);
+  padding: 30px 30px 26px;
+  border: 1px solid var(--stroke);
+  border-radius: 26px;
+  background: var(--sheet-bg);
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.6);
+}
+
+.pin-gate-kicker {
+  margin: 0 0 6px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.pin-gate-card h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.pin-gate-copy {
+  margin: 8px 0 20px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.pin-gate-input {
+  width: 100%;
+  height: 62px;
+  padding: 0 20px;
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 28px;
+  letter-spacing: 0.32em;
+  text-align: center;
+}
+
+.pin-gate-input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+
+.pin-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.pin-key {
+  height: 58px;
+  border: 1px solid var(--stroke-soft);
+  border-radius: 14px;
+  background: var(--glass);
+  color: var(--fg);
+  font-family: inherit;
+  font-size: 23px;
+  font-weight: 600;
+}
+
+.pin-key:active {
+  background: var(--glass-strong);
+}
+
+.pin-key-quiet {
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pin-error {
+  margin: 14px 0 0;
+  color: #ff9b9b;
+  font-size: 14px;
+  text-align: center;
+}
+
+.pin-submit {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.settings-pin-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.settings-pin-input {
+  flex: 1;
+  min-width: 0;
+  letter-spacing: 0.18em;
+}
+
+.settings-pin-action {
+  flex: none;
+  white-space: nowrap;
+}

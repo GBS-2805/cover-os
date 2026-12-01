@@ -1,0 +1,1349 @@
+{
+  "viewport": {
+    "width": 411,
+    "height": 914,
+    "dpr": 2.625
+  },
+  "control": {
+    "min": "1",
+    "max": "1.8",
+    "step": "0.1",
+    "liveScale": "1.8",
+    "afterReload": "1.8",
+    "stored": 1.8
+  },
+  "results": [
+    {
+      "name": "home-min-1.0x-4col-long-name.png",
+      "path": "/workspace/chats/ae78fc5c6d35ff7ffeb810b7/artifacts/device-emulation/home-min-1.0x-4col-long-name.png",
+      "size": {
+        "width": 411,
+        "height": 914,
+        "dpr": 2.625
+      },
+      "metrics": {
+        "widgetGap": 17.67721176147461,
+        "dockGap": 219.32110595703125,
+        "longName": "ALDI GROCERY PICKUP",
+        "canvasScale": 0.4208860759493671,
+        "viewport": {
+          "width": 411,
+          "height": 914,
+          "dpr": 2.625
+        },
+        "columns": [
+          207,
+          207,
+          207,
+          207
+        ],
+        "rowGap": 12,
+        "rows": [
+          {
+            "count": 4,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 4,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 4,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 3,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          }
+        ],
+        "labelHeights": [
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125,
+          29.0411376953125
+        ],
+        "labelHeightSpread": 0,
+        "labelTops": [
+          351.1265869140625,
+          351.1265869140625,
+          351.1265869140625,
+          351.1265869140625,
+          429.832275390625,
+          429.832275390625,
+          429.832275390625,
+          429.832275390625,
+          508.5379638671875,
+          508.5379638671875,
+          508.5379638671875,
+          508.5379638671875,
+          587.24365234375,
+          587.24365234375,
+          587.24365234375
+        ],
+        "iconHeights": [
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405029296875,
+          40.405029296875,
+          40.405029296875
+        ],
+        "iconHeightSpread": 0.000030517578125,
+        "iconFontSizes": [
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20,
+          20
+        ],
+        "fontSizes": [
+          20
+        ],
+        "effectiveFontSizes": [
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342,
+          8.417721518987342
+        ],
+        "overflow": [],
+        "wordOverflow": [],
+        "labels": [
+          {
+            "text": "Clock",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "67/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Camera",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "84/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Photos",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "84/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Music",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "64/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "ALDI GROCERY PICKUP",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "92/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Notes",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "68/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Calculator",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "133/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Layout",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "77/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Studio",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "77/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Settings",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "98/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Weather",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "98/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Calendar",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "109/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Messages",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "110/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Health",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "77/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Wallet",
+            "fontSize": 20,
+            "labelFit": "off",
+            "fitWidth": "80/199",
+            "clientWidth": 207
+          }
+        ],
+        "longLabel": {
+          "wordWidth": 96.572265625,
+          "availableWidth": 199,
+          "text": "ALDI GROCERY PICKUP",
+          "top": 429.832275390625,
+          "bottom": 458.8734130859375,
+          "left": 28.727848052978516,
+          "right": 115.85126113891602,
+          "width": 87.1234130859375,
+          "height": 29.0411376953125,
+          "fontSize": 20,
+          "scrollHeight": 69,
+          "clientHeight": 69,
+          "scrollWidth": 207,
+          "clientWidth": 207,
+          "labelFit": "off",
+          "fitWidth": "92/199",
+          "computed": {
+            "width": "207px",
+            "maxWidth": "100%",
+            "boxSizing": "border-box",
+            "overflowWrap": "break-word",
+            "wordBreak": "normal",
+            "whiteSpace": "normal",
+            "font": "500 20px / 23px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace",
+            "fit": "(none)",
+            "measure": 96.572265625
+          },
+          "launch": {
+            "width": 87.1234130859375,
+            "height": 73.65505981445312,
+            "computedWidth": "207px",
+            "boxSizing": "border-box",
+            "display": "flex"
+          }
+        },
+        "rowsFit": true,
+        "pagerBottom": 818.7704772949219,
+        "lastCellBottom": 616.2847900390625
+      },
+      "errors": [],
+      "checked": {
+        "scale": 1,
+        "cols": 4,
+        "fontSizeDesignPx": 20,
+        "fontSizeCssPx": 8.417721518987342,
+        "longLabel": {
+          "wordWidth": 96.572265625,
+          "availableWidth": 199,
+          "text": "ALDI GROCERY PICKUP",
+          "top": 429.832275390625,
+          "bottom": 458.8734130859375,
+          "left": 28.727848052978516,
+          "right": 115.85126113891602,
+          "width": 87.1234130859375,
+          "height": 29.0411376953125,
+          "fontSize": 20,
+          "scrollHeight": 69,
+          "clientHeight": 69,
+          "scrollWidth": 207,
+          "clientWidth": 207,
+          "labelFit": "off",
+          "fitWidth": "92/199",
+          "computed": {
+            "width": "207px",
+            "maxWidth": "100%",
+            "boxSizing": "border-box",
+            "overflowWrap": "break-word",
+            "wordBreak": "normal",
+            "whiteSpace": "normal",
+            "font": "500 20px / 23px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace",
+            "fit": "(none)",
+            "measure": 96.572265625
+          },
+          "launch": {
+            "width": 87.1234130859375,
+            "height": 73.65505981445312,
+            "computedWidth": "207px",
+            "boxSizing": "border-box",
+            "display": "flex"
+          }
+        }
+      }
+    },
+    {
+      "name": "home-default-1.4x-4col-long-name.png",
+      "path": "/workspace/chats/ae78fc5c6d35ff7ffeb810b7/artifacts/device-emulation/home-default-1.4x-4col-long-name.png",
+      "size": {
+        "width": 411,
+        "height": 914,
+        "dpr": 2.625
+      },
+      "metrics": {
+        "widgetGap": 17.67721176147461,
+        "dockGap": 170.1826171875,
+        "longName": "ALDI GROCERY PICKUP",
+        "canvasScale": 0.4208860759493671,
+        "viewport": {
+          "width": 411,
+          "height": 914,
+          "dpr": 2.625
+        },
+        "columns": [
+          207,
+          207,
+          207,
+          207
+        ],
+        "rowGap": 12,
+        "rows": [
+          {
+            "count": 4,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 4,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 4,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 3,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          }
+        ],
+        "labelHeights": [
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875,
+          40.65496826171875
+        ],
+        "labelHeightSpread": 0,
+        "labelTops": [
+          351.79736328125,
+          351.79736328125,
+          351.79736328125,
+          351.79736328125,
+          442.78765869140625,
+          442.78765869140625,
+          442.78765869140625,
+          442.78765869140625,
+          533.7779541015625,
+          533.7779541015625,
+          533.7779541015625,
+          533.7779541015625,
+          624.768310546875,
+          624.768310546875,
+          624.768310546875
+        ],
+        "iconHeights": [
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405029296875,
+          40.405029296875,
+          40.405029296875
+        ],
+        "iconHeightSpread": 0.000030517578125,
+        "iconFontSizes": [
+          28,
+          28,
+          28,
+          28,
+          28,
+          28,
+          27.5349,
+          28,
+          28,
+          28,
+          28,
+          28,
+          28,
+          28,
+          28
+        ],
+        "fontSizes": [
+          28,
+          27.5349
+        ],
+        "effectiveFontSizes": [
+          11.784810126582279,
+          11.784810126582279,
+          11.784810126582279,
+          11.784810126582279,
+          11.784810126582279,
+          11.784810126582279,
+          11.58905601265823,
+          11.784810126582279,
+          11.784810126582279,
+          11.784810126582279,
+          11.784810126582279,
+          11.784810126582279,
+          11.784810126582279,
+          11.784810126582279,
+          11.784810126582279
+        ],
+        "overflow": [],
+        "wordOverflow": [],
+        "labels": [
+          {
+            "text": "Clock",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "94/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Camera",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "118/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Photos",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "117/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Music",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "90/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "ALDI GROCERY PICKUP",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "129/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Notes",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "96/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Calculator",
+            "fontSize": 27.5349,
+            "labelFit": "on",
+            "fitWidth": "186/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Layout",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "108/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Studio",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "107/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Settings",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "138/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Weather",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "138/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Calendar",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "153/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Messages",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "154/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Health",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "108/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Wallet",
+            "fontSize": 28,
+            "labelFit": "off",
+            "fitWidth": "111/199",
+            "clientWidth": 207
+          }
+        ],
+        "longLabel": {
+          "wordWidth": 135.201171875,
+          "availableWidth": 199,
+          "text": "ALDI GROCERY PICKUP",
+          "top": 442.78765869140625,
+          "bottom": 483.442626953125,
+          "left": 28.727848052978516,
+          "right": 115.85126113891602,
+          "width": 87.1234130859375,
+          "height": 40.65496826171875,
+          "fontSize": 28,
+          "scrollHeight": 97,
+          "clientHeight": 97,
+          "scrollWidth": 207,
+          "clientWidth": 207,
+          "labelFit": "off",
+          "fitWidth": "129/199",
+          "computed": {
+            "width": "207px",
+            "maxWidth": "100%",
+            "boxSizing": "border-box",
+            "overflowWrap": "break-word",
+            "wordBreak": "normal",
+            "whiteSpace": "normal",
+            "font": "500 28px / 32.2px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace",
+            "fit": "(none)",
+            "measure": 135.201171875
+          },
+          "launch": {
+            "width": 87.1234130859375,
+            "height": 85.93966674804688,
+            "computedWidth": "207px",
+            "boxSizing": "border-box",
+            "display": "flex"
+          }
+        },
+        "rowsFit": true,
+        "pagerBottom": 818.7704772949219,
+        "lastCellBottom": 665.4232788085938
+      },
+      "errors": [],
+      "checked": {
+        "scale": 1.4,
+        "cols": 4,
+        "fontSizeDesignPx": 28,
+        "fontSizeCssPx": 11.784810126582279,
+        "longLabel": {
+          "wordWidth": 135.201171875,
+          "availableWidth": 199,
+          "text": "ALDI GROCERY PICKUP",
+          "top": 442.78765869140625,
+          "bottom": 483.442626953125,
+          "left": 28.727848052978516,
+          "right": 115.85126113891602,
+          "width": 87.1234130859375,
+          "height": 40.65496826171875,
+          "fontSize": 28,
+          "scrollHeight": 97,
+          "clientHeight": 97,
+          "scrollWidth": 207,
+          "clientWidth": 207,
+          "labelFit": "off",
+          "fitWidth": "129/199",
+          "computed": {
+            "width": "207px",
+            "maxWidth": "100%",
+            "boxSizing": "border-box",
+            "overflowWrap": "break-word",
+            "wordBreak": "normal",
+            "whiteSpace": "normal",
+            "font": "500 28px / 32.2px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace",
+            "fit": "(none)",
+            "measure": 135.201171875
+          },
+          "launch": {
+            "width": 87.1234130859375,
+            "height": 85.93966674804688,
+            "computedWidth": "207px",
+            "boxSizing": "border-box",
+            "display": "flex"
+          }
+        }
+      }
+    },
+    {
+      "name": "home-default-1.4x-3col-long-name.png",
+      "path": "/workspace/chats/ae78fc5c6d35ff7ffeb810b7/artifacts/device-emulation/home-default-1.4x-3col-long-name.png",
+      "size": {
+        "width": 411,
+        "height": 914,
+        "dpr": 2.625
+      },
+      "metrics": {
+        "widgetGap": 17.67721176147461,
+        "dockGap": 113.2578125,
+        "longName": "ALDI GROCERY PICKUP",
+        "canvasScale": 0.4208860759493671,
+        "viewport": {
+          "width": 411,
+          "height": 914,
+          "dpr": 2.625
+        },
+        "columns": [
+          277.328,
+          277.328,
+          277.344
+        ],
+        "rowGap": 12,
+        "rows": [
+          {
+            "count": 3,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 3,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 3,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 3,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          }
+        ],
+        "labelHeights": [
+          54.88616943359375,
+          54.88616943359375,
+          54.88616943359375,
+          54.88616943359375,
+          54.88616943359375,
+          54.88616943359375,
+          54.88616943359375,
+          54.88616943359375,
+          54.88616943359375,
+          54.88616943359375,
+          54.88616943359375,
+          54.88616943359375
+        ],
+        "labelHeightSpread": 0,
+        "labelTops": [
+          351.79736328125,
+          351.79736328125,
+          351.79736328125,
+          457.0188903808594,
+          457.0188903808594,
+          457.0188903808594,
+          562.2404174804688,
+          562.2404174804688,
+          562.2404174804688,
+          667.4619140625,
+          667.4619140625,
+          667.4619140625
+        ],
+        "iconHeights": [
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.40509033203125,
+          40.40509033203125,
+          40.40509033203125,
+          40.40509033203125,
+          40.40509033203125,
+          40.40509033203125
+        ],
+        "iconHeightSpread": 0.000030517578125,
+        "iconFontSizes": [
+          37.8,
+          37.8,
+          37.8,
+          37.8,
+          37.8,
+          37.8,
+          37.8,
+          37.8,
+          37.8,
+          37.8,
+          37.8,
+          37.8
+        ],
+        "fontSizes": [
+          37.8
+        ],
+        "effectiveFontSizes": [
+          15.909493670886075,
+          15.909493670886075,
+          15.909493670886075,
+          15.909493670886075,
+          15.909493670886075,
+          15.909493670886075,
+          15.909493670886075,
+          15.909493670886075,
+          15.909493670886075,
+          15.909493670886075,
+          15.909493670886075,
+          15.909493670886075
+        ],
+        "overflow": [],
+        "wordOverflow": [],
+        "labels": [
+          {
+            "text": "Clock",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "127/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "Camera",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "159/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "Photos",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "158/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "Music",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "122/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "ALDI GROCERY PICKUP",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "174/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "Notes",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "129/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "Calculator",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "247/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "Layout",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "146/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "Studio",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "145/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "Settings",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "186/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "Weather",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "186/269",
+            "clientWidth": 277
+          },
+          {
+            "text": "Calendar",
+            "fontSize": 37.8,
+            "labelFit": "off",
+            "fitWidth": "206/269",
+            "clientWidth": 277
+          }
+        ],
+        "longLabel": {
+          "wordWidth": 182.50631713867188,
+          "availableWidth": 269,
+          "text": "ALDI GROCERY PICKUP",
+          "top": 457.0188903808594,
+          "bottom": 511.9050598144531,
+          "left": 147.1349334716797,
+          "right": 263.8584899902344,
+          "width": 116.72355651855469,
+          "height": 54.88616943359375,
+          "fontSize": 37.8,
+          "scrollHeight": 130,
+          "clientHeight": 130,
+          "scrollWidth": 277,
+          "clientWidth": 277,
+          "labelFit": "off",
+          "fitWidth": "174/269",
+          "computed": {
+            "width": "277.328px",
+            "maxWidth": "100%",
+            "boxSizing": "border-box",
+            "overflowWrap": "break-word",
+            "wordBreak": "normal",
+            "whiteSpace": "normal",
+            "font": "500 37.8px / 43.47px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace",
+            "fit": "(none)",
+            "measure": 182.50631713867188
+          },
+          "launch": {
+            "width": 116.72355651855469,
+            "height": 100.1708984375,
+            "computedWidth": "277.328px",
+            "boxSizing": "border-box",
+            "display": "flex"
+          }
+        },
+        "rowsFit": true,
+        "pagerBottom": 818.7704772949219,
+        "lastCellBottom": 722.3480834960938
+      },
+      "errors": [],
+      "checked": {
+        "scale": 1.4,
+        "cols": 3,
+        "fontSizeDesignPx": 37.8,
+        "fontSizeCssPx": 15.909493670886075,
+        "longLabel": {
+          "wordWidth": 182.50631713867188,
+          "availableWidth": 269,
+          "text": "ALDI GROCERY PICKUP",
+          "top": 457.0188903808594,
+          "bottom": 511.9050598144531,
+          "left": 147.1349334716797,
+          "right": 263.8584899902344,
+          "width": 116.72355651855469,
+          "height": 54.88616943359375,
+          "fontSize": 37.8,
+          "scrollHeight": 130,
+          "clientHeight": 130,
+          "scrollWidth": 277,
+          "clientWidth": 277,
+          "labelFit": "off",
+          "fitWidth": "174/269",
+          "computed": {
+            "width": "277.328px",
+            "maxWidth": "100%",
+            "boxSizing": "border-box",
+            "overflowWrap": "break-word",
+            "wordBreak": "normal",
+            "whiteSpace": "normal",
+            "font": "500 37.8px / 43.47px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace",
+            "fit": "(none)",
+            "measure": 182.50631713867188
+          },
+          "launch": {
+            "width": 116.72355651855469,
+            "height": 100.1708984375,
+            "computedWidth": "277.328px",
+            "boxSizing": "border-box",
+            "display": "flex"
+          }
+        }
+      }
+    },
+    {
+      "name": "home-max-1.8x-4col-long-name.png",
+      "path": "/workspace/chats/ae78fc5c6d35ff7ffeb810b7/artifacts/device-emulation/home-max-1.8x-4col-long-name.png",
+      "size": {
+        "width": 411,
+        "height": 914,
+        "dpr": 2.625
+      },
+      "metrics": {
+        "widgetGap": 17.67721176147461,
+        "dockGap": 145.45556640625,
+        "longName": "ALDI GROCERY PICKUP",
+        "canvasScale": 0.4208860759493671,
+        "viewport": {
+          "width": 411,
+          "height": 914,
+          "dpr": 2.625
+        },
+        "columns": [
+          207,
+          207,
+          207,
+          207
+        ],
+        "rowGap": 12,
+        "rows": [
+          {
+            "count": 4,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 4,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 4,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          },
+          {
+            "count": 3,
+            "topSpread": 0,
+            "bottomSpread": 0,
+            "iconTopSpread": 0,
+            "heightSpread": 0
+          }
+        ],
+        "labelHeights": [
+          52.268798828125,
+          52.268798828125,
+          52.268798828125,
+          52.268798828125,
+          52.268798828125,
+          52.268798828125,
+          52.268798828125,
+          52.268798828125,
+          52.26873779296875,
+          52.26873779296875,
+          52.26873779296875,
+          52.26873779296875,
+          52.268798828125,
+          52.268798828125,
+          52.268798828125
+        ],
+        "labelHeightSpread": 0.00006103515625,
+        "labelTops": [
+          328.0567626953125,
+          328.0567626953125,
+          328.0567626953125,
+          328.0567626953125,
+          431.3316650390625,
+          431.3316650390625,
+          431.3316650390625,
+          431.3316650390625,
+          534.6066284179688,
+          534.6066284179688,
+          534.6066284179688,
+          534.6066284179688,
+          637.8815307617188,
+          637.8815307617188,
+          637.8815307617188
+        ],
+        "iconHeights": [
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405059814453125,
+          40.405029296875,
+          40.405029296875,
+          40.405029296875
+        ],
+        "iconHeightSpread": 0.000030517578125,
+        "iconFontSizes": [
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          27.5337,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36,
+          36
+        ],
+        "fontSizes": [
+          36,
+          27.5337
+        ],
+        "effectiveFontSizes": [
+          15.151898734177216,
+          15.151898734177216,
+          15.151898734177216,
+          15.151898734177216,
+          15.151898734177216,
+          15.151898734177216,
+          11.58855094936709,
+          15.151898734177216,
+          15.151898734177216,
+          15.151898734177216,
+          15.151898734177216,
+          15.151898734177216,
+          15.151898734177216,
+          15.151898734177216,
+          15.151898734177216
+        ],
+        "overflow": [],
+        "wordOverflow": [],
+        "labels": [
+          {
+            "text": "Clock",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "121/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Camera",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "152/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Photos",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "150/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Music",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "116/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "ALDI GROCERY PICKUP",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "166/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Notes",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "123/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Calculator",
+            "fontSize": 27.5337,
+            "labelFit": "on",
+            "fitWidth": "239/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Layout",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "139/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Studio",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "138/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Settings",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "177/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Weather",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "177/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Calendar",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "183/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Messages",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "183/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Health",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "139/199",
+            "clientWidth": 207
+          },
+          {
+            "text": "Wallet",
+            "fontSize": 36,
+            "labelFit": "off",
+            "fitWidth": "143/199",
+            "clientWidth": 207
+          }
+        ],
+        "longLabel": {
+          "wordWidth": 173.830078125,
+          "availableWidth": 199,
+          "text": "ALDI GROCERY PICKUP",
+          "top": 431.3316650390625,
+          "bottom": 483.6004638671875,
+          "left": 28.727848052978516,
+          "right": 115.85126113891602,
+          "width": 87.1234130859375,
+          "height": 52.268798828125,
+          "fontSize": 36,
+          "scrollHeight": 124,
+          "clientHeight": 124,
+          "scrollWidth": 207,
+          "clientWidth": 207,
+          "labelFit": "off",
+          "fitWidth": "166/199",
+          "computed": {
+            "width": "207px",
+            "maxWidth": "100%",
+            "boxSizing": "border-box",
+            "overflowWrap": "break-word",
+            "wordBreak": "normal",
+            "whiteSpace": "normal",
+            "font": "500 36px / 41.4px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace",
+            "fit": "(none)",
+            "measure": 173.830078125
+          },
+          "launch": {
+            "width": 87.1234130859375,
+            "height": 98.22427368164062,
+            "computedWidth": "207px",
+            "boxSizing": "border-box",
+            "display": "flex"
+          }
+        },
+        "rowsFit": true,
+        "pagerBottom": 818.7704467773438,
+        "lastCellBottom": 690.1503295898438
+      },
+      "errors": [],
+      "checked": {
+        "scale": 1.8,
+        "cols": 4,
+        "fontSizeDesignPx": 36,
+        "fontSizeCssPx": 15.151898734177216,
+        "longLabel": {
+          "wordWidth": 173.830078125,
+          "availableWidth": 199,
+          "text": "ALDI GROCERY PICKUP",
+          "top": 431.3316650390625,
+          "bottom": 483.6004638671875,
+          "left": 28.727848052978516,
+          "right": 115.85126113891602,
+          "width": 87.1234130859375,
+          "height": 52.268798828125,
+          "fontSize": 36,
+          "scrollHeight": 124,
+          "clientHeight": 124,
+          "scrollWidth": 207,
+          "clientWidth": 207,
+          "labelFit": "off",
+          "fitWidth": "166/199",
+          "computed": {
+            "width": "207px",
+            "maxWidth": "100%",
+            "boxSizing": "border-box",
+            "overflowWrap": "break-word",
+            "wordBreak": "normal",
+            "whiteSpace": "normal",
+            "font": "500 36px / 41.4px ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, monospace",
+            "fit": "(none)",
+            "measure": 173.830078125
+          },
+          "launch": {
+            "width": 87.1234130859375,
+            "height": 98.22427368164062,
+            "computedWidth": "207px",
+            "boxSizing": "border-box",
+            "display": "flex"
+          }
+        }
+      }
+    },
+    {
+      "name": "studio-default-1.4x.png",
+      "path": "/workspace/chats/ae78fc5c6d35ff7ffeb810b7/artifacts/device-emulation/studio-default-1.4x.png",
+      "size": {
+        "width": 411,
+        "height": 914,
+        "dpr": 2.625
+      },
+      "metrics": null,
+      "errors": []
+    },
+    {
+      "name": "settings-home-control.png",
+      "path": "/workspace/chats/ae78fc5c6d35ff7ffeb810b7/artifacts/device-emulation/settings-home-control.png"
+    }
+  ]
+}

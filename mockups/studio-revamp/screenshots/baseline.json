@@ -1,0 +1,24 @@
+{
+  "captured": "2026-11-13",
+  "note": "Regenerated from the current build in the cloud browser at three widths. The old four files were the 2026-11-13 morning run, kept only in git history.",
+  "widths": {
+    "current-1440.png": {
+      "width": 1440,
+      "height": 900,
+      "bytes": 700595,
+      "sha256": "af7014fbce8dbdd3"
+    },
+    "current-320.png": {
+      "width": 320,
+      "height": 800,
+      "bytes": 229636,
+      "sha256": "03a3ae64386c3106"
+    },
+    "current-400.png": {
+      "width": 400,
+      "height": 820,
+      "bytes": 296300,
+      "sha256": "87bfc8525f34c76f"
+    }
+  }
+}

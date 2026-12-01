@@ -1,0 +1,194 @@
+[
+  {
+    "id": "a",
+    "problems": [],
+    "blocks": 8,
+    "layers": 8,
+    "facePanel": {
+      "pressed": [
+        "noise"
+      ],
+      "to": "absent",
+      "angle": null,
+      "grain": "55",
+      "dock": [
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "b",
+    "problems": [],
+    "blocks": 11,
+    "layers": 11,
+    "facePanel": {
+      "pressed": [
+        "solid"
+      ],
+      "to": "absent",
+      "angle": null,
+      "grain": null,
+      "dock": [
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "c",
+    "problems": [],
+    "blocks": 15,
+    "layers": 15,
+    "facePanel": {
+      "pressed": [
+        "solid"
+      ],
+      "to": "absent",
+      "angle": null,
+      "grain": null,
+      "dock": [
+        {
+          "kind": "toggle",
+          "on": true
+        },
+        {
+          "kind": "toggle",
+          "on": true
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        }
+      ]
+    }
+  },
+  {
+    "id": "d",
+    "problems": [],
+    "blocks": 8,
+    "layers": 8,
+    "facePanel": {
+      "pressed": [
+        "gradient"
+      ],
+      "to": "",
+      "angle": "135",
+      "grain": null,
+      "dock": [
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        },
+        {
+          "kind": "app",
+          "on": false
+        }
+      ]
+    }
+  }
+]

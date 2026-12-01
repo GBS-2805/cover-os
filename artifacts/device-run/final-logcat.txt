@@ -1,0 +1,92 @@
+--------- beginning of main
+11-12 20:19:41.372 W/livelock(  465): sample 2.312s
+11-12 20:19:48.877 D/AndroidRuntime( 3893): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+11-12 20:19:48.925 E/libc    ( 3893): Access denied finding property "persist.device_config.runtime_native_boot.profilebootclasspath"
+11-12 20:19:48.927 E/libc    ( 3893): Access denied finding property "persist.device_config.runtime_native_boot.enable_apex_image"
+11-12 20:19:48.927 I/AndroidRuntime( 3893): Using default boot image
+11-12 20:19:48.919 W/app_process( 3893): type=1400 audit(0.0:284): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=9643 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+11-12 20:19:48.923 I/chatty  ( 3893): uid=2000(shell) app_process identical 1 line
+11-12 20:19:48.923 W/app_process( 3893): type=1400 audit(0.0:286): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=9643 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+11-12 20:19:48.934 E/libc    ( 3893): Access denied finding property "persist.device_config.runtime_native_boot.disable_lock_profiling"
+11-12 20:19:48.934 I/AndroidRuntime( 3893): Leaving lock profiling enabled
+11-12 20:19:48.939 W/app_process( 3893): type=1400 audit(0.0:287): avc: denied { read } for name="u:object_r:device_config_runtime_native_boot_prop:s0" dev="tmpfs" ino=9643 scontext=u:r:shell:s0 tcontext=u:object_r:device_config_runtime_native_boot_prop:s0 tclass=file permissive=0
+11-12 20:19:48.940 E/libc    ( 3893): Access denied finding property "persist.device_config.runtime_native_boot.enable_generational_cc"
+11-12 20:19:49.032 I/app_process( 3893): Core platform API reporting enabled, enforcing=false
+11-12 20:19:50.066 D/app_process( 3893): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+11-12 20:19:50.070 D/app_process( 3893): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt66l.dat
+11-12 20:19:50.178 W/app_process( 3893): Unexpected CPU variant for X86 using defaults: x86_64
+11-12 20:19:50.216 I/app_process( 3893): The ClassLoaderContext is a special shared library.
+11-12 20:19:50.438 W/app_process( 3893): JNI RegisterNativeMethods: attempt to register 0 native methods for android.media.AudioAttributes
+11-12 20:19:50.569 D/AndroidRuntime( 3893): Calling main entry com.android.commands.input.Input
+--------- beginning of system
+11-12 20:19:50.677 D/AutofillManagerService(  542): onBackKeyPressed()
+11-12 20:19:50.727 D/AndroidRuntime( 3893): Shutting down VM
+11-12 20:19:50.760 D/goldfish-address-space(  308): claimShared: Ask to claim region [0x3fa32c000 0x3fa527000]
+11-12 20:19:50.945 I/hwservicemanager(  177): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device manifest.
+11-12 20:19:50.956 I/Gralloc4( 1069): mapper 4.x is not supported
+11-12 20:19:50.984 D/HostConnection( 1069): createUnique: call
+11-12 20:19:51.016 D/HostConnection( 1069): HostConnection::get() New Host Connection established 0x75d620d0ab10, tid 1093
+11-12 20:19:51.016 D/goldfish-address-space( 1069): allocate: Ask for block of size 0x100
+11-12 20:19:51.053 W/InputReader(  542): Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.058 W/InputReader(  542): Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.058 W/InputReader(  542): Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.059 W/InputReader(  542): Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.059 W/InputReader(  542): Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.059 W/InputReader(  542): Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.059 W/InputReader(  542): Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.060 W/InputReader(  542): Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.060 W/InputReader(  542): Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.061 W/InputReader(  542): Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.067 W/InputReader(  542): Device virtio_input_multi_touch_7 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.067 W/InputReader(  542): Device virtio_input_multi_touch_4 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.068 W/InputReader(  542): Device virtio_input_multi_touch_11 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.068 W/InputReader(  542): Device virtio_input_multi_touch_10 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.070 D/goldfish-address-space( 1069): allocate: ioctl allocate returned offset 0x3f7ffe000 size 0x2000
+11-12 20:19:51.068 W/InputReader(  542): Device virtio_input_multi_touch_5 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.078 W/InputReader(  542): Device virtio_input_multi_touch_2 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.078 W/InputReader(  542): Device virtio_input_multi_touch_6 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.079 W/InputReader(  542): Device virtio_input_multi_touch_8 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.079 W/InputReader(  542): Device virtio_input_multi_touch_3 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.079 W/InputReader(  542): Device virtio_input_multi_touch_9 is associated with display ADISPLAY_ID_NONE.
+11-12 20:19:51.509 W/Looper  (  542): Slow dispatch took 173ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=null m=53
+11-12 20:19:51.679 D/HostConnection( 1069): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+11-12 20:19:51.890 D/HostConnection(  542): HostConnection::get() New Host Connection established 0x75d620d1de90, tid 1327
+11-12 20:19:52.270 D/HostConnection(  542): HostComposition ext ANDROID_EMU_CHECKSUM_HELPER_v1 ANDROID_EMU_native_sync_v2 ANDROID_EMU_dma_v1 ANDROID_EMU_direct_mem ANDROID_EMU_host_composition_v1 ANDROID_EMU_host_composition_v2 ANDROID_EMU_vulkan ANDROID_EMU_deferred_vulkan_commands ANDROID_EMU_vulkan_null_optional_strings ANDROID_EMU_vulkan_create_resources_with_requirements ANDROID_EMU_YUV_Cache ANDROID_EMU_vulkan_ignored_handles ANDROID_EMU_has_shared_slots_host_memory_allocator ANDROID_EMU_vulkan_free_memory_sync ANDROID_EMU_vulkan_shader_float16_int8 ANDROID_EMU_vulkan_async_queue_submit ANDROID_EMU_sync_buffer_data ANDROID_EMU_vulkan_async_qsri ANDROID_EMU_read_color_buffer_dma ANDROID_EMU_hwc_color_transform GL_OES_EGL_image_external_essl3 GL_OES_vertex_array_object GL_KHR_texture_compression_astc_ldr ANDROID_EMU_host_side_tracing ANDROID_EMU_gles_max_version_3_0 
+11-12 20:19:52.294 D/EGL_emulation(  542): eglCreateContext: 0x75d610d94800: maj 3 min 0 rcv 3
+11-12 20:19:52.306 D/EGL_emulation(  542): eglMakeCurrent: 0x75d610d94800: ver 3 0 (tinfo 0x75d5b0d7a180) (first time)
+11-12 20:19:52.527 I/ndroid.systemu(  703): NativeAlloc concurrent copying GC freed 151442(9534KB) AllocSpace objects, 69(1444KB) LOS objects, 49% free, 6871KB/13MB, paused 313us total 1.565s
+11-12 20:19:52.528 W/ndroid.systemu(  703): Reducing the number of considered missed Gc histogram windows from 149 to 100
+11-12 20:19:52.804 I/os.lumen.cover( 3723): Background young concurrent copying GC freed 2486(209KB) AllocSpace objects, 8(712KB) LOS objects, 19% free, 4148KB/5147KB, paused 12.699ms total 285.988ms
+11-12 20:19:52.837 I/Choreographer( 3723): Skipped 96 frames!  The application may be doing too much work on its main thread.
+11-12 20:19:53.061 D/goldfish-address-space(  308): claimShared: Ask to claim region [0x3fa538000 0x3fa733000]
+11-12 20:19:53.101 W/Looper  (  542): Slow dispatch took 121ms android.ui h=com.android.server.wm.DisplayPolicy$PolicyHandler c=com.android.server.wm.-$$Lambda$DisplayPolicy$HbdRZfPpJ53Wnk7_Ueb0ycyz_AQ@2169c3e m=0
+11-12 20:19:53.343 D/goldfish-address-space(  308): claimShared: Ask to claim region [0x3fb10d000 0x3fb308000]
+11-12 20:19:53.463 D/goldfish-address-space(  308): claimShared: Ask to claim region [0x3fb9eb000 0x3fbbe6000]
+11-12 20:19:53.723 I/OpenGLRenderer( 3723): Davey! duration=2472ms; Flags=1, IntendedVsync=1631875615975, Vsync=1633475615911, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1633482816390, AnimationStart=1633482829865, PerformTraversalsStart=1633482834504, DrawStart=1633975215477, SyncQueued=1634000063865, SyncStart=1634020092225, IssueDrawCommandsStart=1634020473774, SwapBuffers=1634331208044, FrameCompleted=1634368241380, DequeueBufferDuration=1331809, QueueBufferDuration=18694157, GpuCompleted=0, 
+11-12 20:19:54.083 W/system_server(  542): Long monitor contention with owner android.anim (563) at void com.android.server.wm.WindowSurfacePlacer$Traverser.run()(WindowSurfacePlacer.java:59) waiters=0 in void com.android.server.wm.WindowManagerService$H.handleMessage(android.os.Message) for 300ms
+11-12 20:19:54.647 I/Choreographer( 3852): Skipped 61 frames!  The application may be doing too much work on its main thread.
+11-12 20:19:54.763 W/system_server(  542): Long monitor contention with owner Binder:542_11 (1683) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:976) waiters=0 in void com.android.server.wm.WindowSurfacePlacer$Traverser.run() for 527ms
+11-12 20:19:54.796 I/OpenGLRenderer( 3852): Davey! duration=1560ms; Flags=0, IntendedVsync=1633808952695, Vsync=1633808952695, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1633823989336, AnimationStart=1633823993494, PerformTraversalsStart=1633823996339, DrawStart=1635141055015, SyncQueued=1635248683687, SyncStart=1635262040352, IssueDrawCommandsStart=1635284724774, SwapBuffers=1635374417036, FrameCompleted=1635382836954, DequeueBufferDuration=1214598, QueueBufferDuration=4716072, GpuCompleted=0, 
+11-12 20:19:54.808 D/EglHelper(  703): createEglContext start
+11-12 20:19:54.832 D/EGL_emulation(  703): eglCreateContext: 0x75d610dc1880: maj 3 min 0 rcv 3
+11-12 20:19:54.833 D/EglHelper(  703): createEglContext done
+11-12 20:19:54.833 D/EglHelper(  703): createEglSurface start
+11-12 20:19:54.872 I/Choreographer(  542): Skipped 44 frames!  The application may be doing too much work on its main thread.
+11-12 20:19:54.922 D/goldfish-address-space(  308): claimShared: Ask to claim region [0x3fa946000 0x3fae21000]
+11-12 20:19:54.947 I/OpenGLRenderer( 3852): Davey! duration=1291ms; Flags=0, IntendedVsync=1634275615879, Vsync=1635292282505, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1635293006602, AnimationStart=1635293014256, PerformTraversalsStart=1635294598390, DrawStart=1635359624687, SyncQueued=1635461265151, SyncStart=1635485984556, IssueDrawCommandsStart=1635486499285, SwapBuffers=1635521783017, FrameCompleted=1635592062067, DequeueBufferDuration=38651484, QueueBufferDuration=29882850, GpuCompleted=0, 
+11-12 20:19:55.095 D/EglHelper(  703): createEglSurface done
+11-12 20:19:55.316 I/os.lumen.cover( 3723): Background concurrent copying GC freed 3626(385KB) AllocSpace objects, 23(1976KB) LOS objects, 49% free, 3575KB/7151KB, paused 3.507ms total 1.103s
+11-12 20:19:55.500 I/Choreographer( 3852): Skipped 50 frames!  The application may be doing too much work on its main thread.
+11-12 20:19:55.673 W/system_server(  542): Long monitor contention with owner Binder:542_16 (1954) at void com.android.server.wm.TaskChangeNotificationController.forAllLocalListeners(com.android.server.wm.TaskChangeNotificationController$TaskStackConsumer, android.os.Message)(TaskChangeNotificationController.java:351) waiters=0 in void com.android.server.wm.WindowAnimator.lambda$new$1$WindowAnimator(long) for 109ms
+11-12 20:19:55.798 I/Choreographer( 3723): Skipped 177 frames!  The application may be doing too much work on its main thread.
+11-12 20:19:56.346 I/OpenGLRenderer( 3723): Davey! duration=3487ms; Flags=0, IntendedVsync=1633492282577, Vsync=1636442282459, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1636444110197, AnimationStart=1636444123963, PerformTraversalsStart=1636469654255, DrawStart=1636470001259, SyncQueued=1636481463406, SyncStart=1636493370120, IssueDrawCommandsStart=1636493617797, SwapBuffers=1636937620748, FrameCompleted=1636991395103, DequeueBufferDuration=11036546, QueueBufferDuration=24144141, GpuCompleted=0, 
+11-12 20:19:56.629 I/OpenGLRenderer( 3723): Davey! duration=775ms; Flags=0, IntendedVsync=1636492282457, Vsync=1636608949119, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1636613348020, AnimationStart=1636613353521, PerformTraversalsStart=1636672639517, DrawStart=1636996827524, SyncQueued=1637006200617, SyncStart=1637012397889, IssueDrawCommandsStart=1637013023597, SwapBuffers=1637236451419, FrameCompleted=1637274354794, DequeueBufferDuration=1094170, QueueBufferDuration=25173851, GpuCompleted=0, 
+11-12 20:19:56.655 I/Choreographer( 3723): Skipped 36 frames!  The application may be doing too much work on its main thread.
+11-12 20:19:57.121 I/OpenGLRenderer( 3723): Davey! duration=1069ms; Flags=0, IntendedVsync=1636692282449, Vsync=1637292282425, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1637300958117, AnimationStart=1637300965952, PerformTraversalsStart=1637410819233, DrawStart=1637423691537, SyncQueued=1637425135035, SyncStart=1637429309878, IssueDrawCommandsStart=1637443385096, SwapBuffers=1637745506335, FrameCompleted=1637765967620, DequeueBufferDuration=1147822, QueueBufferDuration=17593936, GpuCompleted=0, 
+11-12 20:19:57.385 D/goldfish-address-space(  308): claimShared: Ask to claim region [0x3f8000000 0x3f84db000]
+11-12 20:19:59.789 E/TaskPersister(  542): File error accessing recents directory (directory doesn't exist?).
+11-12 20:20:00.152 W/Looper  (  542): Slow dispatch took 139ms main h=com.android.server.AlarmManagerService$AlarmHandler c=com.android.server.-$$Lambda$AlarmManagerService$3$jIkPWjqS66vG6aFVQoHxR2w4HPE@70376dd m=0
+11-12 20:20:00.196 I/OpenGLRenderer( 3723): Davey! duration=3212ms; Flags=0, IntendedVsync=1637542282415, Vsync=1637575615747, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=1637575700422, AnimationStart=1637575707816, PerformTraversalsStart=1637700436483, DrawStart=1637700824293, SyncQueued=1637701974149, SyncStart=1637777368672, IssueDrawCommandsStart=1637777625176, SwapBuffers=1640745613892, FrameCompleted=1640830237177, DequeueBufferDuration=8421290, QueueBufferDuration=40343270, GpuCompleted=0, 
+11-12 20:20:00.236 D/KeyguardClockSwitch(  703): Updating clock: 820
+--------- beginning of kernel
+11-12 20:20:04.560 D/logd    (    0): logdr: UID=2000 GID=2000 PID=3912 n tail=0 logMask=99 pid=0 start=0ns timeout=0ns

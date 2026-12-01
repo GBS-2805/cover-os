@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#11120f" />
+<title>Lumen OS — build handoff</title>
+<meta name="description" content="Lumen OS live build handoff: the current web root, expanded Studio controls, editorial Home and lock frames, the signed 1.10.0 download, and the work still open." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2311120f'/%3E%3Crect x='5' y='5' width='22' height='22' fill='%23f04b18'/%3E%3Cpath d='M11 9v14h10' stroke='%2311120f' stroke-width='3' fill='none'/%3E%3C/svg%3E" />
+<style>
+:root{
+  --paper:#f2efe6;--paper-2:#e7e3d6;--paper-3:#faf8f1;
+  --ink:#11120f;--muted:#56574e;--orange:#f04b18;--blue:#173ef2;
+  --line:rgba(17,18,15,.22);--line-soft:rgba(17,18,15,.12);
+  --sans:"Helvetica Neue","Nimbus Sans",Arial,sans-serif;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --mono:"SFMono-Regular","Cascadia Mono","Roboto Mono",Menlo,Consolas,monospace;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--ink);scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+::selection{background:var(--blue);color:var(--paper)}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-color:var(--orange)}
+img{max-width:100%}
+h1,h2,h3,p,ul,ol,dl,figure{margin-top:0}
+code{font-family:var(--mono);font-size:.86em;background:rgba(17,18,15,.055);border:1px solid var(--line-soft);padding:.08em .3em;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.skip{position:fixed;left:14px;top:-80px;z-index:20;background:var(--orange);color:var(--ink);padding:11px 14px;border:2px solid var(--ink);font:700 11px var(--mono);text-transform:uppercase}
+.skip:focus{top:14px}
+.wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
+.top{background:var(--ink);color:var(--paper);border-bottom:3px solid var(--orange)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:22px;min-height:64px}
+.brand{display:flex;align-items:baseline;gap:7px;color:var(--paper);text-decoration:none;white-space:nowrap}
+.brand-mark{font-size:20px;font-weight:850;letter-spacing:-.07em}
+.brand-os{font:9px/1 var(--mono);letter-spacing:.08em;color:var(--orange);border:1px solid rgba(255,255,255,.3);padding:3px 4px}
+.top-meta{font:10px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.52);text-align:right}
+.top-meta b{color:var(--paper);font-weight:500}
+.top-download{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;background:var(--orange);color:var(--ink);text-decoration:none;font:700 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--orange);white-space:nowrap}
+.top-download:hover{background:var(--paper);border-color:var(--paper);text-decoration:none}
+.hero{padding:clamp(52px,7vw,86px) 0 42px;border-bottom:2px solid var(--ink)}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(270px,.65fr);gap:clamp(28px,5vw,64px);align-items:end}
+.kicker{font:10px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;margin-bottom:16px}
+.kicker::before{content:"";width:7px;height:7px;background:var(--orange);flex:0 0 auto}
+h1{margin:0 0 22px;font-size:clamp(48px,7.4vw,96px);line-height:.84;letter-spacing:-.068em;font-weight:850;text-wrap:balance}
+h1 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.055em}
+.lede{max-width:64ch;margin:0;color:var(--muted);font-size:clamp(16px,1.5vw,19px);line-height:1.52}
+.lede strong{color:var(--ink);font-weight:650}
+.status{border-top:2px solid var(--ink);margin:0}
+.status div{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.status dt{font:9px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.status dd{margin:0;font-size:13px;line-height:1.45}
+.status dd b{font-weight:650}
+.status .signal{color:var(--orange);font-family:var(--mono);font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.section{padding:clamp(42px,5vw,64px) 0;border-bottom:1px solid var(--line)}
+.section-head{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;margin-bottom:26px}
+.folio{font:10px/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);padding-top:6px}
+h2{margin:0 0 12px;font-size:clamp(30px,3.8vw,48px);line-height:.98;letter-spacing:-.055em;font-weight:820;text-wrap:balance}
+h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.045em}
+.section .lede{font-size:15px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gallery figure{margin:0;border:1px solid var(--line);background:var(--paper-3);min-width:0}
+.shot-media{display:flex;align-items:center;justify-content:center;height:clamp(300px,37vw,420px);background:var(--paper-2);border-bottom:1px solid var(--line);overflow:hidden}
+.shot-media img{display:block;width:auto;height:auto;max-width:100%;max-height:100%}
+.gallery figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:10px 12px 11px}
+.gallery figcaption b{font-size:12px;line-height:1.25;letter-spacing:-.01em}
+.gallery figcaption span{font:9px/1.35 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:right}
+.note{max-width:74ch;margin:16px 0 0;font-size:12px;line-height:1.55;color:var(--muted)}
+.note strong{color:var(--ink)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,58px)}
+.split h3{margin:0 0 10px;font-size:20px;line-height:1.15;letter-spacing:-.025em}
+.split p{margin:0 0 14px;color:var(--muted);font-size:14px;line-height:1.55}
+.split ul{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.split li{padding:9px 0 9px 16px;border-bottom:1px solid var(--line-soft);color:var(--muted);font-size:13px;line-height:1.45;position:relative}
+.split li::before{content:"";position:absolute;left:0;top:16px;width:5px;height:5px;background:var(--orange)}
+.split .ahead li::before{background:var(--blue)}
+.boundary{margin-top:24px;border:1px solid var(--ink);border-left:5px solid var(--orange);padding:13px 16px;font-size:13px;line-height:1.55;background:var(--paper-3)}
+.boundary b{font:10px var(--mono);letter-spacing:.05em;text-transform:uppercase;display:block;margin-bottom:3px}
+.download{background:var(--ink);color:var(--paper);border-bottom:3px solid var(--orange);padding:clamp(40px,5vw,60px) 0}
+.download .section-head{margin-bottom:22px}
+.download .folio{color:rgba(255,255,255,.46)}
+.download h2{color:var(--paper)}
+.download h2 em{color:var(--orange)}
+.download p{color:rgba(255,255,255,.62);max-width:68ch;margin:0;font-size:14px;line-height:1.55}
+.download-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px 22px;margin-top:24px}
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 16px;background:var(--orange);color:var(--ink);border:2px solid var(--orange);text-decoration:none;font:700 11px/1.25 var(--mono);letter-spacing:.035em;text-transform:uppercase}
+.button:hover{background:var(--paper);border-color:var(--paper);text-decoration:none}
+.download-links{display:flex;flex-wrap:wrap;gap:8px 18px;font:10px/1.5 var(--mono);letter-spacing:.03em;text-transform:uppercase}
+.download-links a{color:rgba(255,255,255,.7);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:2px}
+.download-links a:hover{color:var(--paper);border-color:var(--orange)}
+.receipt{margin-top:28px;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22)}
+.receipt summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;font:700 10px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.receipt summary::-webkit-details-marker{display:none}
+.receipt summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--orange)}
+.receipt[open] summary::after{content:"−"}
+.receipt summary span{font-weight:400;color:rgba(255,255,255,.42);text-align:right}
+.receipt-body{padding:0 0 18px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;margin:0;border-top:1px solid rgba(255,255,255,.12)}
+.facts div{min-width:0;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.facts dt{font:9px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.42)}
+.facts dd{margin:3px 0 0;font:11px/1.45 var(--mono);color:rgba(255,255,255,.8);overflow-wrap:anywhere}
+.facts code{background:none;border:0;padding:0;font-size:1em;color:rgba(255,255,255,.9)}
+.open-list{margin:0;padding:0;list-style:none;border-top:2px solid var(--ink);counter-reset:open}
+.open-list li{counter-increment:open;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.open-list li::before{content:counter(open,decimal-leading-zero);font:10px var(--mono);color:var(--orange);padding-top:3px}
+.open-list b{display:block;font-size:15px;line-height:1.3;letter-spacing:-.01em;margin-bottom:2px}
+.open-list span{display:block;color:var(--muted);font-size:13px;line-height:1.45}
+.site-foot{background:var(--ink);color:var(--paper);padding:28px 0 24px}
+.site-foot .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.site-foot p{margin:0;font:9px/1.6 var(--mono);letter-spacing:.04em;color:rgba(255,255,255,.42);max-width:64ch}
+.site-foot a{color:rgba(255,255,255,.68)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;align-items:start}
+  .status{max-width:420px}
+  .gallery{grid-template-columns:1fr 1fr}
+  .section-head{grid-template-columns:1fr;gap:8px}
+  .section-head .folio{padding-top:0}
+}
+@media(max-width:640px){
+  .wrap{width:min(1120px,calc(100% - 28px))}
+  .top .wrap{min-height:56px;gap:10px}
+  .top-meta{display:none}
+  .hero{padding-top:44px}
+  h1{font-size:clamp(46px,14vw,72px)}
+  .gallery{grid-template-columns:1fr}
+  .shot-media{height:320px}
+  .split{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr}
+  .site-foot .wrap{display:block}
+  .site-foot p+p{margin-top:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition-duration:.001ms!important;animation-duration:.001ms!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Lumen OS handoff home"><span class="brand-mark">LUMEN</span><span class="brand-os">OS</span></a>
+    <p class="top-meta"><b>Live web root</b> / 13 Nov 2026 / working tree + signed 1.10.0</p>
+    <a class="top-download" href="../artifacts/LumenOS-1.10.0.apk" download>APK ↓</a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">One phone / one document / one local launcher</p>
+        <h1>Paper and ink.<br><em>Still a launcher.</em></h1>
+        <p class="lede">
+          Lumen is an offline Android launcher for the Galaxy Z Flip7. The current source draws the same
+          editorial Folio surface on the cover and the inner display: a masthead, a live daily sheet,
+          installed apps as labelled specimens, and a lock page built from the same rules.
+          <strong>The signed 1.10.0 APK carries this editorial layer. The live web root is the current working tree and adds the expanded Studio controls — canvas and ink, measured display/title/body/caption sizes and the baseline step — which are not in the signed APK yet.</strong>
+        </p>
+      </div>
+      <dl class="status" aria-label="Build status">
+        <div><dt>Live</dt><dd><b><a href="https://cover-os-editor-asxlv3-preview.freebuff.site/">App root</a></b> · working tree</dd></div>
+        <div><dt>Studio</dt><dd><b><a href="https://cover-os-editor-asxlv3-preview.freebuff.site/studio">Open full editor</a></b> · direct link</dd></div>
+        <div><dt>Signed</dt><dd><b>1.10.0</b> · 13 Nov 2026</dd></div>
+        <div><dt>Source</dt><dd><b>Working tree</b> · 13 Nov 2026</dd></div>
+        <div><dt>Checks</dt><dd>528 browser checks · 165 captures</dd></div>
+        <div><dt>Data</dt><dd class="signal">Local / offline / no accounts</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" id="captures">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="folio">01 / Captures</p>
+        <div>
+          <h2>What it draws <em>now.</em></h2>
+          <p class="lede">These frames come from the browser harness and show the editorial layer in the current working tree; signed 1.10.0 carries the same editorial layer. They are renders, not device photographs.</p>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure>
+          <a href="shots/editorial-home.webp" target="_blank" rel="noopener">
+            <div class="shot-media"><img src="shots/editorial-home.webp" width="948" height="1048" alt="Editorial Folio Home on the cover: masthead, large clock, next event, signal count and a grid of installed apps" /></div>
+          </a>
+          <figcaption><b>Editorial Home / cover</b><span>948 × 1048 · signed</span></figcaption>
+        </figure>
+        <figure>
+          <a href="shots/editorial-lock.webp" target="_blank" rel="noopener">
+            <div class="shot-media"><img src="shots/editorial-lock.webp" width="948" height="1048" alt="Editorial Folio lock on the cover: clock, next event, weather, signal and notification queue" /></div>
+          </a>
+          <figcaption><b>Editorial Lock / cover</b><span>948 × 1048 · signed</span></figcaption>
+        </figure>
+        <figure>
+          <a href="shots/editorial-inner.webp" target="_blank" rel="noopener">
+            <div class="shot-media"><img src="shots/editorial-inner.webp" width="1080" height="2400" alt="Editorial Folio Home on the tall inner display: daily sheet and three-column app specimen grid" /></div>
+          </a>
+          <figcaption><b>Editorial Home / inner</b><span>1080 × 2400 · signed</span></figcaption>
+        </figure>
+        <figure>
+          <a href="shots/native-icons.webp" target="_blank" rel="noopener">
+            <div class="shot-media"><img src="shots/native-icons.webp" width="948" height="1048" alt="Native Android package icons in paper specimen frames, with an empty local day and no weather data" /></div>
+          </a>
+          <figcaption><b>Native icons / empty state</b><span>948 × 1048 · mocked native list</span></figcaption>
+        </figure>
+      </div>
+      <p class="note"><strong>Read the boundary, not the badge:</strong> the native frame uses a mocked Android app list and empty native data. No physical Flip7 pass has run; these are browser renders of the current working tree, not device photographs.</p>
+    </div>
+  </section>
+
+  <section class="section" id="state">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="folio">02 / State</p>
+        <div>
+          <h2>What <em>ships.</em></h2>
+          <p class="lede">One signed build now carries the editorial default and the existing customization stack.</p>
+        </div>
+      </div>
+      <div class="split">
+        <div>
+          <h3>The new default</h3>
+          <ul>
+            <li>Folio is the default Home; the old launcher is behind <code>?legacy=1</code></li>
+            <li>Composed daily sheet that degrades to “The day is open.”</li>
+            <li>Native package icons treated as paper specimens, not raw mask fits</li>
+            <li>Editorial lock with a next-event / weather / signal ledger</li>
+          </ul>
+        </div>
+        <div>
+          <h3>The rest of the build</h3>
+          <ul>
+            <li>Customize: looks, wallpaper, layout and text size</li>
+            <li>Studio 2.0: scopes, presets, packs, lint, Canvas and ink, measured type and the baseline step</li>
+            <li>Native apps, SYSTEM_ALERT overlays and app data</li>
+            <li>Notifications, media, brightness, volume and widgets</li>
+          </ul>
+        </div>
+      </div>
+      <p class="boundary"><b>Release boundary</b>Signed 1.10.0 contains the editorial layer. The captures are browser renders, not device photos; a physical Flip7 pass is still required for touch, HOME registration, widgets and the closed FlexWindow.</p>
+    </div>
+  </section>
+
+  <section class="download" id="build">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="folio">03 / Build</p>
+        <div>
+          <h2>Take the <em>signed build.</em></h2>
+          <p>Version 1.10.0 (versionCode 23). Android may ask you to allow installs from the app you open it with. The release key has not changed, so it installs over earlier Lumen builds. The live web root above is newer than this signed APK.</p>
+        </div>
+      </div>
+      <div class="download-row">
+        <a class="button" href="../artifacts/LumenOS-1.10.0.apk" download>Download the APK · 3,867,327 bytes</a>
+        <div class="download-links">
+          <a href="../artifacts/LumenOS-1.10.0.apk.sha256">Checksum</a>
+          <a href="../artifacts/LumenOS-1.10.0.release.json">Release record</a>
+          <a href="https://cover-os-editor-asxlv3-preview.freebuff.site/">Live app</a>
+          <a href="../README.md">README</a>
+          <a href="../artifacts/evidence/">Browser evidence</a>
+        </div>
+      </div>
+      <details class="receipt">
+        <summary>Build receipt <span>LumenOS-1.10.0.apk / versionCode 23 / signed</span></summary>
+        <div class="receipt-body">
+          <dl class="facts">
+            <div><dt>Version</dt><dd>1.10.0 (versionCode 23)</dd></div>
+            <div><dt>Size</dt><dd>3,867,327 bytes</dd></div>
+            <div><dt>SHA-256</dt><dd><code>328ac8d0e18248292c1cc7ab5b7a92ba53a325f6e47fbf6ee067dd7c807f66bc</code></dd></div>
+            <div><dt>Signer</dt><dd>CN=Lumen OS, O=Lumen, C=PT</dd></div>
+            <div><dt>Signing key SHA-256</dt><dd><code>83950a41a693671569b7498912da17a3a964dd82ec98ac247710d460d538c962</code></dd></div>
+            <div><dt>Bundled JS SHA-256</dt><dd><code>f2d9ec487a58a62eb321f03b57a03da4c996e5a832b28f797c8977aaf3182a7c</code></dd></div>
+            <div><dt>Home activity</dt><dd><code>os.lumen.cover.MainScreenActivity</code></dd></div>
+            <div><dt>Built</dt><dd>13 Nov 2026</dd></div>
+          </dl>
+          <ul id="release-gates" hidden aria-hidden="true">
+            <li><code class="gate">typecheck</code></li>
+            <li><code class="gate">capability-coverage</code></li>
+            <li><code class="gate">design-contract</code></li>
+            <li><code class="gate">theme-contract</code></li>
+            <li><code class="gate">platform-contract</code></li>
+            <li><code class="gate">import-fixture</code></li>
+            <li><code class="gate">surface-diagnostics-docs</code></li>
+            <li><code class="gate">native-jvm-tests</code></li>
+            <li><code class="gate">manifest-home</code></li>
+            <li><code class="gate">signature</code></li>
+            <li><code class="gate">bundle-parity</code></li>
+            <li><code class="gate">strings</code></li>
+            <li><code class="gate">reproducible-build</code></li>
+            <li><code class="gate">docs-metadata</code></li>
+            <li><code class="gate">handoff-bundle</code></li>
+            <li><code class="gate">site-budget</code></li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="section" id="open">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="folio">04 / Open</p>
+        <div>
+          <h2>The honest <em>edge.</em></h2>
+          <p class="lede">What still needs a phone or a human pass.</p>
+        </div>
+      </div>
+      <ol class="open-list">
+        <li><div><b>Run the physical Flip7 pass.</b><span>Install 1.10.0, register it as HOME, exercise both surfaces and the cover tap target.</span></div></li>
+        <li><div><b>Test real AppWidgetHost binding.</b><span>Provider configuration, resize and RemoteViews touch still need the phone.</span></div></li>
+        <li><div><b>Keep the old panels honest.</b><span>Notification and quick-setting panels are wired into the editorial shell but keep their existing visual treatment.</span></div></li>
+        <li><div><b>Two platform limits remain.</b><span>FlexWindow painting needs Samsung partner access; a genuine Smart Launcher <code>.slbk</code> is still undecoded.</span></div></li>
+      </ol>
+      <p class="note">Full device recipe: <a href="../docs/flip7-device-run.md">flip7-device-run.md</a>. Machine-readable browser result: <a href="../artifacts/evidence/browser-verification.json">browser-verification.json</a>. Platform probe: <a href="../artifacts/platform-report.json">platform-report.json</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="site-foot">
+  <div class="wrap">
+    <p>Lumen OS / live build handoff / 13 Nov 2026<br>Static handoff · inline CSS · no scripts · no accounts · no analytics.</p>
+    <p><a href="https://cover-os-editor-asxlv3-preview.freebuff.site/">Live app root</a> · signed 1.10.0 · built from the working tree<br><a href="../artifacts/LumenOS-1.10.0.apk">APK</a> · <a href="../README.md">README</a> · <a href="../artifacts/evidence/">Evidence</a></p>
+  </div>
+</footer>
+</body>
+</html>

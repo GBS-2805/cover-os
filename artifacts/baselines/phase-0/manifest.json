@@ -1,0 +1,42 @@
+{
+  "phase": "phase-0",
+  "capturedAt": "2026-11-12T22:59:14.666Z",
+  "conditions": {
+    "version": "1.9.1",
+    "versionCode": 22,
+    "playwright": "1.65.0",
+    "browserRuntime": "scripts/prepare-browser-runtime.sh (3 variables)",
+    "clock": "2026-03-14T09:41:00.000Z",
+    "deviceScaleFactor": 1,
+    "animations": "disabled at screenshot time, captured only after three identical frames",
+    "comparison": "pixel diff: fail above 600 pixels with a channel delta >12, or a size change",
+    "storage": "localStorage cleared and page reloaded before every capture",
+    "viewports": {
+      "cover": "948x1048",
+      "inner": "1080x2400"
+    },
+    "queries": {
+      "cover": "?app=1",
+      "inner": "?app=1&surface=main"
+    },
+    "screens": [
+      "lock",
+      "home",
+      "shade",
+      "drawer",
+      "settings"
+    ]
+  },
+  "captures": {
+    "cover-lock.png": "e378164bd372b92342b338b1b3292f73fe978375b2674681af2f66b4fec84763",
+    "cover-home.png": "25c9d0cd852eec43e6a901de0f3e50f0c553fa6bb82039faf52b86856569db1d",
+    "cover-shade.png": "b17ad039b48ddad700c0bd49015887353a8c5ee71d3399a6fcf1d6305fc8bdc0",
+    "cover-drawer.png": "16313dd2fedd925267c97c5537d57c268db983eea81c1634dabfa7e40b0188c6",
+    "cover-settings.png": "7b01fb7baaea0909f3da2d405284fb6f440c94e6c3c7565e9c9d491d90bada9b",
+    "inner-lock.png": "763907007425f99f874c425614e341298bd95a1b211b815df6ecbd47a2fc6908",
+    "inner-home.png": "85a3924c98c7c09f3d303f2d7c976e403c6672d6d92a90afd18248dcae9474bb",
+    "inner-shade.png": "1c348e8bdc49f4b337ab4b5c8028339233c17232925e6000f6354ced6e60d9c7",
+    "inner-drawer.png": "9fb84e99f259ae1113080a9668635bd95f0272c53a9d025332affb1052bbcb03",
+    "inner-settings.png": "cc0209d700e1a625163c4ebc26a34651edb5d8567a4ee9c1fd2ae412aba1a435"
+  }
+}

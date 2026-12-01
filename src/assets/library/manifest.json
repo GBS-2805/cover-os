@@ -1,0 +1,574 @@
+{
+  "v": 1,
+  "generatedAt": "2026-11-11",
+  "budget": {
+    "totalBytes": 4718592,
+    "fontBytes": 1048576,
+    "wallpaperBytes": 2516582,
+    "patternBytes": 524288
+  },
+  "assets": [
+    {
+      "id": "font-fraunces",
+      "kind": "font",
+      "name": "Fraunces",
+      "path": "fonts/fraunces.woff2",
+      "family": "Fraunces",
+      "weight": "100 900",
+      "style": "normal",
+      "source": "https://fonts.google.com/specimen/Fraunces",
+      "author": "The Fraunces Project Authors",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/OFL.txt",
+      "licenseFile": "fonts/licenses/fraunces-OFL.txt",
+      "retrievedAt": "2026-11-11",
+      "files": [
+        {
+          "path": "fonts/fraunces.woff2",
+          "sha256": "7f9d191d999336d3b9790afa72e1358e50a13b06d4f289341e92a311967a80f9",
+          "bytes": 36620,
+          "width": 0,
+          "height": 0,
+          "format": "woff2"
+        }
+      ]
+    },
+    {
+      "id": "font-instrument-serif",
+      "kind": "font",
+      "name": "Instrument Serif",
+      "path": "fonts/instrument-serif.woff2",
+      "family": "Instrument Serif",
+      "weight": "400",
+      "style": "normal",
+      "source": "https://fonts.google.com/specimen/Instrument+Serif",
+      "author": "The Instrument Serif Project Authors",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/OFL.txt",
+      "licenseFile": "fonts/licenses/instrument-serif-OFL.txt",
+      "retrievedAt": "2026-11-11",
+      "files": [
+        {
+          "path": "fonts/instrument-serif.woff2",
+          "sha256": "5eb09b5ac0e28b67c2f041c8ba6d244604ca0c0980d65912ab2d47fed84ddc31",
+          "bytes": 21032,
+          "width": 0,
+          "height": 0,
+          "format": "woff2"
+        }
+      ]
+    },
+    {
+      "id": "font-space-grotesk",
+      "kind": "font",
+      "name": "Space Grotesk",
+      "path": "fonts/space-grotesk.woff2",
+      "family": "Space Grotesk",
+      "weight": "300 700",
+      "style": "normal",
+      "source": "https://fonts.google.com/specimen/Space+Grotesk",
+      "author": "The Space Grotesk Project Authors",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt",
+      "licenseFile": "fonts/licenses/space-grotesk-OFL.txt",
+      "retrievedAt": "2026-11-11",
+      "files": [
+        {
+          "path": "fonts/space-grotesk.woff2",
+          "sha256": "0640890476fc1198ab4de571fb658de443c4d85b66466ec09534a8737ab1ce9d",
+          "bytes": 22288,
+          "width": 0,
+          "height": 0,
+          "format": "woff2"
+        }
+      ]
+    },
+    {
+      "id": "font-ibm-plex-mono",
+      "kind": "font",
+      "name": "IBM Plex Mono",
+      "path": "fonts/ibm-plex-mono.woff2",
+      "family": "IBM Plex Mono",
+      "weight": "400",
+      "style": "normal",
+      "source": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+      "author": "IBM Corp.",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/IBM/plex/master/LICENSE.txt",
+      "licenseFile": "fonts/licenses/ibm-plex-mono-OFL.txt",
+      "retrievedAt": "2026-11-11",
+      "files": [
+        {
+          "path": "fonts/ibm-plex-mono.woff2",
+          "sha256": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+          "bytes": 14708,
+          "width": 0,
+          "height": 0,
+          "format": "woff2"
+        }
+      ]
+    },
+    {
+      "id": "wall-great-wave",
+      "kind": "wallpaper",
+      "name": "The Great Wave off Kanagawa",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg",
+      "author": "After Katsushika Hokusai",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 4335,
+        "height": 2990
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.52
+      },
+      "variants": {
+        "cover": "walls/great-wave-cover.avif",
+        "inner": "walls/great-wave-inner.avif",
+        "thumb": "walls/great-wave-thumb.webp"
+      },
+      "files": [
+        {
+          "path": "walls/great-wave-cover.avif",
+          "sha256": "5f782c858cfabbf833c4e30a626d1ca1099689f4bcb1bc7bd1c0f56db6977733",
+          "bytes": 172927,
+          "width": 948,
+          "height": 1048,
+          "format": "avif",
+          "role": "cover"
+        },
+        {
+          "path": "walls/great-wave-inner.avif",
+          "sha256": "95e95929f6bfcc30fdbc55a697d404102fa4d565102f949d6ae5f8863a8d2449",
+          "bytes": 335728,
+          "width": 1080,
+          "height": 2400,
+          "format": "avif",
+          "role": "inner"
+        },
+        {
+          "path": "walls/great-wave-thumb.webp",
+          "sha256": "115f015686259ec3079d10b587201bb0c7d85fa3e49462d3c6160b24444c30d4",
+          "bytes": 15204,
+          "width": 240,
+          "height": 266,
+          "format": "webp",
+          "role": "thumb"
+        }
+      ]
+    },
+    {
+      "id": "wall-wanderer",
+      "kind": "wallpaper",
+      "name": "Wanderer above the Sea of Fog",
+      "source": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+      "author": "Caspar David Friedrich",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 2327,
+        "height": 2980
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "variants": {
+        "cover": "walls/wanderer-cover.avif",
+        "inner": "walls/wanderer-inner.avif",
+        "thumb": "walls/wanderer-thumb.webp"
+      },
+      "files": [
+        {
+          "path": "walls/wanderer-cover.avif",
+          "sha256": "4516d0d6fe4aaa75523c135da96b3c4df9014f63a4819fc2decf6f6ad0bea6b4",
+          "bytes": 94567,
+          "width": 948,
+          "height": 1048,
+          "format": "avif",
+          "role": "cover"
+        },
+        {
+          "path": "walls/wanderer-inner.avif",
+          "sha256": "89cde7ab20f7752baedbf2d6da3f1ae6a945fcbdc50af8d344b2bb9416b8e4f2",
+          "bytes": 265049,
+          "width": 1080,
+          "height": 2400,
+          "format": "avif",
+          "role": "inner"
+        },
+        {
+          "path": "walls/wanderer-thumb.webp",
+          "sha256": "1b12af18e8bc6687b4e9bf2e59657afc0cfebbd39a5c547b7cdf58d5270a0649",
+          "bytes": 3902,
+          "width": 240,
+          "height": 266,
+          "format": "webp",
+          "role": "thumb"
+        }
+      ]
+    },
+    {
+      "id": "wall-earthrise",
+      "kind": "wallpaper",
+      "name": "Earthrise",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+      "author": "NASA/Bill Anders",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 2400,
+        "height": 2400
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "cover": "walls/earthrise-cover.avif",
+        "inner": "walls/earthrise-inner.avif",
+        "thumb": "walls/earthrise-thumb.webp"
+      },
+      "files": [
+        {
+          "path": "walls/earthrise-cover.avif",
+          "sha256": "aacebd6811c9606e4ced9e32822b4d581e46fe61c596e7e0daf0006a828f8f06",
+          "bytes": 27251,
+          "width": 948,
+          "height": 1048,
+          "format": "avif",
+          "role": "cover"
+        },
+        {
+          "path": "walls/earthrise-inner.avif",
+          "sha256": "caa3d918be36437372f4f71bf7e6057be99ac4d3e97924cdb75e3f9bf4eea9b1",
+          "bytes": 63392,
+          "width": 1080,
+          "height": 2400,
+          "format": "avif",
+          "role": "inner"
+        },
+        {
+          "path": "walls/earthrise-thumb.webp",
+          "sha256": "66d66133792a5eedc13be8cf15ed87263173b8ab39a23b4b09a2e8aeaf684db0",
+          "bytes": 1828,
+          "width": 240,
+          "height": 266,
+          "format": "webp",
+          "role": "thumb"
+        }
+      ]
+    },
+    {
+      "id": "wall-blue-marble",
+      "kind": "wallpaper",
+      "name": "The Blue Marble",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg",
+      "author": "NASA/Apollo 17 crew (Harrison Schmitt or Ron Evans)",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 3000,
+        "height": 3000
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "variants": {
+        "cover": "walls/blue-marble-cover.avif",
+        "inner": "walls/blue-marble-inner.avif",
+        "thumb": "walls/blue-marble-thumb.webp"
+      },
+      "files": [
+        {
+          "path": "walls/blue-marble-cover.avif",
+          "sha256": "7633b5454d28cf41702fb515d84914ca5ec8268f3006d5fa92ad5b7f0a59ec8b",
+          "bytes": 115962,
+          "width": 948,
+          "height": 1048,
+          "format": "avif",
+          "role": "cover"
+        },
+        {
+          "path": "walls/blue-marble-inner.avif",
+          "sha256": "643e978df382965f30b976a6a158490bf05fbda437b3dc8764b4fe9b7f554103",
+          "bytes": 280123,
+          "width": 1080,
+          "height": 2400,
+          "format": "avif",
+          "role": "inner"
+        },
+        {
+          "path": "walls/blue-marble-thumb.webp",
+          "sha256": "45605616f43f592d5dd475f483ce0e75c4ccf8e676185b5ca58c485e9aadcc74",
+          "bytes": 9978,
+          "width": 240,
+          "height": 266,
+          "format": "webp",
+          "role": "thumb"
+        }
+      ]
+    },
+    {
+      "id": "wall-impression-sunrise",
+      "kind": "wallpaper",
+      "name": "Impression, Sunrise",
+      "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_Impression,_soleil_levant.jpg",
+      "author": "Claude Monet",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 1600,
+        "height": 1245
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "variants": {
+        "cover": "walls/impression-sunrise-cover.avif",
+        "inner": "walls/impression-sunrise-inner.avif",
+        "thumb": "walls/impression-sunrise-thumb.webp"
+      },
+      "files": [
+        {
+          "path": "walls/impression-sunrise-cover.avif",
+          "sha256": "5a41361f100c086951d1e2a547a073f69e5dcf26267cc93b6931b15413fa81ac",
+          "bytes": 146676,
+          "width": 948,
+          "height": 1048,
+          "format": "avif",
+          "role": "cover"
+        },
+        {
+          "path": "walls/impression-sunrise-inner.avif",
+          "sha256": "19351af1b5aa7ba90c0627819215aad5726df80c7c706115ae0180977f82d82f",
+          "bytes": 216380,
+          "width": 1080,
+          "height": 2400,
+          "format": "avif",
+          "role": "inner"
+        },
+        {
+          "path": "walls/impression-sunrise-thumb.webp",
+          "sha256": "2cbecd350eaa187939ed46536edf236c1d049ec810b35193a4c1afb083fc086f",
+          "bytes": 5934,
+          "width": 240,
+          "height": 266,
+          "format": "webp",
+          "role": "thumb"
+        }
+      ]
+    },
+    {
+      "id": "wall-starry-night",
+      "kind": "wallpaper",
+      "name": "The Starry Night",
+      "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "author": "Vincent van Gogh",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 4331,
+        "height": 3346
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.42
+      },
+      "variants": {
+        "cover": "walls/starry-night-cover.avif",
+        "inner": "walls/starry-night-inner.avif",
+        "thumb": "walls/starry-night-thumb.webp"
+      },
+      "files": [
+        {
+          "path": "walls/starry-night-cover.avif",
+          "sha256": "54d38e096df87075968f4f846945d1c01a4d3325f70b513df230d198440bdb37",
+          "bytes": 215655,
+          "width": 948,
+          "height": 1048,
+          "format": "avif",
+          "role": "cover"
+        },
+        {
+          "path": "walls/starry-night-inner.avif",
+          "sha256": "859ef1babbac16d20644f3df9523eeba5b27de72253b09cfab1ae99416b9e799",
+          "bytes": 412020,
+          "width": 1080,
+          "height": 2400,
+          "format": "avif",
+          "role": "inner"
+        },
+        {
+          "path": "walls/starry-night-thumb.webp",
+          "sha256": "7d71c4c990462e8a43b8a19ed56e7df113b819320e2b7d7580dac9107fa80e40",
+          "bytes": 10750,
+          "width": 240,
+          "height": 266,
+          "format": "webp",
+          "role": "thumb"
+        }
+      ]
+    },
+    {
+      "id": "pattern-rule-grid",
+      "kind": "pattern",
+      "name": "Rule Grid",
+      "source": "scripts/prepare-assets.py",
+      "generated": true,
+      "author": "Lumen",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedAt": "2026-11-11",
+      "width": 1080,
+      "height": 2400,
+      "path": "patterns/rule-grid.svg",
+      "files": [
+        {
+          "path": "patterns/rule-grid.svg",
+          "sha256": "25c096c14a9b6a4ad4ae26a01d9db6410720c6459216884b418ef22c74508d0b",
+          "bytes": 1375,
+          "width": 1080,
+          "height": 2400,
+          "format": "svg"
+        }
+      ]
+    },
+    {
+      "id": "pattern-dot-matrix",
+      "kind": "pattern",
+      "name": "Dot Matrix",
+      "source": "scripts/prepare-assets.py",
+      "generated": true,
+      "author": "Lumen",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedAt": "2026-11-11",
+      "width": 1080,
+      "height": 2400,
+      "path": "patterns/dot-matrix.svg",
+      "files": [
+        {
+          "path": "patterns/dot-matrix.svg",
+          "sha256": "359ad09161f5a16c9125dd59dcecf2130c5f1223134a7b16899ada180a30efbe",
+          "bytes": 352,
+          "width": 1080,
+          "height": 2400,
+          "format": "svg"
+        }
+      ]
+    },
+    {
+      "id": "pattern-halftone",
+      "kind": "pattern",
+      "name": "Halftone",
+      "source": "scripts/prepare-assets.py",
+      "generated": true,
+      "author": "Lumen",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedAt": "2026-11-11",
+      "width": 1080,
+      "height": 2400,
+      "path": "patterns/halftone.svg",
+      "files": [
+        {
+          "path": "patterns/halftone.svg",
+          "sha256": "28750c52564a65dbcec60b4e8eececbabac44797da9b3afb6401feb7be24c659",
+          "bytes": 42190,
+          "width": 1080,
+          "height": 2400,
+          "format": "svg"
+        }
+      ]
+    },
+    {
+      "id": "pattern-diagonal",
+      "kind": "pattern",
+      "name": "Diagonal",
+      "source": "scripts/prepare-assets.py",
+      "generated": true,
+      "author": "Lumen",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedAt": "2026-11-11",
+      "width": 1080,
+      "height": 2400,
+      "path": "patterns/diagonal.svg",
+      "files": [
+        {
+          "path": "patterns/diagonal.svg",
+          "sha256": "c2965794c3845ac889b729068671d6010d6f73cc0e77cf4f29cfb880506bdecd",
+          "bytes": 400,
+          "width": 1080,
+          "height": 2400,
+          "format": "svg"
+        }
+      ]
+    },
+    {
+      "id": "pattern-concentric",
+      "kind": "pattern",
+      "name": "Concentric",
+      "source": "scripts/prepare-assets.py",
+      "generated": true,
+      "author": "Lumen",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedAt": "2026-11-11",
+      "width": 1080,
+      "height": 2400,
+      "path": "patterns/concentric.svg",
+      "files": [
+        {
+          "path": "patterns/concentric.svg",
+          "sha256": "bd4f1be2f63af1e33b82434f61bdda38833669c7c7b39ae60a20e466964065f2",
+          "bytes": 765,
+          "width": 1080,
+          "height": 2400,
+          "format": "svg"
+        }
+      ]
+    },
+    {
+      "id": "pattern-index-lines",
+      "kind": "pattern",
+      "name": "Index Lines",
+      "source": "scripts/prepare-assets.py",
+      "generated": true,
+      "author": "Lumen",
+      "license": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "retrievedAt": "2026-11-11",
+      "width": 1080,
+      "height": 2400,
+      "path": "patterns/index-lines.svg",
+      "files": [
+        {
+          "path": "patterns/index-lines.svg",
+          "sha256": "e41238e07323a5006ecd94af5cda8f9392ef50e19eab3f4f084772ac22708178",
+          "bytes": 2490,
+          "width": 1080,
+          "height": 2400,
+          "format": "svg"
+        }
+      ]
+    }
+  ]
+}

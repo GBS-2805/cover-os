@@ -1,0 +1,670 @@
+Lumen OS cover-screen browser verification
+Started: 2026-12-01T16:03:34.947Z
+Viewport: 948x1048 (deviceScaleFactor 1, ?app=1)
+Bundle: http://127.0.0.1:42811/?app=1&legacy=1&lock=1
+Editorial default: http://127.0.0.1:42811/?app=1&surface=main
+Browser runtime: prepared by scripts/prepare-browser-runtime.sh (3 variables)
+Browser: Playwright-managed Chromium
+PASS default route renders the editorial clock
+PASS default hero has an authored centre: Design review
+PASS editorial app field and dock render: 15/4
+PASS default Home is handoff paper: rgb(242, 239, 230)
+PASS default route does not fall through to the legacy Home
+editorial default Home rendered without a flag
+PASS editorial lock carries the three-row ledger: 3
+PASS editorial lock shares the masthead
+PASS editorial lock is not the legacy lock
+editorial lock {"ledger":3,"masthead":true,"legacyLock":0}
+PASS legacy fallback remains reachable only through ?legacy=1
+PASS the starter’s step block paints a live count, not its authored 0: 4,820
+PASS the step reading changes a tick later: 4,820 -> 4,822
+cover live 4,820 -> 4,822
+PASS the dot clock carries a live reading, not its authored text: 9:41
+PASS and moves when the minute does: 9:41 -> 9:42
+cover clock 9:41 -> 9:42
+PASS the noise face runs its shader (running)
+PASS the shader carries the still's seed and grain: seed 0, grain 64
+PASS the shader writes a frame counter and checksum: 30:24135e74
+PASS the frame counter advances between two reads: 30 -> 52
+PASS the checksum moves with the frame: 24135e74 -> f3ffbb01
+PASS a frame time is recorded (headless, not the phone): 20.7ms
+shader 30:24135e74 -> 52:f3ffbb01 at 20.7ms
+PASS a dropped context reads as a state, not a blank face: lost
+PASS the restored context resumes the loop: running
+PASS and draws a new frame after the restore: 52 -> 69
+PASS reduced motion stops the loop after one frame: still
+PASS and that frame does not advance: 1:c8768c90 -> 1:c8768c90
+PASS without WebGL2 the node reads as a fallback, not a failure: fallback
+PASS and the seeded still is what paints: url("data:image/svg+xml;utf8,%3Csvg%20xmlns%…
+PASS no frame is drawn or claimed when there is no context: null
+shader fallback fallback, still=url("data:image/svg+xml;utf8,%3Csvg%20xm
+PASS the Face tab's motion row writes the cover's own fill: {"kind":"noise","grain":64,"motion":"pulse"}
+PASS the Face tab's Type row paints the cover's own words: {"pressed":"true","art":"outline","words":1,"outlined":1,"fill":"rgba(0, 0, 0, 0)","stroke":"1.5px"}
+PASS the selected piece's weight, tracking and leading are written by its sheet: {"text":"Thursday","size":40,"weight":800,"tracking":0.04,"lineHeight":1.3}
+PASS no control on the cover's home face is under the shipped 44: {"floor":"44","count":1,"smallest":44,"below":0,"dockButtons":1,"frames":{"budget":16,"worst":100,"samples":20,"over":true},"effects":{"budget":2,"running":2,"over":false}}
+PASS the Face tab's tap floor writes the face's document and its floor: {"before":{"floor":"44","count":0,"smallest":0,"below":0,"doc":null},"after":{"floor":"52","count":0,"smallest":0,"below":0,"doc":52}}
+PASS at a 52 floor the cover's own 44 px dock button is reported below it: {"floor":"52","count":1,"below":1}
+PASS the Face tab puts the shipped 44 back: {"floor":"44","count":0,"smallest":0,"below":0,"doc":null}
+PASS the cover's face times its own frames against the shipped 16: {"budget":16,"worst":100,"samples":20,"over":true}
+PASS the cover's face counts the effects it runs against the shipped 2: {"budget":2,"running":2,"over":false}
+PASS the Face tab's Frame budget reaches the face's own measurement: {"doc":32,"face":{"budget":32,"worst":116.6,"samples":26,"over":true}}
+PASS the Face tab's Effect budget reaches the face's own count: {"doc":5,"face":{"budget":5,"running":2,"over":false}}
+PASS the Face tab puts the shipped 2 back: null
+PASS on a 390 x 844 phone the whole fill block fits one view of the sheet: {"bodyHeight":348,"fillHeight":268,"chipsVisible":true,"lastRowVisible":true,"slack":80,"scrolls":true}
+PASS a gradient with a motion, the tallest fill block, fits one view at 390: {"bodyHeight":348,"fillHeight":302,"chipsVisible":true,"lastRowVisible":true,"slack":46}
+face 390 {"noise":{"bodyHeight":348,"fillHeight":268,"chipsVisible":true,"lastRowVisible":true,"slack":80,"scrolls":true},"gradient":{"bodyHeight":348,"fillHeight":302,"chipsVisible":true,"lastRowVisible":true,"slack":46}}
+PASS an outlined word at 390 keeps an edge you can see: {"found":true,"size":40,"stroke":"1.5px","fill":"rgba(0, 0, 0, 0)"}
+PASS the three limit rows fit a 390 face sheet with no crowding: {"rows":[{"token":"target-floor","inside":true,"clear":237,"height":62,"lines":1,"field":35,"tap":44},{"token":"frame-budget","inside":true,"clear":208,"height":62,"lines":1,"field":35,"tap":44},{"token":"effect-budget","inside":true,"clear":212,"height":62,"lines":1,"field":35,"tap":44}],"scroller":{"scroll":390,"client":390}}
+PASS the effects cap reads over only while more effects run than it allows: {"idle":{"budget":0,"running":0,"over":false,"animations":0},"over":{"budget":0,"running":1,"over":true,"animations":1},"calm":{"budget":0,"running":0,"over":false,"animations":0}}
+PASS the effect count falls when a finite animation ends on its own: {"during":1,"after":0}
+PASS Studio's Display art choice writes the theme document and repaints its preview: {"art":"gradient","key":"lumen.theme.main.v1","pressed":"Gradient","preview":"gradient"}
+PASS Studio's Tap floor writes the theme document and says so: {"floor":48,"key":"lumen.theme.main.v1","label":"48px"}
+PASS the same control puts the shipped 44 back: {"floor":44,"key":"lumen.theme.main.v1","label":"44px"}
+PASS Studio's Frame budget writes the theme document and says so: {"doc":4,"label":"4ms"}
+PASS Studio's Effect budget writes the theme document and says so: {"doc":6,"label":"6"}
+PASS main's editorial hero wears the theme's art: {"attribute":"gradient","hero":"4:04","clip":"text","fill":"rgba(0, 0, 0, 0)","targets":{"floor":"44","scale":1,"count":23,"smallest":44,"below":0},"frames":{"budget":4,"worst":33.4,"samples":40,"over":true},"effects":{"budget":6,"running":0,"over":false}}
+PASS no control on the editorial shell is under the shipped 44 at 948: {"floor":"44","scale":1,"count":23,"smallest":44,"below":0}
+PASS the editorial shell times its own frames against the budget Studio wrote: {"budget":4,"worst":33.4,"samples":40,"over":true}
+PASS the editorial shell counts its effects against the cap Studio wrote: {"budget":6,"running":0,"over":false}
+PASS the three limit rows fit a 390 sheet with no crowding: {"rows":[{"token":"performance.frameBudget","inside":true,"clear":224,"hint":false},{"token":"performance.effects","inside":true,"clear":246,"hint":false},{"token":"a11y.targets","inside":true,"clear":249,"hint":false}],"kickerLines":1}
+PASS the 390 preview really draws the canvas scaled: {"scale":0.411,"width":390}
+PASS no control on the editorial shell is under the shipped 44 at 390, in device px: {"scale":0.411,"floor":"44","count":23,"smallest":44,"below":0,"drawnWidth":390}
+PASS no control on the cover's face is under the shipped 44 at 390, in device px: {"scale":0.5,"floor":"44","count":11,"smallest":44,"below":0,"drawnWidth":390}
+type art {"cover":{"pressed":"true","art":"outline","words":1,"outlined":1,"fill":"rgba(0, 0, 0, 0)","stroke":"1.5px"},"main":{"attribute":"gradient","hero":"4:04","clip":"text","fill":"rgba(0, 0, 0, 0)","targets":{"floor":"44","scale":1,"count":23,"smallest":44,"below":0},"frames":{"budget":4,"worst":33.4,"samples":40,"over":true},"effects":{"budget":6,"running":0,"over":false}}}
+PASS the cover studios opens on its own document (fill noise) with the Main side live
+PASS Main opens the main screen's own editor: app=1&surface=main&customize=1
+PASS and drift lands in main's background document
+PASS Cover comes back to the studio with its face painted: painted
+PASS and the cover's fill is byte-identical to what it had: {"kind":"noise","grain":64,"motion":"pulse"}
+PASS with main's background still drift, never written by the cover: drift
+PASS and returning to Main finds it as it was left, speed 40
+surface switch {"fill":{"kind":"noise","grain":64,"motion":"pulse"},"main":"drift"}
+PASS a desk preview at 800 px keeps both corners round: frame 69.8228px, face 78px
+PASS and the face's painted corner (64.8px) does not exceed the frame's (69.8px), so it cannot be cut
+PASS the 948 px canvas keeps both corners round: frame 66.7px, face 78.0px
+PASS frame and OS draw one radius there (66.7 vs 66.7 px), with the face (61.9px) inside it
+PASS a full-bleed app at 800 px squares both: frame 0px, face 0px
+PASS the studio preview rounds the face it holds: preview 22.6px, face 22.6px at 275 px wide
+PASS and that corner is the face's own, not a second radius: preview 22.6px vs face 22.6px
+cover corners desk 69.8/64.8; canvas 66.7/61.9; app 0/0; studio 22.6/22.6
+PASS bare ?app=1 mode
+PASS exact 948x1048 viewport
+PASS lock screen renders
+PASS lock transition consumes the long motion token: {"name":"lockIn","duration":"0.35s"}
+shot 01-lock
+lock [948,1048]
+PASS home after unlock
+PASS Material 2 duration scale is live on the shell: {"short":"175ms","medium":"250ms","long":"350ms","ease":"cubic-bezier(0.4, 0, 0.2, 1)","decelerate":"cubic-bezier(0, 0, 0.2, 1)","rest":"0","hover":"0.08","focus":"0.1","pressed":"0.1","dragged":"0.16","trackDuration":"0.25s","trackEase":"cubic-bezier(0.4, 0, 0.2, 1)"}
+PASS Material 2 easing curves reach the shell: {"short":"175ms","medium":"250ms","long":"350ms","ease":"cubic-bezier(0.4, 0, 0.2, 1)","decelerate":"cubic-bezier(0, 0, 0.2, 1)","rest":"0","hover":"0.08","focus":"0.1","pressed":"0.1","dragged":"0.16","trackDuration":"0.25s","trackEase":"cubic-bezier(0.4, 0, 0.2, 1)"}
+PASS state-layer alphas are the M3 values: {"short":"175ms","medium":"250ms","long":"350ms","ease":"cubic-bezier(0.4, 0, 0.2, 1)","decelerate":"cubic-bezier(0, 0, 0.2, 1)","rest":"0","hover":"0.08","focus":"0.1","pressed":"0.1","dragged":"0.16","trackDuration":"0.25s","trackEase":"cubic-bezier(0.4, 0, 0.2, 1)"}
+PASS page change consumes the token duration and curve: {"short":"175ms","medium":"250ms","long":"350ms","ease":"cubic-bezier(0.4, 0, 0.2, 1)","decelerate":"cubic-bezier(0, 0, 0.2, 1)","rest":"0","hover":"0.08","focus":"0.1","pressed":"0.1","dragged":"0.16","trackDuration":"0.25s","trackEase":"cubic-bezier(0.4, 0, 0.2, 1)"}
+PASS keyboard focus reaches a control and paints the 10% focus layer: {"className":"app-launch","opacity":"0.1"} after [{"tag":"BUTTON","className":"status-action home-recents","match":false},{"tag":"BUTTON","className":"status-action home-customize","match":false},{"tag":"BUTTON","className":"status-action home-settings","match":false},{"tag":"DIV","className":"wg wg-today ","match":false},{"tag":"BUTTON","className":"app-launch","match":true}]
+shot 02-home
+home screen home-screen
+PASS suggestions present in drawer
+shot 03-drawer
+drawer suggestions=3 "SUGGESTED NOW\nReply to Maya\nMessages · Perfect. Bringing the prints to show you 🖤\nResume Soft Focus\nMusic · Nocturne · Paused\nCover screen\nNotes · Edited 20h ago"
+PASS Home opens with one content-first widget, not a carousel of debug cards: ["today"]
+PASS the single Home widget has one page indicator
+shot 04-home-widget
+carousel home content widget ["today"]
+PASS home app tile available for long press
+PASS long press enters edit mode
+PASS Escape leaves edit mode
+PASS lock pager present
+PASS lock widget page 2 visible after swipe
+shot 05-lock-widgets
+carousel lock widgets page 2 visible
+PASS home exposes the launcher settings entry
+PASS app open consumes the short motion token: {"name":"appIn","duration":"0.175s"}
+PASS settings opens on launcher customization shortcuts: 9
+PASS settings opens on a categorized directory: {"page":"overview","links":9,"width":866,"scrollWidth":866,"jump":0}
+PASS settings categories fit without clipping: {"page":"overview","links":9,"width":866,"scrollWidth":866,"jump":0}
+PASS settings directory replaces the long jump bar
+PASS the shell never adds a black brightness veil over the UI
+PASS browser fallback exposes both surfaces with honest placeholders: "Widget host diagnostics\n\nLive AppWidgetHost state for both surfaces: provider, binding consent, granted size and the last layout/reflow.\n\nIn"
+PASS browser diagnostics never invent native values
+PASS settings exposes the in-app platform check
+PASS platform report covers all features: 12
+PASS platform report records a boolean for every feature
+PASS platform report names the engine and capture time
+PASS platform check renders one row per feature
+shot 06-settings-default
+PASS theme preset updates the live launcher
+PASS preset applies icon treatment
+PASS preset applies its wallpaper
+PASS preset applies its accent
+custom-widgets add Weather
+custom-widgets remove Today
+custom-widgets add Now playing
+custom-widgets add Calendar
+custom-widgets add Activity
+theme-debug {"inline":"#22d3ee","computed":"#22d3ee","settings":"#22d3ee","cover":"#22d3ee","global":"#EDEDED","doc":"#22d3ee","bridge":"object"}
+PASS theme changed to light
+PASS custom accent applied: {"inline":"#22d3ee","computed":"#22d3ee","settings":"#22d3ee","cover":"#22d3ee","global":"#EDEDED","doc":"#22d3ee","bridge":"object"}
+PASS grid changed to 2 columns
+PASS corner changed to sharp
+PASS typeface changed to mono
+PASS app labels turned off
+PASS wallpaper changed
+PASS home widget selection persisted
+PASS a user-picked image becomes the wallpaper
+PASS the picked image is rendered behind the launcher
+PASS app icon shape applies to the live shell
+PASS live preview follows the icon shape
+PASS live preview follows the home grid density
+PASS live preview follows the accent
+PASS live preview follows the wallpaper
+PASS live preview names the cover widget stack
+PASS theme export contains the rendered customization
+PASS accent changes before the import
+PASS theme import restores the exact appearance state
+PASS theme export/import round-trips byte-identically
+PASS folder created from the settings picker
+PASS folder keeps the name given to it
+PASS folder tile added to the home list
+PASS quick settings tile added
+PASS quick settings tile moved up one slot: wifi,bluetooth,dnd,flashlight,rotation,lock,battery
+shot 07-settings-custom
+custom {"theme":"light","accent":"#22d3ee","grid":2,"corner":"square","font":"mono","wallpaper":"rings","homeWidgets":["weather","music","calendar","fitness"]}
+PASS circle icons render a round silhouette on home: {"radius":"50%","width":104}
+PASS home uses 2-column grid
+PASS home labels hidden
+PASS cover renders the folder tile
+PASS folder sheet lists both apps: 2
+PASS shade renders every chosen tile: 7/7
+PASS quick shade exposes Alerts, Media and Quick tabs
+PASS quick shade keeps media in one compact entry, not a takeover
+PASS DND toggles in place
+PASS flashlight toggles in place
+PASS media volume slider changes in place
+PASS foreground volume key opens Lumen quick surface
+PASS home reflects custom theme
+PASS 2-column app icons are square and inside the grid: []
+shot 08-home-custom
+home-custom {"grid":"home-grid cols-2","labels":0,"theme":"light","icons":"square, unclipped"}
+PASS home exposes multiple pages to reorder: 2
+PASS dock renders its apps before reordering: ["Search apps and settings","Music","Messages","Camera","Settings","All apps"]
+PASS settings exposes grid spacing
+PASS grid spacing saves the chosen value
+PASS dock reorder is saved in order: ["music","camera","messages","settings"]
+PASS settings exposes page order controls
+PASS page order control rewrites the saved home order
+PASS contrast mode updates the live shell
+PASS high contrast hardens icon outlines: rgba(0, 0, 0, 0.82) 0px 0px 0px 3px inset, rgba(0, 0, 0, 0.55) 0px 10p
+PASS icon pack swaps the live icon treatment
+PASS swipe up gesture applies live
+PASS swipe down gesture applies live
+PASS grouping starts off
+PASS grouping toggle turns on
+PASS grid spacing changes the rendered row gap: 22px
+PASS home renders the chosen contrast mode
+PASS home renders the chosen icon pack
+PASS home dock reflects the saved order: ["Search apps and settings","Music","Camera","Messages","Settings","All apps"]
+PASS home pages swapped as whole chunks: [["Calculator","Breathe","Wallet","Open Daily folder"],["Weather","Calendar","Photos","Health"]]
+PASS home screen available for gesture proof
+PASS swipe up follows the chosen Quick settings gesture
+PASS shade groups notifications by app: {"view":"grouped","groups":5,"messages":2}
+PASS messages group keeps every card: 2
+PASS notifications never host the media player
+PASS notification panel keeps all three shade destinations
+shot 37-notif-grouped
+notif-grouped {"view":"grouped","groups":5,"messages":2}
+PASS media panel renders separately from notifications
+PASS media panel lists the active source
+PASS media panel lists real audio outputs
+PASS media panel exposes Bluetooth and device output settings
+shot 38-media-panel
+media-panel source, output and Bluetooth route entry verified
+PASS notifications are reachable again from the media panel
+PASS grid spacing survives a reload
+PASS contrast survives a reload
+PASS icon pack survives a reload
+PASS lock clock face renders the saved analog face after reload
+PASS lock options survive a reload
+PASS gesture remap survives a reload
+PASS notification grouping survives a reload
+PASS dock order survives a reload
+PASS reloaded home keeps the row gap: 22px
+PASS reloaded home keeps the dock order
+PASS reloaded home keeps the page order
+PASS reloaded shade still groups notifications
+PASS editable controls return to the baseline on demand
+PASS Layout opens as a single edit-layout entry
+PASS Layout keeps no parallel widget-stack editor
+shot 14-layout-editor
+layout-editor entry only, stack ["weather","music","calendar","fitness"]
+PASS the canvas lists every home layer: 3
+shot 15-layout-canvas
+layout-canvas 3 nodes
+PASS the canvas saves the drag to the layout document
+PASS the dragged layer moved: 6%/22% -> 2%/4.17605%
+shot 16-layout-stack
+layout-canvas-drag 6%/22% -> 2%/4.17605%
+PASS the cover stack is untouched by the canvas: ["weather","music","calendar","fitness"]
+PASS the canvas does not rewrite the widget stack
+shot 17-home-reordered
+layout-applied ["weather","music","calendar","fitness"]
+PASS settings survive reload
+PASS app icon shape survives reload
+PASS reloaded shell draws the saved icon shape
+shot 09-persisted-lock
+PASS layout survives reload
+PASS widget selection survives reload
+PASS the canvas leaves the widget stack version untouched
+PASS cover widgets restored unchanged: ["weather","music","calendar","fitness"]
+shot 10-persisted-home
+persisted {"theme":"light","accent":"#22d3ee","grid":"home-grid cols-2","labels":0,"homeWidgets":["weather","music","calendar","fitness"],"clockFace":"analog"}
+PASS the dragged layer survives a reload: 2%/4.17605% vs 2%/4.17605%
+shot 18-layout-persisted
+layout-persisted 2%/4.17605%
+PASS cover layout preset rewrites the widget stack
+PASS cover layout preview renders the chosen preset
+PASS folded cover renders the chosen layout: ["music","battery","quick"]
+PASS cover layout survives a restart
+PASS camera denial message shown
+shot 11-camera-denied
+camera-denied "Camera access is blocked\n\nAllow camera access in the browser, or try the demo viewfinder.\nRetry\nDemo viewfinder"
+PASS demo weather meta does not overlap the shutter hint
+shot 12-camera-demo
+PASS demo shutter saved a frame
+shot 13-camera-saved
+camera-demo photos 4 -> 5; toast="Demo frame saved to Photos"
+PASS main activity renders the main surface
+PASS main screen runs at 1080x2400
+PASS main lock screen renders a clock face
+PASS main lock screen renders notification previews
+PASS main canvas fills phone height: 2400px
+main-lock {"surface":"main","viewport":[1080,2400],"clock":true,"notifs":true,"height":2399.988037109375}
+PASS main home screen renders
+PASS main home grid has multiple pages: 2
+PASS main page indicators match pages: 2/2
+PASS main dock renders apps: 6
+PASS main grid uses the tall canvas: 1126px per page
+PASS main shell does not overflow its canvas
+PASS both surfaces keep separate settings keys
+main-home {"screen":"screen home-screen  ","pages":2,"dots":2,"dock":6,"pageHeight":1125.569580078125,"overflow":false,"mainKey":true,"coverKey":true}
+PASS inner screen declares a responsive fill mode
+PASS inner screen fills a 2000 px window: 2000px
+PASS inner layout height follows the window: 1756 < 2400
+PASS responsive inner window keeps the lock clock
+PASS responsive inner window does not overflow horizontally
+PASS 1600px inner window declares fill mode
+PASS 1600px inner window fills the canvas: 1600px
+PASS 1600px inner lock screen keeps its clock and height: 1600px
+PASS 1600px inner window does not overflow horizontally
+PASS 1600px inner home stays inside the canvas
+PASS 1600px inner grid and dock remain usable: {"overflow":false,"pageHeight":1125.569580078125,"pages":2,"dock":6}
+inner-extreme 1600px lock=1600 homePage=1126
+PASS 3200px inner window declares fill mode
+PASS 3200px inner window fills the canvas: 3200px
+PASS 3200px inner lock screen keeps its clock and height: 3200px
+PASS 3200px inner window does not overflow horizontally
+PASS 3200px inner home stays inside the canvas
+PASS 3200px inner grid and dock remain usable: {"overflow":false,"pageHeight":1125.569580078125,"pages":2,"dock":6}
+inner-extreme 3200px lock=3200 homePage=1126
+PASS settings say which screen they edit: "Settings\n\nInner screen · choose a category"
+PASS folder saved on the main surface
+PASS main folder keeps its name
+PASS main folder does not appear on the cover: ["Daily"]
+PASS widget saved on the main surface
+PASS main widget is absent from the cover stack
+PASS cover-only widget is absent from the main stack
+PASS hidden app saved on the main surface
+PASS hiding an app on main does not hide it on the cover
+PASS main cover grid renders the main folder tile
+PASS main drawer respects hidden apps
+PASS main drawer launches apps: screen app-host app-clock
+PASS main lock screen opens again from the keyboard
+PASS cover still renders its own folder after the main edit
+PASS cover drawer still shows the app hidden on main
+PASS cover folder name unchanged by the main edit
+PASS drawer auto-builds 8 categories: Essentials,People,Capture,Sound,Tools,Wellbeing,Personalize,System
+PASS category counts cover every app exactly once: 15/15
+PASS Essentials contains Clock, Weather and Calendar: {"key":"Essentials","label":"Essentials","count":3,"apps":["Calendar","Clock","Weather"]}
+PASS Tools contains Notes, Calculator and Wallet: {"key":"Tools","label":"Tools","count":3,"apps":["Calculator","Notes","Wallet"]}
+PASS every category has a jump chip with its count
+shot 21-cover-autocategories
+PASS category jump brings Tools into view: {"ok":true,"top":0,"scrollTop":1033}
+shot 22-cover-category-jump
+PASS drawer search finds a partial app name: ["Calculator"]
+shot 23-cover-search
+PASS Enter launches the first search result
+shot 24-cover-search-launch
+PASS closing the drawer restores focus: "All apps"
+PASS home search opens with the field focused: "Search apps and settings"
+PASS search matches launcher settings: ["Quick settings & connectivity"]
+shot 25-cover-home-search
+PASS settings search opens its destination: {"ok":true,"top":205.828125,"scrollTop":638}
+PASS cover icon size saved independently: small
+PASS category rename saved
+PASS category disable saved
+PASS app hidden on the cover
+PASS cover density is independent: {"iconSize":"small","grid":"home-grid cols-2","labels":0,"overflow":false}
+PASS cover layout still fits after shrinking icons
+shot 26-cover-home-small
+PASS renamed category appears in the drawer: {"key":"Essentials","label":"Basics","count":3,"apps":["Calendar","Clock","Weather"]}
+PASS disabled category is removed from the drawer
+PASS disabled category apps stay reachable in Other
+PASS hidden app is absent from the drawer
+shot 27-cover-edited-drawer
+PASS hidden app is absent from search results
+PASS cover density survives a restart
+PASS renamed category survives a restart
+PASS disabled category stays disabled after restart
+PASS Other still holds the disabled group after restart
+PASS hidden app stays hidden after restart
+shot 28-cover-persisted
+PASS restored app returns after restart
+shot 29-cover-restored
+PASS inner drawer auto-builds categories: Essentials,People,Capture,Sound,Tools,Wellbeing,Personalize,System
+PASS inner categories honor the hidden set: {"key":"Tools","label":"Tools","count":2,"apps":["Calculator","Wallet"]}
+PASS inner category counts cover all visible apps: 14/14
+shot 30-main-drawer
+PASS inner search hides the hidden app
+PASS inner search finds a prefix: ["Clock","Lock screen & clock"]
+shot 31-main-search
+PASS inner Enter launches the search result
+PASS inner grid density and icon size changed: {"iconSize":"large","grid":"home-grid cols-4","labels":7,"icons":6,"overflow":false,"clipped":0}
+PASS inner large grid renders labeled apps: {"iconSize":"large","grid":"home-grid cols-4","labels":7,"icons":6,"overflow":false,"clipped":0}
+PASS inner large icons fit the tall canvas: {"iconSize":"large","grid":"home-grid cols-4","labels":7,"icons":6,"overflow":false,"clipped":0}
+shot 32-main-grid-large
+PASS inner density survives a restart
+PASS inner folder survives the density restart
+shot 33-main-grid-persisted
+PASS inner density changes do not touch the cover: {"iconSize":"small","grid":"home-grid cols-2","labels":0}
+PASS cover: boot overlay reports v1.10.0
+PASS cover: touch run starts on lock screen
+PASS cover: real touch swipe unlocks
+PASS cover: touch test emitted pointerType=touch
+PASS cover: touch tap opens the drawer
+PASS cover: Home starts with one content-first widget (1)
+PASS cover: touch swipe down opens quick controls
+PASS cover: touch swipe up closes quick controls
+PASS cover: touch swipe up opens the drawer
+PASS cover: touch long-press enters edit mode
+shot 34-cover-touch
+PASS cover: Settings shows app version 1.10.0
+PASS cover: Settings shows the active preset
+PASS cover: pointer-cancel clears drag state
+PASS cover: pointer-cancel keeps the current page
+PASS inner: boot overlay reports v1.10.0
+PASS inner: touch run starts on lock screen
+PASS inner: real touch swipe unlocks
+PASS inner: touch test emitted pointerType=touch
+PASS inner: touch tap opens the drawer
+PASS inner: Home starts with one content-first widget (1)
+PASS inner: touch swipe down opens quick controls
+PASS inner: touch swipe up closes quick controls
+PASS inner: touch swipe up opens the drawer
+PASS inner: touch long-press enters edit mode
+shot 35-inner-touch
+PASS inner: Settings shows app version 1.10.0
+PASS inner: Settings shows the active preset
+PASS inner: pointer-cancel clears drag state
+PASS inner: pointer-cancel keeps the current page
+PASS 1.2.x save gets a one-time upgrade prompt
+PASS upgrade prompt applies Mono visibly
+PASS upgrade prompt is shown only once
+PASS touch surfaces have no console or page errors
+PASS app PIN is saved as a salted digest
+PASS Camera is marked as a locked app
+PASS locked app opens the PIN gate
+shot 34-pin-gate
+PASS wrong PIN is rejected
+PASS correct PIN opens the locked app
+PASS privacy guard is off by default
+PASS privacy guard can be enabled
+PASS privacy guard hides notification titles and bodies on the lock screen
+shot 35-private-lock
+PASS accessibility text size scales app labels: 36.4px
+shot 36-accessibility-xl
+PASS text size survives a restart: 36.4px
+PASS PIN lock survives a restart
+PASS multitasking overview opens from home
+PASS split screen shows two panes
+PASS split starts with Notes and Music: Notes + Music
+PASS split divider drags to resize the panes: 50% → 66%
+PASS split ratio persists to settings: 66%
+PASS split swap reorders the panes: Music + Notes
+PASS closing one split pane returns the other app full screen
+PASS saved split pair restores after reload: Music + Notes
+PASS saved split ratio restores after reload: 66%
+PASS pop-up window opens for Music
+PASS pop-up drag moves the window: 150 → 230
+PASS pop-up resize changes the window: 700 → 780
+PASS pop-up minimizes to a bubble
+PASS minimized pop-up restores
+PASS pop-up closes
+PASS dragged recents card paints the 16% state layer: {"dragging":true,"opacity":"0.158091"}
+PASS fold control switches to the cover target
+PASS fold drop lands in the cover split target
+PASS locked app gates a pop-up launch
+PASS PIN gate cancels a pop-up launch
+PASS locked app gates a split launch
+PASS PIN unlock completes the split launch
+PASS locked app gates a drag-to-pop-up launch
+PASS cover: shade exposes all three tabs at 948x1048
+PASS cover: panel transition consumes the medium motion token: {"name":"panelIn","duration":"0.25s"}
+PASS cover: Alerts tab readable, unclipped, 44px targets, scroll reaches the end: {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":false,"moved":false,"lastBottom":803,"containerBottom":803}}
+PASS cover: Media tab readable, unclipped, 44px targets, scroll reaches the end: {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":true,"moved":true,"lastBottom":944,"containerBottom":948}}
+PASS cover: media source picker, transport and output list all present: {"sources":1,"outputs":1,"controls":3,"manage":1}
+readability-shade cover {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":true,"moved":true,"lastBottom":944,"containerBottom":948}}
+PASS cover: Quick tab readable, unclipped, 44px targets, scroll reaches the end: {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":false,"moved":false,"lastBottom":835,"containerBottom":835}}
+PASS cover: Settings readable, unclipped, 44px targets, scroll reaches the end: {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":true,"moved":true,"lastBottom":898,"containerBottom":1048}}
+PASS cover: settings directory exposes every category: 9
+PASS cover: surface diagnostic reachable from Settings
+PASS cover: browser build states the native display values are unavailable instead of inventing them
+readability-settings cover {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":true,"moved":true,"lastBottom":898,"containerBottom":1048}}
+PASS inner: shade exposes all three tabs at 1080x2400
+PASS inner: panel transition consumes the medium motion token: {"name":"panelIn","duration":"0.25s"}
+PASS inner: Alerts tab readable, unclipped, 44px targets, scroll reaches the end: {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":false,"moved":false,"lastBottom":807,"containerBottom":807}}
+PASS inner: Media tab readable, unclipped, 44px targets, scroll reaches the end: {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":false,"moved":false,"lastBottom":1005,"containerBottom":1009}}
+PASS inner: media source picker, transport and output list all present: {"sources":1,"outputs":1,"controls":3,"manage":1}
+readability-shade inner {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":false,"moved":false,"lastBottom":1005,"containerBottom":1009}}
+PASS inner: Quick tab readable, unclipped, 44px targets, scroll reaches the end: {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":false,"moved":false,"lastBottom":952,"containerBottom":952}}
+PASS inner: Settings readable, unclipped, 44px targets, scroll reaches the end: {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":false,"moved":false,"lastBottom":1426,"containerBottom":2400}}
+PASS inner: settings directory exposes every category: 9
+PASS inner: surface diagnostic reachable from Settings
+PASS inner: browser build states the native display values are unavailable instead of inventing them
+readability-settings inner {"missing":false,"overflowX":false,"clipped":[],"beyond":[],"small":[],"scrollOk":true,"scroll":{"scrollable":false,"moved":false,"lastBottom":1426,"containerBottom":2400}}
+PASS compose flags default to off when absent: {"cover":null,"main":null,"path":null}
+PASS compose-off shell adds no composition markup
+PASS hover state layer consumes the 8% token: 0.08
+PASS pressed state layer consumes the 10% token: 0.1
+PASS cover flag on paints the registered composition renderer: {"cover":"on","main":null,"path":"rendered"}
+PASS the document surface paints every home layer: {"present":true,"layers":3,"text":"Apps","apps":3}
+PASS the document surface paints its app and chrome layers
+PASS the composition path replaces the zone markup with the document tree
+PASS turning the cover flag on leaves the inner-screen flag unset
+PASS the fallback still paints exactly one live launcher surface
+PASS composition diagnostics name both per-surface keys: "Composition flag\n\nPer-surface Phase 0 switch. Off keeps the legacy surface; on calls the composition entry point and records an explicit fallback until Phase 2."
+PASS diagnostics record the cover flag, path and renderer: {"surface":"cover","flag":"on","path":"compose","status":"rendered"}
+PASS diagnostics keep the inner surface off: {"surface":"main","flag":"off","path":"legacy","status":"not-loaded"}
+PASS diagnostics name the registered document renderer
+PASS data colour diagnostics list all three sequence types: categorical,divergent,sequential
+PASS every sequence renders five steps: [5,5,5]
+PASS sequence swatches paint a real colour
+PASS chart and focus tokens resolve to hex on .os: ["#4a76da","#289344","#ba5088","#EDEDED"]
+PASS diagnostics state the non-text contrast requirement
+PASS cover flag does not leak into the inner surface: {"path":null,"cover":"on","main":null}
+PASS inner flag does not leak into the cover: {"cover":null,"main":"on","path":null}
+PASS inner flag on paints its own document surface: {"path":"rendered","flag":"on"}
+PASS inner flag survives a reload: {"path":"rendered","flag":"on"}
+compose per-surface flag, document renderer and isolation checked
+PASS the theme store is reachable at runtime
+PASS default appearance still comes from the settings-derived document: dark/square
+PASS the surface has no override before it is customised
+PASS first load derives and persists a ThemeDoc that matches the legacy settings
+PASS the live shell paints the derived accent
+PASS a store write changes the live --accent: #22D3EE applied={"returned":"#22D3EE","live":"#22D3EE"} debug={"live":"#22D3EE","override":"#22D3EE","global":"#EDEDED","settings":"#22D3EE","inline":"#22D3EE"}
+PASS a store write changes the live --radius-tile: 44px
+PASS data-* attributes follow the document: round/high/off
+PASS the surface override is persisted under its own key
+PASS the surface write leaves the global document untouched
+PASS theme -> settings mirrors accent and corner: #22D3EE/round
+PASS theme -> settings mirrors density, motion and contrast: 8/false/high
+PASS the persisted theme survives a reload: #22D3EE/44px/round
+PASS reload reads the stored document untouched
+PASS a global write lands on the global document
+PASS the inner surface cascades the global document when it has no override
+PASS the cover override still wins over the global document
+PASS reset removes the surface override key
+PASS a reset surface inherits the global document: #7A5CFF/square
+PASS a legacy Appearance edit changes the live accent: #4BE0A8
+PASS the legacy settings record the chosen accent
+PASS settings -> theme re-derives the persisted document
+PASS the legacy edit stays on its surface and does not rewrite the global document
+theme runtime document, reload persistence, cascade and both write-through directions checked
+PASS the explicit lock demo does not render Studio
+PASS ?lock=1 reaches the explicit lock-screen demo
+PASS Studio opens on this surface, inheriting global: cover/true
+PASS Studio exposes the base look and the two screens, with no App scope
+PASS the Studio preview starts from the current document
+PASS Studio opens the new shell around a real HomeScreen: 2/1
+PASS the live artboard fills its frame: 0.995x0.995
+PASS Studio exposes one control group at a time: look / look,type,form,compose,motion,assets,registry,share
+PASS the default tokens raise no design-lint warnings: 0
+PASS undo starts disabled with no edits
+PASS a low-contrast accent raises the lint warning
+PASS the edit enables undo
+PASS undo of the first edit restores inheritance
+PASS the lint warning clears when the edit is undone
+PASS a Studio accent edit changes the live --accent: #4BE0A8
+PASS the Studio edit writes the cover document
+PASS the first Studio edit creates a surface override
+PASS the Studio write mirrors the legacy settings
+PASS the accent edit repaints the real artboard immediately
+PASS surface tint reaches the artboard document: #273240/#273240
+PASS surface tint repaints real dock glass: color(srgb 0.0784314 0.0823529 0.113725 / 0.62) -> color(srgb 0.152941 0.196078 0.25098 / 0.62)
+PASS an invalid colour is flagged inline
+PASS an invalid colour is not written to the document
+PASS a valid colour replaces the flagged value
+PASS canvas, ink and an rgba hairline reach the scope and artboard: {"doc":{"bg":"#101114","surface":"#20242C","surfaceAlt":"#1A1B25","ink":"#f2efe7","inkMuted":"rgba(245, 246, 250, 0.78)","line":"rgba(242, 239, 231, 0.24)","accent":"#4BE0A8","accentAlt":"#8FE9FF","state":{"rest":0,"hover":0.08,"focus":0.1,"pressed":0.1,"dragged":0.16}},"css":["#101114","#f2efe7"]}
+PASS undo restores the document and its settings mirror: {"live":"#4BE0A8","studio":"#4BE0A8","settings":"#4BE0A8","inherited":"false","cover":"#4BE0A8"}
+PASS redo re-applies the undone edit
+PASS undoing again returns to the mint document
+PASS corner radius reaches the live artboard: 52px
+PASS density changes the real grid: 8px/8
+PASS the baseline step reaches the artboard: 12px
+PASS the fraunces OFL face applies to the artboard: "Fraunces", Georgia, serif
+PASS the instrument-serif OFL face applies to the artboard: "Instrument Serif", Georgia, serif
+PASS the space-grotesk OFL face applies to the artboard: "Space Grotesk", "Inter Variable", ui-sans-serif, sans-serif
+PASS the ibm-plex-mono OFL face applies to the artboard: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace
+PASS type scale reaches the artboard: 1.2
+PASS measured type steps reach the artboard: 96px/18px
+PASS motion speed scales real durations: 125ms/125ms
+PASS wallpaper dim reaches the artboard: 30
+PASS the wall-great-wave shelf wallpaper applies to the artboard: wall-great-wave
+PASS the wall-wanderer shelf wallpaper applies to the artboard: wall-wanderer
+PASS the wall-earthrise shelf wallpaper applies to the artboard: wall-earthrise
+PASS the wall-blue-marble shelf wallpaper applies to the artboard: wall-blue-marble
+PASS the wall-impression-sunrise shelf wallpaper applies to the artboard: wall-impression-sunrise
+PASS the wall-starry-night shelf wallpaper applies to the artboard: wall-starry-night
+PASS the pattern-rule-grid pattern applies to the artboard: pattern-rule-grid
+PASS the pattern-dot-matrix pattern applies to the artboard: pattern-dot-matrix
+PASS the pattern-halftone pattern applies to the artboard: pattern-halftone
+PASS the pattern-diagonal pattern applies to the artboard: pattern-diagonal
+PASS the pattern-concentric pattern applies to the artboard: pattern-concentric
+PASS the pattern-index-lines pattern applies to the artboard: pattern-index-lines
+PASS state layers reach CSS: 0.12 debug={"docHover":0.12,"sliderHover":"0.12","dataHover":"0.12"}
+PASS Studio exports the scope document as a versioned pack
+PASS the document changes after export
+PASS importing the pack restores the exported document
+PASS an imported pack mirrors into the legacy settings
+PASS an invalid pack is rejected without writing
+PASS Studio contrast and icons reach data-*: high/pixel
+PASS Studio type changes the resolved font: space-grotesk/sans
+PASS Studio reduced motion reaches the shell and settings
+PASS Studio contrast and icons mirror into settings
+PASS Studio density edits the legacy gap
+PASS the mono preset previews Home and Lock without writing: mono/4/#4BE0A8
+PASS the abyss preset previews Home and Lock without writing: abyss/4/#4BE0A8
+PASS the bloom preset previews Home and Lock without writing: bloom/4/#4BE0A8
+PASS the ember preset previews Home and Lock without writing: ember/4/#4BE0A8
+PASS the paper preset previews Home and Lock without writing: paper/4/#4BE0A8
+PASS the terminal preset previews Home and Lock without writing: terminal/4/#4BE0A8
+PASS the archive preset previews Home and Lock without writing: archive/4/#4BE0A8
+PASS the signal preset previews Home and Lock without writing: signal/4/#4BE0A8
+PASS the catalogue preset previews Home and Lock without writing: catalogue/4/#4BE0A8
+PASS reverting compare leaves the document untouched
+PASS a Studio preset loads a shelf wallpaper from the bundle: {"asset":"wall-impression-sunrise","loaded":true,"src":"http://127.0.0.1:42811/assets/impression-sunrise-cover-CgIsTpV9.avif","local":true}
+PASS Archive applies to the live artboard: #8A6D3B/wall-impression-sunrise
+PASS the Studio shelf loads no cross-origin assets: []
+PASS a preset can be compared before applying
+PASS a Studio preset changes the live shell: #62F3C3/square
+PASS the preset is the resolved document
+PASS the preset mirrors into settings
+PASS the applied preset repaints the live artboard
+PASS the artboard region map toggles over the preview
+PASS tapping the status region focuses Type: type/status
+PASS tapping the apps region focuses Form: form/apps
+PASS tapping the wallpaper region focuses Assets: assets/wallpaper
+PASS one selection disables align and distribute: 1 selected / true/true
+PASS shift-click builds a two-layer selection: 2 selected / layer-1-text-mx4w4rht-yynx+layer-2-card-mx4w4rlz-lqdc
+PASS two layers enable align but not distribute: false/true
+PASS three layers enable distribute: 3 selected / false
+PASS distribute H places each node at the clamped, rounded target: 25.99,49.49,58 expected 25.99,49.49,58
+PASS distribute H adds a history entry
+PASS one undo restores every distributed node
+PASS align left moves every selected node to the shared edge: 25.99,25.99,25.99
+PASS align left adds a history entry
+PASS clear empties the selection
+PASS the marquee rectangle is visible mid-drag
+PASS the marquee selects every intersecting layer: layer-1-text-mx4w4sbi-w98l,layer-2-card-mx4w4sg2-sfah,layer-3-metric-mx4w4ska-ouvd
+PASS the artboard reads the same document as the live shell
+PASS the region map toggles back off
+PASS the Studio theme survives a reload
+PASS reload reads the stored Studio document
+PASS a reload does not force-open Studio
+PASS Studio reopens deliberately from Home after a reload
+PASS Studio switches to the global scope
+PASS the global document records the new accent
+PASS the cover override still wins on the live shell: #62F3C3
+PASS Studio reports the cover override
+PASS reset returns the cover to inheritance
+PASS reset removes the cover document
+PASS the live shell falls back to the global accent: #FF7A59
+PASS reset mirrors the inherited accent into settings
+PASS the inherited global theme survives a reload
+PASS the global reload does not force-open Studio
+PASS Studio reopens deliberately after the global reload
+PASS Done from Studio returns to the real Home screen
+PASS a legacy accent edit re-derives the Studio document
+PASS the live shell follows the legacy edit
+PASS the inner page renders the main surface
+PASS a legacy edit seeds the inner shell: #8B7BFF
+PASS a legacy edit seeds the inner Settings v1 key
+PASS inner Studio opens on its own document: main/false
+PASS inner Studio starts from the current document
+PASS inner Studio switches to the cover scope
+PASS the cover document records the inner Studio edit: #4BE0A8
+PASS editing the other surface leaves the inner shell alone: #8B7BFF
+PASS the cover document is written from the inner page
+PASS the cover Settings v1 key receives the mirrored accent
+PASS the cover Settings key agrees with the cover document:
+PASS the cross-surface write preserves unrelated cover settings:
+PASS the cover shell renders the accent mirrored from the inner Studio: #4BE0A8
+PASS the active-scope edit reaches the inner shell: #54AEFF
+PASS the active-scope edit changes CSS and data-*: 52px/high
+PASS the inner write mirrors into the inner Settings v1 key
+PASS the inner write lands on the inner document
+PASS the inner Settings key agrees with the inner document:
+PASS the active-scope write preserves unrelated inner settings:
+PASS the inner Studio theme survives a reload: #54AEFF/52px
+PASS a legacy inner edit changes its shell: #4BE0A8
+PASS the legacy inner edit updates its Settings v1 key
+PASS the legacy inner edit re-derives the inner document
+PASS the re-derived inner document matches its Settings key:
+PASS the legacy edit keeps unrelated inner settings:
+PASS reopened Studio reads the re-derived document
+PASS the inner scope still owns its document
+PASS the cover override from the inner page survives the reload
+PASS the App scope is absent from the inner Studio
+PASS there is no app picker in Studio
+PASS Studio keeps the shared wallpaper picker
+PASS the shared picker exposes wallpaper choices
+PASS the duplicate Studio picker markup is still gone
+studio base/screen scopes, tokens, presets, reset, reload, inner mirror and the shared picker checked
+PASS no browser console or page errors
+RESULT {"ok":true,"startedAt":"2026-12-01T16:08:07.973Z","base":"http://127.0.0.1:42811/?app=1&legacy=1&lock=1","editorialBase":"http://127.0.0.1:42811/?app=1&surface=main","viewport":{"width":948,"height":1048,"deviceScaleFactor":1},"checks":580,"screenshots":["00-editorial-home.png","00-editorial-lock.png","01-lock.png","02-home.png","03-drawer.png","04-home-widget.png","05-lock-widgets.png","06-settings-default.png","07-settings-custom.png","08-home-custom.png","09-persisted-lock.png","10-persisted-home.png","11-camera-denied.png","12-camera-demo.png","13-camera-saved.png","14-layout-editor.png","15-layout-canvas.png","16-layout-stack.png","17-home-reordered.png","18-layout-persisted.png","19-main-lock.png","20-main-home.png","21-cover-autocategories.png","22-cover-category-jump.png","23-cover-search.png","24-cover-search-launch.png","25-cover-home-search.png","26-cover-home-small.png","27-cover-edited-drawer.png","28-cover-persisted.png","29-cover-restored.png","30-main-drawer.png","31-main-search.png","32-main-grid-large.png","33-main-grid-persisted.png","34-cover-touch.png","34-pin-gate.png","35-inner-touch.png","35-private-lock.png","36-accessibility-xl.png","36-main-extreme.png","37-notif-grouped.png","38-media-panel.png","39-cover-settings-surface.png","39-cover-shade-media.png","41-inner-settings-surface.png","41-inner-shade-media.png","42-studio-lint.png","43-studio-pack.png","44-studio-shell.png","45-studio-compare.png","46-studio-region-map.png","47-studio-assets.png","48-default-lock.png","48-studio-boot.png","54-cover-live-tick.png","55-cover-shader.png","56-cover-shader-fallback.png","57-surface-switch.png","58-cover-switch.png","59-cover-fill-motion.png","60-cover-face-390.png","61-cover-face-390-gradient.png","62-cover-type-art.png","63-cover-type-metrics.png","63-main-type-art.png","64-cover-type-art-390.png","65-studio-limits-390.png","66-cover-face-limits-390.png","acceptance-faces-62pct.png","acceptance-faces-phone-390.png","android-drawer.png","android-home.png","app-studio-live.png","astryx-appearance-dark.png","astryx-appearance-light.png","astryx-appearance-rtl.png","astryx-compose-controls.png","astryx-type-controls.png","audit-face-a-edit.png","audit-face-b-edit.png","audit-face-c-edit.png","audit-paint-colour.png","audit-paint-with.png","before-cover.png","before-home.png","before-legacy.png","bencho-thermal-face.png","bencho-thermal.png","boot-candidate.png","boot-commit-6f118a2.png","boot-head.png","boot-main.png","clay-face.png","clay-theme-picker.png","cover-critique-1440.png","cover-critique-390.png","cover-dock-short.png","cover-dock-studio-390.png","cover-plugin-1440.png","cover-plugin-390.png","cover-settings-reload-390.png","customize-editorial-dark.png","customize-editorial-reloaded.png","customize-editorial-tinted.png","customize-editorial.png","customize-legacy-scrolled.png","customize-legacy.png","explore-candidate.png","explore-running.png","face-b-atoms.png","face-c-atoms.png","face-c-knob-close.png","face-c-knob.png","fills-face.png","fills-panel.png","legacy-critique-probe.png","live-preview-cover-high-contrast.png","live-preview-final.png","live-preview-home.png","live-preview-inner-home.png","live-preview-inner.png","live-preview-settings.png","live-preview-verification.png","look-12-tall-crop.png","look-13-tall-crop-fixed.png","look-24-framed-final.png","look-25-arch-final.png","look-26-cover-after-simplify.png","look-27-motion-sheet.png","look-28-motion-live.png","mobile-app-open.png","mobile-background-390.png","mobile-editor-drag.png","mobile-editor-motion.png","mobile-editor-resize.png","more-panel.png","old-inner-home.png","old-inner-shade.png","p3-cover-face.png","p5-app-back.png","p5-editor-corners-crop.png","p5-editor-corners.png","p5-editor-history.png","p5-editor-shelf-crop.png","p5-editor-shelf-dock.png","p5-editor-shelf.png","p5-editor-summary.png","p5-editor.png","p5-idle-cover.png","p5-launcher.png","p5-shelf-zoom.png","p5-status-empty-face.png","p5-step4-face-compose.png","p5-step4-face-no-punch.png","p5-step5-face.png","p5-step5b-face.png","p5-step6-dock-types.png","p5-step6-dock.png","p5-step6-editor.png","p5-step7-default-face.png","p5-step7-legacy.png","p5-studio-1100-audit.png","p5-studio-1100-fixed.png","p5-studio-1100-fixed2.png","p5-studio-1100-remount.png","p5-studio-390-add.png","p5-studio-390-device.png","p5-studio-390-edit-open.png","p5-studio-390-edit.png","p5-studio-390-fixed-edit.png","p5-studio-390-fixed.png","p5-studio-390-launcher.png","p5-studio-390-play.png","p5-studio-390.png","p5-studio-add.png","p5-studio-face.png","pairing-clay-on-ink-after.png","pairing-clay-on-ink-before.png","pairing-ink-on-clay-after.png","preview-add-sheet-tiles.png","preview-add-sheet.png","preview-dev-server.png","preview-editor-open.png","preview-library-sheet.png","preview-other-tab.png","preview-site-open.png","preview-six-blocks.png","preview-start-script.png","product-01-home.png","product-02-home-default.png","product-03-customize.png","product-04-looks.png","product-05-saved.png","product-06-studio.png","product-07-look-marble.png","product-08-look-terracotta.png","ref-asset-sheet-head.png","ref-editor-add.png","ref-editor-default.png","shape-b-face.png","simp-compose.png","simp-default.png","simp-legacy.png","stage5-gradient-one-tap.png","stage5-noise-fill-and-dock.png","stage5-ring-value-thickness.png","suggestions-always-on.png","theme-cards-clay-on-ink-390.png","theme-cards-clay-on-ink.png","tour-committed-1.png","tour-committed-10.png","tour-committed-2.png","tour-committed-3.png","tour-committed-4.png","tour-committed-6.png","tour-committed-7.png","tour-committed-8.png","tour-committed-9.png","tour-worktree-1.png","tour-worktree-2.png","tour-worktree-3.png","tour-worktree-4.png","tour-worktree-6.png","tour-worktree-7.png","tour-worktree-8.png","w0-after-drawer.png","w0-after-home.png","w0-before-home.png"],"steps":[{"step":"editorial","detail":"default Home rendered without a flag"},{"step":"editorial lock","detail":"{\"ledger\":3,\"masthead\":true,\"legacyLock\":0}"},{"step":"cover live","detail":"4,820 -> 4,822"},{"step":"cover clock","detail":"9:41 -> 9:42"},{"step":"shader","detail":"30:24135e74 -> 52:f3ffbb01 at 20.7ms"},{"step":"shader fallback","detail":"fallback, still=url(\"data:image/svg+xml;utf8,%3Csvg%20xm"},{"step":"face 390","detail":"{\"noise\":{\"bodyHeight\":348,\"fillHeight\":268,\"chipsVisible\":true,\"lastRowVisible\":true,\"slack\":80,\"scrolls\":true},\"gradient\":{\"bodyHeight\":348,\"fillHeight\":302,\"chipsVisible\":true,\"lastRowVisible\":true,\"slack\":46}}"},{"step":"type art","detail":"{\"cover\":{\"pressed\":\"true\",\"art\":\"outline\",\"words\":1,\"outlined\":1,\"fill\":\"rgba(0, 0, 0, 0)\",\"stroke\":\"1.5px\"},\"main\":{\"attribute\":\"gradient\",\"hero\":\"4:04\",\"clip\":\"text\",\"fill\":\"rgba(0, 0, 0, 0)\",\"targets\":{\"floor\":\"44\",\"scale\":1,\"count\":23,\"smallest\":44,\"below\":0},\"frames\":{\"budget\":4,\"worst\":33.4,\"samples\":40,\"over\":true},\"effects\":{\"budget\":6,\"running\":0,\"over\":false}}}"},{"step":"surface switch","detail":"{\"fill\":{\"kind\":\"noise\",\"grain\":64,\"motion\":\"pulse\"},\"main\":\"drift\"}"},{"step":"cover corners","detail":"desk 69.8/64.8; canvas 66.7/61.9; app 0/0; studio 22.6/22.6"},{"step":"shot","detail":"01-lock"},{"step":"lock","detail":"[948,1048]"},{"step":"shot","detail":"02-home"},{"step":"home","detail":"screen home-screen  "},{"step":"shot","detail":"03-drawer"},{"step":"drawer","detail":"suggestions=3 \"SUGGESTED NOW\\nReply to Maya\\nMessages · Perfect. Bringing the prints to show you 🖤\\nResume Soft Focus\\nMusic · Nocturne · Paused\\nCover screen\\nNotes · Edited 20h ago\""},{"step":"shot","detail":"04-home-widget"},{"step":"carousel","detail":"home content widget [\"today\"]"},{"step":"shot","detail":"05-lock-widgets"},{"step":"carousel","detail":"lock widgets page 2 visible"},{"step":"shot","detail":"06-settings-default"},{"step":"custom-widgets","detail":"add Weather"},{"step":"custom-widgets","detail":"remove Today"},{"step":"custom-widgets","detail":"add Now playing"},{"step":"custom-widgets","detail":"add Calendar"},{"step":"custom-widgets","detail":"add Activity"},{"step":"theme-debug","detail":"{\"inline\":\"#22d3ee\",\"computed\":\"#22d3ee\",\"settings\":\"#22d3ee\",\"cover\":\"#22d3ee\",\"global\":\"#EDEDED\",\"doc\":\"#22d3ee\",\"bridge\":\"object\"}"},{"step":"shot","detail":"07-settings-custom"},{"step":"custom","detail":"{\"theme\":\"light\",\"accent\":\"#22d3ee\",\"grid\":2,\"corner\":\"square\",\"font\":\"mono\",\"wallpaper\":\"rings\",\"homeWidgets\":[\"weather\",\"music\",\"calendar\",\"fitness\"]}"},{"step":"shot","detail":"08-home-custom"},{"step":"home-custom","detail":"{\"grid\":\"home-grid cols-2\",\"labels\":0,\"theme\":\"light\",\"icons\":\"square, unclipped\"}"},{"step":"shot","detail":"37-notif-grouped"},{"step":"notif-grouped","detail":"{\"view\":\"grouped\",\"groups\":5,\"messages\":2}"},{"step":"shot","detail":"38-media-panel"},{"step":"media-panel","detail":"source, output and Bluetooth route entry verified"},{"step":"shot","detail":"14-layout-editor"},{"step":"layout-editor","detail":"entry only, stack [\"weather\",\"music\",\"calendar\",\"fitness\"]"},{"step":"shot","detail":"15-layout-canvas"},{"step":"layout-canvas","detail":"3 nodes"},{"step":"shot","detail":"16-layout-stack"},{"step":"layout-canvas-drag","detail":"6%/22% -> 2%/4.17605%"},{"step":"shot","detail":"17-home-reordered"},{"step":"layout-applied","detail":"[\"weather\",\"music\",\"calendar\",\"fitness\"]"},{"step":"shot","detail":"09-persisted-lock"},{"step":"shot","detail":"10-persisted-home"},{"step":"persisted","detail":"{\"theme\":\"light\",\"accent\":\"#22d3ee\",\"grid\":\"home-grid cols-2\",\"labels\":0,\"homeWidgets\":[\"weather\",\"music\",\"calendar\",\"fitness\"],\"clockFace\":\"analog\"}"},{"step":"shot","detail":"18-layout-persisted"},{"step":"layout-persisted","detail":"2%/4.17605%"},{"step":"shot","detail":"11-camera-denied"},{"step":"camera-denied","detail":"\"Camera access is blocked\\n\\nAllow camera access in the browser, or try the demo viewfinder.\\nRetry\\nDemo viewfinder\""},{"step":"shot","detail":"12-camera-demo"},{"step":"shot","detail":"13-camera-saved"},{"step":"camera-demo","detail":"photos 4 -> 5; toast=\"Demo frame saved to Photos\""},{"step":"main-lock","detail":"{\"surface\":\"main\",\"viewport\":[1080,2400],\"clock\":true,\"notifs\":true,\"height\":2399.988037109375}"},{"step":"main-home","detail":"{\"screen\":\"screen home-screen  \",\"pages\":2,\"dots\":2,\"dock\":6,\"pageHeight\":1125.569580078125,\"overflow\":false,\"mainKey\":true,\"coverKey\":true}"},{"step":"inner-extreme","detail":"1600px lock=1600 homePage=1126"},{"step":"inner-extreme","detail":"3200px lock=3200 homePage=1126"},{"step":"shot","detail":"21-cover-autocategories"},{"step":"shot","detail":"22-cover-category-jump"},{"step":"shot","detail":"23-cover-search"},{"step":"shot","detail":"24-cover-search-launch"},{"step":"shot","detail":"25-cover-home-search"},{"step":"shot","detail":"26-cover-home-small"},{"step":"shot","detail":"27-cover-edited-drawer"},{"step":"shot","detail":"28-cover-persisted"},{"step":"shot","detail":"29-cover-restored"},{"step":"shot","detail":"30-main-drawer"},{"step":"shot","detail":"31-main-search"},{"step":"shot","detail":"32-main-grid-large"},{"step":"shot","detail":"33-main-grid-persisted"},{"step":"shot","detail":"34-cover-touch"},{"step":"shot","detail":"35-inner-touch"},{"step":"shot","detail":"34-pin-gate"},{"step":"shot","detail":"35-private-lock"},{"step":"shot","detail":"36-accessibility-xl"},{"step":"readability-shade","detail":"cover {\"missing\":false,\"overflowX\":false,\"clipped\":[],\"beyond\":[],\"small\":[],\"scrollOk\":true,\"scroll\":{\"scrollable\":true,\"moved\":true,\"lastBottom\":944,\"containerBottom\":948}}"},{"step":"readability-settings","detail":"cover {\"missing\":false,\"overflowX\":false,\"clipped\":[],\"beyond\":[],\"small\":[],\"scrollOk\":true,\"scroll\":{\"scrollable\":true,\"moved\":true,\"lastBottom\":898,\"containerBottom\":1048}}"},{"step":"readability-shade","detail":"inner {\"missing\":false,\"overflowX\":false,\"clipped\":[],\"beyond\":[],\"small\":[],\"scrollOk\":true,\"scroll\":{\"scrollable\":false,\"moved\":false,\"lastBottom\":1005,\"containerBottom\":1009}}"},{"step":"readability-settings","detail":"inner {\"missing\":false,\"overflowX\":false,\"clipped\":[],\"beyond\":[],\"small\":[],\"scrollOk\":true,\"scroll\":{\"scrollable\":false,\"moved\":false,\"lastBottom\":1426,\"containerBottom\":2400}}"},{"step":"compose","detail":"per-surface flag, document renderer and isolation checked"},{"step":"theme","detail":"runtime document, reload persistence, cascade and both write-through directions checked"},{"step":"studio","detail":"base/screen scopes, tokens, presets, reset, reload, inner mirror and the shared picker checked"}],"errors":[]}

@@ -1,0 +1,93 @@
+OS capability audit — 2026-11-30
+Renderer homes were read from the code by hand on 30 November 2026 and re-checked module by module against the
+source on the same day; inspector and registry numbers are counted from src/os/capabilities.ts and
+src/os/studio/Inspector.tsx.
+
+registry: 97 capabilities, 16 areas
+phases: 2 46, 1 22, 3 18, 5 6, 4 5
+scopes: element 37, global 24, screen 15, component 10, surface 8
+types: number 28, document 24, enum 18, string 8, boolean 6, asset 4, color 2, font 2, layer 1, action 1
+
+ADDRESSING — two different questions, counted separately
+ids used as a symbol in src/os: 0 of 51. The ids are dotted labels (`persist.docs`), never imports.
+ids with a home in src/os: 40 of 51
+  symbol: 22 — a named export performs the effect
+  module: 18 — code for the effect exists in the right module, with no single entry point
+ids with no home: 11 — the only reference is the registry row
+rows bound to a document: 5 of 97 (tokens.colorRoles -> theme accent, grid.columns -> look, three effects.* -> background)
+
+TABLE — renderer id | likely implementation | confidence | note
+theme.apply | theme/apply.ts applyTheme | symbol | also themeVariables for the CSS variables
+theme.scope | theme/store.ts resolveTheme / cascadeTheme | symbol | os -> user -> app cascade
+composition.render | layout/DocumentSurface.tsx DocumentSurface | symbol | paints RenderNode trees
+composition.layout | layout/render.ts layoutScreenNode | symbol | builds the node tree from rects
+composition.transform | layout/DocumentSurface.tsx blockAlpha | module | opacity is painted; rotation and blend are stored and never applied
+layout.render | layout/render.ts layoutScreenNode | symbol |
+layout.resolve | layout/status.ts layoutDocumentStatus | symbol | stored doc vs default, refused state
+grid.layout | screens/HomeScreen.tsx + revamp/editorial.css app field | module | grid is CSS and settings, no symbol
+grid.icons | components/ui.tsx AppIcon, revamp/editorial.tsx EditorIcon | symbol | two components, one per shell
+grid.folders | screens/HomeScreen.tsx folder: tiles | module | folder membership read from settings
+type.apply | theme/apply.ts themeVariables | symbol | font families and scale as CSS variables
+type.art | none | none | no implementation in src/os
+assets.resolve | assets/registry.ts shelfImage + SHELF_FONTS / SHELF_WALLPAPERS / SHELF_PATTERNS | symbol |
+image.render | components/Wallpaper.tsx + assets/registry.ts shelfImage | module | img src from the shelf or a photo id
+image.treat | none | none | treatment is copied into layer props by layout/render.ts and nothing applies it
+image.mask | widgets/style.ts frame.mask | module | mask drives border-radius, not a clip path
+image.palette | revamp/patterns.tsx PatternArt + revamp/editions.ts | module | the edition palette is passed into the pattern renderer
+image.texture | revamp/patterns.tsx PatternArt | module | procedural texture; cover/render.ts mentions it only in a comment
+image.scrim | components/Wallpaper.tsx wallpaper-scrim | module | fixed dim scrim, no control
+widget.render | components/widgets.tsx Widget | symbol |
+widget.action | components/widgets.tsx onClick handlers | module | transport and open handlers live in the widget
+data.registry | src/os/data.ts | module | fixture registry (WORLD_CLOCKS) plus one live source; no source registration
+data.bind | none | none | widgets read sources directly; there is no binding layer
+data.refresh | lib/live-weather.ts readCachedReading / useLiveWeather | symbol | 20-minute TTL
+data.fallback | lib/live-weather.ts WeatherStatus + branch | module | the status type and a branch inside useLiveWeather; no separate entry point
+motion.apply | components/chrome.tsx, components/Pager.tsx, theme motion tokens | module | CSS durations, no symbol
+motion.gesture | components/Pager.tsx, cover/storage.ts COVER_GESTURES | module |
+studio.overlay | studio/SceneEditor.tsx reference scenes | module | reference boards in Compose
+studio.history | cover/history.ts remember / undo / redo | symbol | 50 documents, one session
+studio.selection | studio/SceneEditor.tsx selectedLayer + selection state | module | Compose selects; the layout canvas has no selection state
+studio.critique | none | none | no implementation in src/os
+persist.docs | persist/documentStore.ts readDocument / writeDocument | symbol | envelope, surface keys
+persist.migrate | theme/migrate.ts migrateTheme | symbol | theme migration; document envelopes are only version-gated
+persist.backup | persist/documentStore.ts ::last-good | symbol | writeDocument writes it on every successful write; readDocument prefers it when the main key is bad
+persist.recover | persist/documentStore.ts ::last-good read path | symbol |
+pack.apply | theme/pack.ts exportThemePack / parseThemePack | symbol |
+a11y.contrast | lib/contrast.ts contrastRatio | symbol | theme/lint.ts re-implements the ratio for its warnings
+a11y.targets | none | none | no runtime check; verify:os counts sizes in scripts
+a11y.focus | screens/HomeScreen.tsx, screens/DrawerScreen.tsx, cover/Studio.tsx | module | .focus() calls on open, search and tab change
+a11y.alt | none | none | every img is marked decorative with alt=""; no editable alt text
+perf.effects | none | none | no implementation in src/os
+perf.budget | none | none | no implementation in src/os
+perf.subscriptions | none | none | no implementation in src/os
+plugin.manifest | plugins/host.ts validateManifest | symbol |
+plugin.permissions | plugins/host.ts PLUGIN_LIMITS / PluginRefusal | module | limits, not a permission model
+plugin.render | plugins/paint.tsx pluginTree, plugins/surface.tsx | symbol |
+background.render | revamp/background.tsx BackgroundField | symbol | CSS layers only; no canvas or WebGL
+design.principles | none | none | principles live in docs, not src/os
+design.hierarchy | schema/theme.ts HIERARCHIES | module | an enum, no renderer
+studio.lint | theme/lint.ts lintTheme | symbol |
+design.cover | none | none | the cover's rules are in scripts and docs
+
+GENERATED INSPECTOR (src/os/studio/Inspector.tsx, registry mode of Studio)
+rows with a type-generic control: 36
+rows bound to a document: 1 (tokens.colorRoles -> theme accent)
+rows with a control whose onEdit returns false: 35
+rows that print "No control ... not connected": 58
+areas with zero controls: surfaces 3 rows, widgets 7 rows, plugins 3 rows, art-direction 4 rows
+inspector names: 55; 1 names a real component (WallpaperPicker); 2 incidental (LayersPanel is a string in Cover Studio, Slider is a generic control)
+
+EDITORS
+Theme Studio: src/os/studio/StudioApp.tsx 1486 lines, 8 modes, ThemeDoc (28 fields), own past/future stack
+Cover Studio: src/os/cover/Studio.tsx 2428 lines, CoverDoc (35 fields), cover/history.ts 50-step document history
+Layout canvas: src/os/layout/CanvasEditor.tsx 232 lines, LayoutDoc (25 fields), write per gesture, no undo
+Revamp surface: src/os/revamp/RevampOS.tsx 678 lines, SurfaceLook (palette/families/scale), one-step undo for an applied edition only
+
+GATES
+verify:capabilities checks that renderer/inspector/a11y are non-empty strings only
+verify:os 44 checks (counts, type scale, hues, contrast, placeholder strings)
+
+NOTE
+An earlier version of this file reported "resolved to an implementation: 0", which measured whether the dotted
+id is used as a symbol. That is a naming fact, not coverage: 42 of the 50 effects named by a renderer id exist
+in src/os today. What is missing is the binding — a row the inspector can commit (1 of 94) — not the code.

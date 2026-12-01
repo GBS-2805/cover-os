@@ -1,0 +1,4 @@
+Signer #1 certificate DN: CN=Lumen OS, O=Lumen, C=PT
+Signer #1 certificate SHA-256 digest: 83950a41a693671569b7498912da17a3a964dd82ec98ac247710d460d538c962
+Signer #1 certificate SHA-1 digest: 594aba39143a6ae99b6ac76aed54af07816bc71e
+Signer #1 certificate MD5 digest: 15175dbe164ada886f816553f30d12ef

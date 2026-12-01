@@ -1,0 +1,176 @@
+{
+  "fonts": [
+    {
+      "id": "fraunces",
+      "name": "Fraunces",
+      "family": "Fraunces",
+      "file": "fraunces.woff2",
+      "weight": "100 900",
+      "style": "normal",
+      "source": "https://fonts.google.com/specimen/Fraunces",
+      "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2",
+      "author": "The Fraunces Project Authors",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/fraunces/OFL.txt",
+      "retrievedAt": "2026-11-11"
+    },
+    {
+      "id": "instrument-serif",
+      "name": "Instrument Serif",
+      "family": "Instrument Serif",
+      "file": "instrument-serif.woff2",
+      "weight": "400",
+      "style": "normal",
+      "source": "https://fonts.google.com/specimen/Instrument+Serif",
+      "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2",
+      "author": "The Instrument Serif Project Authors",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/OFL.txt",
+      "retrievedAt": "2026-11-11"
+    },
+    {
+      "id": "space-grotesk",
+      "name": "Space Grotesk",
+      "family": "Space Grotesk",
+      "file": "space-grotesk.woff2",
+      "weight": "300 700",
+      "style": "normal",
+      "source": "https://fonts.google.com/specimen/Space+Grotesk",
+      "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
+      "author": "The Space Grotesk Project Authors",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacegrotesk/OFL.txt",
+      "retrievedAt": "2026-11-11"
+    },
+    {
+      "id": "ibm-plex-mono",
+      "name": "IBM Plex Mono",
+      "family": "IBM Plex Mono",
+      "file": "ibm-plex-mono.woff2",
+      "weight": "400",
+      "style": "normal",
+      "source": "https://fonts.google.com/specimen/IBM+Plex+Mono",
+      "downloadUrl": "https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2",
+      "author": "IBM Corp.",
+      "license": "OFL-1.1",
+      "licenseUrl": "https://raw.githubusercontent.com/IBM/plex/master/LICENSE.txt",
+      "retrievedAt": "2026-11-11"
+    }
+  ],
+  "wallpapers": [
+    {
+      "id": "great-wave",
+      "title": "The Great Wave off Kanagawa",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Great_Wave_off_Kanagawa.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/1920px-The_Great_Wave_off_Kanagawa.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": "After Katsushika Hokusai",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 4335,
+        "height": 2990
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.52
+      }
+    },
+    {
+      "id": "wanderer",
+      "title": "Wanderer above the Sea of Fog",
+      "source": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg/1920px-Caspar_David_Friedrich_-_Wanderer_above_the_sea_of_fog.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": "Caspar David Friedrich",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 2327,
+        "height": 2980
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.42
+      }
+    },
+    {
+      "id": "earthrise",
+      "title": "Earthrise",
+      "source": "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/NASA-Apollo8-Dec24-Earthrise.jpg/1920px-NASA-Apollo8-Dec24-Earthrise.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": "NASA/Bill Anders",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 2400,
+        "height": 2400
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "blue-marble",
+      "title": "The Blue Marble",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Blue_Marble_(remastered).jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Blue_Marble_%28remastered%29.jpg/1920px-The_Blue_Marble_%28remastered%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": "NASA/Apollo 17 crew (Harrison Schmitt or Ron Evans)",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 3000,
+        "height": 3000
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.42
+      }
+    },
+    {
+      "id": "impression-sunrise",
+      "title": "Impression, Sunrise",
+      "source": "https://commons.wikimedia.org/wiki/File:Claude_Monet,_Impression,_soleil_levant.jpg",
+      "downloadUrl": "https://upload.wikimedia.org/wikipedia/commons/5/54/Claude_Monet%2C_Impression%2C_soleil_levant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+      "author": "Claude Monet",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 1600,
+        "height": 1245
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.5
+      }
+    },
+    {
+      "id": "starry-night",
+      "title": "The Starry Night",
+      "source": "https://commons.wikimedia.org/wiki/File:Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+      "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1920px-Vincent_van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "author": "Vincent van Gogh",
+      "license": "PD",
+      "licenseLabel": "Public domain",
+      "licenseUrl": "https://commons.wikimedia.org/wiki/Commons:Public_domain",
+      "retrievedAt": "2026-11-11",
+      "original": {
+        "width": 4331,
+        "height": 3346
+      },
+      "focalPoint": {
+        "x": 0.5,
+        "y": 0.42
+      }
+    }
+  ]
+}

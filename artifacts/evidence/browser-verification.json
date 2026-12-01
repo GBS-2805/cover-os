@@ -1,0 +1,574 @@
+{
+  "ok": true,
+  "startedAt": "2026-12-01T16:08:07.973Z",
+  "base": "http://127.0.0.1:42811/?app=1&legacy=1&lock=1",
+  "editorialBase": "http://127.0.0.1:42811/?app=1&surface=main",
+  "viewport": {
+    "width": 948,
+    "height": 1048,
+    "deviceScaleFactor": 1
+  },
+  "checks": 580,
+  "screenshots": [
+    "00-editorial-home.png",
+    "00-editorial-lock.png",
+    "01-lock.png",
+    "02-home.png",
+    "03-drawer.png",
+    "04-home-widget.png",
+    "05-lock-widgets.png",
+    "06-settings-default.png",
+    "07-settings-custom.png",
+    "08-home-custom.png",
+    "09-persisted-lock.png",
+    "10-persisted-home.png",
+    "11-camera-denied.png",
+    "12-camera-demo.png",
+    "13-camera-saved.png",
+    "14-layout-editor.png",
+    "15-layout-canvas.png",
+    "16-layout-stack.png",
+    "17-home-reordered.png",
+    "18-layout-persisted.png",
+    "19-main-lock.png",
+    "20-main-home.png",
+    "21-cover-autocategories.png",
+    "22-cover-category-jump.png",
+    "23-cover-search.png",
+    "24-cover-search-launch.png",
+    "25-cover-home-search.png",
+    "26-cover-home-small.png",
+    "27-cover-edited-drawer.png",
+    "28-cover-persisted.png",
+    "29-cover-restored.png",
+    "30-main-drawer.png",
+    "31-main-search.png",
+    "32-main-grid-large.png",
+    "33-main-grid-persisted.png",
+    "34-cover-touch.png",
+    "34-pin-gate.png",
+    "35-inner-touch.png",
+    "35-private-lock.png",
+    "36-accessibility-xl.png",
+    "36-main-extreme.png",
+    "37-notif-grouped.png",
+    "38-media-panel.png",
+    "39-cover-settings-surface.png",
+    "39-cover-shade-media.png",
+    "41-inner-settings-surface.png",
+    "41-inner-shade-media.png",
+    "42-studio-lint.png",
+    "43-studio-pack.png",
+    "44-studio-shell.png",
+    "45-studio-compare.png",
+    "46-studio-region-map.png",
+    "47-studio-assets.png",
+    "48-default-lock.png",
+    "48-studio-boot.png",
+    "54-cover-live-tick.png",
+    "55-cover-shader.png",
+    "56-cover-shader-fallback.png",
+    "57-surface-switch.png",
+    "58-cover-switch.png",
+    "59-cover-fill-motion.png",
+    "60-cover-face-390.png",
+    "61-cover-face-390-gradient.png",
+    "62-cover-type-art.png",
+    "63-cover-type-metrics.png",
+    "63-main-type-art.png",
+    "64-cover-type-art-390.png",
+    "65-studio-limits-390.png",
+    "66-cover-face-limits-390.png",
+    "acceptance-faces-62pct.png",
+    "acceptance-faces-phone-390.png",
+    "android-drawer.png",
+    "android-home.png",
+    "app-studio-live.png",
+    "astryx-appearance-dark.png",
+    "astryx-appearance-light.png",
+    "astryx-appearance-rtl.png",
+    "astryx-compose-controls.png",
+    "astryx-type-controls.png",
+    "audit-face-a-edit.png",
+    "audit-face-b-edit.png",
+    "audit-face-c-edit.png",
+    "audit-paint-colour.png",
+    "audit-paint-with.png",
+    "before-cover.png",
+    "before-home.png",
+    "before-legacy.png",
+    "bencho-thermal-face.png",
+    "bencho-thermal.png",
+    "boot-candidate.png",
+    "boot-commit-6f118a2.png",
+    "boot-head.png",
+    "boot-main.png",
+    "clay-face.png",
+    "clay-theme-picker.png",
+    "cover-critique-1440.png",
+    "cover-critique-390.png",
+    "cover-dock-short.png",
+    "cover-dock-studio-390.png",
+    "cover-plugin-1440.png",
+    "cover-plugin-390.png",
+    "cover-settings-reload-390.png",
+    "customize-editorial-dark.png",
+    "customize-editorial-reloaded.png",
+    "customize-editorial-tinted.png",
+    "customize-editorial.png",
+    "customize-legacy-scrolled.png",
+    "customize-legacy.png",
+    "explore-candidate.png",
+    "explore-running.png",
+    "face-b-atoms.png",
+    "face-c-atoms.png",
+    "face-c-knob-close.png",
+    "face-c-knob.png",
+    "fills-face.png",
+    "fills-panel.png",
+    "legacy-critique-probe.png",
+    "live-preview-cover-high-contrast.png",
+    "live-preview-final.png",
+    "live-preview-home.png",
+    "live-preview-inner-home.png",
+    "live-preview-inner.png",
+    "live-preview-settings.png",
+    "live-preview-verification.png",
+    "look-12-tall-crop.png",
+    "look-13-tall-crop-fixed.png",
+    "look-24-framed-final.png",
+    "look-25-arch-final.png",
+    "look-26-cover-after-simplify.png",
+    "look-27-motion-sheet.png",
+    "look-28-motion-live.png",
+    "mobile-app-open.png",
+    "mobile-background-390.png",
+    "mobile-editor-drag.png",
+    "mobile-editor-motion.png",
+    "mobile-editor-resize.png",
+    "more-panel.png",
+    "old-inner-home.png",
+    "old-inner-shade.png",
+    "p3-cover-face.png",
+    "p5-app-back.png",
+    "p5-editor-corners-crop.png",
+    "p5-editor-corners.png",
+    "p5-editor-history.png",
+    "p5-editor-shelf-crop.png",
+    "p5-editor-shelf-dock.png",
+    "p5-editor-shelf.png",
+    "p5-editor-summary.png",
+    "p5-editor.png",
+    "p5-idle-cover.png",
+    "p5-launcher.png",
+    "p5-shelf-zoom.png",
+    "p5-status-empty-face.png",
+    "p5-step4-face-compose.png",
+    "p5-step4-face-no-punch.png",
+    "p5-step5-face.png",
+    "p5-step5b-face.png",
+    "p5-step6-dock-types.png",
+    "p5-step6-dock.png",
+    "p5-step6-editor.png",
+    "p5-step7-default-face.png",
+    "p5-step7-legacy.png",
+    "p5-studio-1100-audit.png",
+    "p5-studio-1100-fixed.png",
+    "p5-studio-1100-fixed2.png",
+    "p5-studio-1100-remount.png",
+    "p5-studio-390-add.png",
+    "p5-studio-390-device.png",
+    "p5-studio-390-edit-open.png",
+    "p5-studio-390-edit.png",
+    "p5-studio-390-fixed-edit.png",
+    "p5-studio-390-fixed.png",
+    "p5-studio-390-launcher.png",
+    "p5-studio-390-play.png",
+    "p5-studio-390.png",
+    "p5-studio-add.png",
+    "p5-studio-face.png",
+    "pairing-clay-on-ink-after.png",
+    "pairing-clay-on-ink-before.png",
+    "pairing-ink-on-clay-after.png",
+    "preview-add-sheet-tiles.png",
+    "preview-add-sheet.png",
+    "preview-dev-server.png",
+    "preview-editor-open.png",
+    "preview-library-sheet.png",
+    "preview-other-tab.png",
+    "preview-site-open.png",
+    "preview-six-blocks.png",
+    "preview-start-script.png",
+    "product-01-home.png",
+    "product-02-home-default.png",
+    "product-03-customize.png",
+    "product-04-looks.png",
+    "product-05-saved.png",
+    "product-06-studio.png",
+    "product-07-look-marble.png",
+    "product-08-look-terracotta.png",
+    "ref-asset-sheet-head.png",
+    "ref-editor-add.png",
+    "ref-editor-default.png",
+    "shape-b-face.png",
+    "simp-compose.png",
+    "simp-default.png",
+    "simp-legacy.png",
+    "stage5-gradient-one-tap.png",
+    "stage5-noise-fill-and-dock.png",
+    "stage5-ring-value-thickness.png",
+    "suggestions-always-on.png",
+    "theme-cards-clay-on-ink-390.png",
+    "theme-cards-clay-on-ink.png",
+    "tour-committed-1.png",
+    "tour-committed-10.png",
+    "tour-committed-2.png",
+    "tour-committed-3.png",
+    "tour-committed-4.png",
+    "tour-committed-6.png",
+    "tour-committed-7.png",
+    "tour-committed-8.png",
+    "tour-committed-9.png",
+    "tour-worktree-1.png",
+    "tour-worktree-2.png",
+    "tour-worktree-3.png",
+    "tour-worktree-4.png",
+    "tour-worktree-6.png",
+    "tour-worktree-7.png",
+    "tour-worktree-8.png",
+    "w0-after-drawer.png",
+    "w0-after-home.png",
+    "w0-before-home.png"
+  ],
+  "steps": [
+    {
+      "step": "editorial",
+      "detail": "default Home rendered without a flag"
+    },
+    {
+      "step": "editorial lock",
+      "detail": "{\"ledger\":3,\"masthead\":true,\"legacyLock\":0}"
+    },
+    {
+      "step": "cover live",
+      "detail": "4,820 -> 4,822"
+    },
+    {
+      "step": "cover clock",
+      "detail": "9:41 -> 9:42"
+    },
+    {
+      "step": "shader",
+      "detail": "30:24135e74 -> 52:f3ffbb01 at 20.7ms"
+    },
+    {
+      "step": "shader fallback",
+      "detail": "fallback, still=url(\"data:image/svg+xml;utf8,%3Csvg%20xm"
+    },
+    {
+      "step": "face 390",
+      "detail": "{\"noise\":{\"bodyHeight\":348,\"fillHeight\":268,\"chipsVisible\":true,\"lastRowVisible\":true,\"slack\":80,\"scrolls\":true},\"gradient\":{\"bodyHeight\":348,\"fillHeight\":302,\"chipsVisible\":true,\"lastRowVisible\":true,\"slack\":46}}"
+    },
+    {
+      "step": "type art",
+      "detail": "{\"cover\":{\"pressed\":\"true\",\"art\":\"outline\",\"words\":1,\"outlined\":1,\"fill\":\"rgba(0, 0, 0, 0)\",\"stroke\":\"1.5px\"},\"main\":{\"attribute\":\"gradient\",\"hero\":\"4:04\",\"clip\":\"text\",\"fill\":\"rgba(0, 0, 0, 0)\",\"targets\":{\"floor\":\"44\",\"scale\":1,\"count\":23,\"smallest\":44,\"below\":0},\"frames\":{\"budget\":4,\"worst\":33.4,\"samples\":40,\"over\":true},\"effects\":{\"budget\":6,\"running\":0,\"over\":false}}}"
+    },
+    {
+      "step": "surface switch",
+      "detail": "{\"fill\":{\"kind\":\"noise\",\"grain\":64,\"motion\":\"pulse\"},\"main\":\"drift\"}"
+    },
+    {
+      "step": "cover corners",
+      "detail": "desk 69.8/64.8; canvas 66.7/61.9; app 0/0; studio 22.6/22.6"
+    },
+    {
+      "step": "shot",
+      "detail": "01-lock"
+    },
+    {
+      "step": "lock",
+      "detail": "[948,1048]"
+    },
+    {
+      "step": "shot",
+      "detail": "02-home"
+    },
+    {
+      "step": "home",
+      "detail": "screen home-screen  "
+    },
+    {
+      "step": "shot",
+      "detail": "03-drawer"
+    },
+    {
+      "step": "drawer",
+      "detail": "suggestions=3 \"SUGGESTED NOW\\nReply to Maya\\nMessages · Perfect. Bringing the prints to show you 🖤\\nResume Soft Focus\\nMusic · Nocturne · Paused\\nCover screen\\nNotes · Edited 20h ago\""
+    },
+    {
+      "step": "shot",
+      "detail": "04-home-widget"
+    },
+    {
+      "step": "carousel",
+      "detail": "home content widget [\"today\"]"
+    },
+    {
+      "step": "shot",
+      "detail": "05-lock-widgets"
+    },
+    {
+      "step": "carousel",
+      "detail": "lock widgets page 2 visible"
+    },
+    {
+      "step": "shot",
+      "detail": "06-settings-default"
+    },
+    {
+      "step": "custom-widgets",
+      "detail": "add Weather"
+    },
+    {
+      "step": "custom-widgets",
+      "detail": "remove Today"
+    },
+    {
+      "step": "custom-widgets",
+      "detail": "add Now playing"
+    },
+    {
+      "step": "custom-widgets",
+      "detail": "add Calendar"
+    },
+    {
+      "step": "custom-widgets",
+      "detail": "add Activity"
+    },
+    {
+      "step": "theme-debug",
+      "detail": "{\"inline\":\"#22d3ee\",\"computed\":\"#22d3ee\",\"settings\":\"#22d3ee\",\"cover\":\"#22d3ee\",\"global\":\"#EDEDED\",\"doc\":\"#22d3ee\",\"bridge\":\"object\"}"
+    },
+    {
+      "step": "shot",
+      "detail": "07-settings-custom"
+    },
+    {
+      "step": "custom",
+      "detail": "{\"theme\":\"light\",\"accent\":\"#22d3ee\",\"grid\":2,\"corner\":\"square\",\"font\":\"mono\",\"wallpaper\":\"rings\",\"homeWidgets\":[\"weather\",\"music\",\"calendar\",\"fitness\"]}"
+    },
+    {
+      "step": "shot",
+      "detail": "08-home-custom"
+    },
+    {
+      "step": "home-custom",
+      "detail": "{\"grid\":\"home-grid cols-2\",\"labels\":0,\"theme\":\"light\",\"icons\":\"square, unclipped\"}"
+    },
+    {
+      "step": "shot",
+      "detail": "37-notif-grouped"
+    },
+    {
+      "step": "notif-grouped",
+      "detail": "{\"view\":\"grouped\",\"groups\":5,\"messages\":2}"
+    },
+    {
+      "step": "shot",
+      "detail": "38-media-panel"
+    },
+    {
+      "step": "media-panel",
+      "detail": "source, output and Bluetooth route entry verified"
+    },
+    {
+      "step": "shot",
+      "detail": "14-layout-editor"
+    },
+    {
+      "step": "layout-editor",
+      "detail": "entry only, stack [\"weather\",\"music\",\"calendar\",\"fitness\"]"
+    },
+    {
+      "step": "shot",
+      "detail": "15-layout-canvas"
+    },
+    {
+      "step": "layout-canvas",
+      "detail": "3 nodes"
+    },
+    {
+      "step": "shot",
+      "detail": "16-layout-stack"
+    },
+    {
+      "step": "layout-canvas-drag",
+      "detail": "6%/22% -> 2%/4.17605%"
+    },
+    {
+      "step": "shot",
+      "detail": "17-home-reordered"
+    },
+    {
+      "step": "layout-applied",
+      "detail": "[\"weather\",\"music\",\"calendar\",\"fitness\"]"
+    },
+    {
+      "step": "shot",
+      "detail": "09-persisted-lock"
+    },
+    {
+      "step": "shot",
+      "detail": "10-persisted-home"
+    },
+    {
+      "step": "persisted",
+      "detail": "{\"theme\":\"light\",\"accent\":\"#22d3ee\",\"grid\":\"home-grid cols-2\",\"labels\":0,\"homeWidgets\":[\"weather\",\"music\",\"calendar\",\"fitness\"],\"clockFace\":\"analog\"}"
+    },
+    {
+      "step": "shot",
+      "detail": "18-layout-persisted"
+    },
+    {
+      "step": "layout-persisted",
+      "detail": "2%/4.17605%"
+    },
+    {
+      "step": "shot",
+      "detail": "11-camera-denied"
+    },
+    {
+      "step": "camera-denied",
+      "detail": "\"Camera access is blocked\\n\\nAllow camera access in the browser, or try the demo viewfinder.\\nRetry\\nDemo viewfinder\""
+    },
+    {
+      "step": "shot",
+      "detail": "12-camera-demo"
+    },
+    {
+      "step": "shot",
+      "detail": "13-camera-saved"
+    },
+    {
+      "step": "camera-demo",
+      "detail": "photos 4 -> 5; toast=\"Demo frame saved to Photos\""
+    },
+    {
+      "step": "main-lock",
+      "detail": "{\"surface\":\"main\",\"viewport\":[1080,2400],\"clock\":true,\"notifs\":true,\"height\":2399.988037109375}"
+    },
+    {
+      "step": "main-home",
+      "detail": "{\"screen\":\"screen home-screen  \",\"pages\":2,\"dots\":2,\"dock\":6,\"pageHeight\":1125.569580078125,\"overflow\":false,\"mainKey\":true,\"coverKey\":true}"
+    },
+    {
+      "step": "inner-extreme",
+      "detail": "1600px lock=1600 homePage=1126"
+    },
+    {
+      "step": "inner-extreme",
+      "detail": "3200px lock=3200 homePage=1126"
+    },
+    {
+      "step": "shot",
+      "detail": "21-cover-autocategories"
+    },
+    {
+      "step": "shot",
+      "detail": "22-cover-category-jump"
+    },
+    {
+      "step": "shot",
+      "detail": "23-cover-search"
+    },
+    {
+      "step": "shot",
+      "detail": "24-cover-search-launch"
+    },
+    {
+      "step": "shot",
+      "detail": "25-cover-home-search"
+    },
+    {
+      "step": "shot",
+      "detail": "26-cover-home-small"
+    },
+    {
+      "step": "shot",
+      "detail": "27-cover-edited-drawer"
+    },
+    {
+      "step": "shot",
+      "detail": "28-cover-persisted"
+    },
+    {
+      "step": "shot",
+      "detail": "29-cover-restored"
+    },
+    {
+      "step": "shot",
+      "detail": "30-main-drawer"
+    },
+    {
+      "step": "shot",
+      "detail": "31-main-search"
+    },
+    {
+      "step": "shot",
+      "detail": "32-main-grid-large"
+    },
+    {
+      "step": "shot",
+      "detail": "33-main-grid-persisted"
+    },
+    {
+      "step": "shot",
+      "detail": "34-cover-touch"
+    },
+    {
+      "step": "shot",
+      "detail": "35-inner-touch"
+    },
+    {
+      "step": "shot",
+      "detail": "34-pin-gate"
+    },
+    {
+      "step": "shot",
+      "detail": "35-private-lock"
+    },
+    {
+      "step": "shot",
+      "detail": "36-accessibility-xl"
+    },
+    {
+      "step": "readability-shade",
+      "detail": "cover {\"missing\":false,\"overflowX\":false,\"clipped\":[],\"beyond\":[],\"small\":[],\"scrollOk\":true,\"scroll\":{\"scrollable\":true,\"moved\":true,\"lastBottom\":944,\"containerBottom\":948}}"
+    },
+    {
+      "step": "readability-settings",
+      "detail": "cover {\"missing\":false,\"overflowX\":false,\"clipped\":[],\"beyond\":[],\"small\":[],\"scrollOk\":true,\"scroll\":{\"scrollable\":true,\"moved\":true,\"lastBottom\":898,\"containerBottom\":1048}}"
+    },
+    {
+      "step": "readability-shade",
+      "detail": "inner {\"missing\":false,\"overflowX\":false,\"clipped\":[],\"beyond\":[],\"small\":[],\"scrollOk\":true,\"scroll\":{\"scrollable\":false,\"moved\":false,\"lastBottom\":1005,\"containerBottom\":1009}}"
+    },
+    {
+      "step": "readability-settings",
+      "detail": "inner {\"missing\":false,\"overflowX\":false,\"clipped\":[],\"beyond\":[],\"small\":[],\"scrollOk\":true,\"scroll\":{\"scrollable\":false,\"moved\":false,\"lastBottom\":1426,\"containerBottom\":2400}}"
+    },
+    {
+      "step": "compose",
+      "detail": "per-surface flag, document renderer and isolation checked"
+    },
+    {
+      "step": "theme",
+      "detail": "runtime document, reload persistence, cascade and both write-through directions checked"
+    },
+    {
+      "step": "studio",
+      "detail": "base/screen scopes, tokens, presets, reset, reload, inner mirror and the shared picker checked"
+    }
+  ],
+  "errors": []
+}

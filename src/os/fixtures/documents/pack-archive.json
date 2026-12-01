@@ -1,0 +1,83 @@
+{
+  "kind": "lumen.pack",
+  "v": 1,
+  "id": "archive",
+  "name": "Archive",
+  "version": "1.2.0",
+  "documents": {
+    "widgets": [
+      {
+        "v": 1,
+        "id": "weather",
+        "name": "Weather",
+        "surface": "both",
+        "size": "medium",
+        "recipe": "metric",
+        "artDirection": {
+          "density": "balanced"
+        },
+        "tone": "auto",
+        "frame": {
+          "background": "solid",
+          "material": "flat",
+          "mask": "rounded",
+          "border": 1,
+          "radius": 26,
+          "shadow": "none",
+          "padding": 14
+        },
+        "layout": "stack",
+        "style": {},
+        "blocks": [
+          {
+            "kind": "label",
+            "text": "Weather",
+            "role": "eyebrow"
+          },
+          {
+            "kind": "text",
+            "fallback": "—",
+            "role": "display"
+          }
+        ]
+      },
+      {
+        "v": 1,
+        "id": "music",
+        "name": "Now playing",
+        "surface": "both",
+        "size": "medium",
+        "recipe": "photo",
+        "artDirection": {
+          "density": "balanced"
+        },
+        "tone": "auto",
+        "frame": {
+          "background": "solid",
+          "material": "flat",
+          "mask": "rounded",
+          "border": 1,
+          "radius": 26,
+          "shadow": "none",
+          "padding": 14
+        },
+        "layout": "stack",
+        "style": {},
+        "blocks": [
+          {
+            "kind": "label",
+            "text": "Now playing",
+            "role": "eyebrow"
+          },
+          {
+            "kind": "text",
+            "fallback": "—",
+            "role": "display"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [],
+  "referenceNotes": "Editorial widgets for the cover screen."
+}

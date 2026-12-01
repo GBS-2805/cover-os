@@ -1,0 +1,55 @@
+{
+  "kind": "lumen.pack",
+  "v": 1,
+  "id": "signal",
+  "name": "Signal",
+  "version": "1.0.0",
+  "documents": {
+    "widgets": [
+      {
+        "v": 1,
+        "id": "signal",
+        "name": "Signal",
+        "surface": "both",
+        "size": "lock",
+        "recipe": "custom",
+        "artDirection": {
+          "density": "balanced"
+        },
+        "tone": "auto",
+        "frame": {
+          "background": "solid",
+          "material": "flat",
+          "mask": "rounded",
+          "border": 1,
+          "radius": 26,
+          "shadow": "none",
+          "padding": 14
+        },
+        "layout": "stack",
+        "style": {},
+        "blocks": [
+          {
+            "kind": "label",
+            "text": "Signal",
+            "role": "eyebrow"
+          },
+          {
+            "kind": "text",
+            "fallback": "—",
+            "role": "display"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "texture-paper",
+      "path": "assets/paper.webp",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "kind": "texture",
+      "bytes": 24000
+    }
+  ]
+}

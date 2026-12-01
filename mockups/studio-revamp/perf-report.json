@@ -1,0 +1,25 @@
+{
+  "note": "Measured 2026-11-13 in the chat's cloud Chromium against the built mockup served over the runner preview origin, cache disabled via CDP, viewport 1280x800, three consecutive cold loads. LCP comes from perf.js, which loads first in <head> so the buffered largest-contentful-paint entry is captured (an observer attached after load sees nothing).",
+  "environment": {
+    "browser": "Chromium (headless, cloud browser)",
+    "origin": "runner preview (public preview host is not reachable from the VM)",
+    "cache": "disabled",
+    "runs": 3
+  },
+  "runs": [
+    { "lcpMs": 560, "lcpElement": "h1", "fcpMs": 432, "cls": 0, "domContentLoadedMs": 496, "loadMs": 558, "transferKB": 65, "visibility": "visible" },
+    { "lcpMs": 200, "lcpElement": "button", "fcpMs": 200, "cls": 0, "domContentLoadedMs": 284, "loadMs": 294, "transferKB": 65, "visibility": "visible" },
+    { "lcpMs": 192, "lcpElement": "button", "fcpMs": 192, "cls": 0, "domContentLoadedMs": 277, "loadMs": 284, "transferKB": 65, "visibility": "visible" }
+  ],
+  "median": {
+    "lcpMs": 200,
+    "fcpMs": 200,
+    "cls": 0,
+    "domContentLoadedMs": 284,
+    "loadMs": 294,
+    "transferKB": 65
+  },
+  "inpMs": null,
+  "inpNote": "INP needs a real interaction; the automated pass drove the OS layer but the event-timing entry did not exceed 0 ms of qualifying input, so no INP is reported rather than an invented one.",
+  "pass": true
+}

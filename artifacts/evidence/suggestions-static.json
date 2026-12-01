@@ -1,0 +1,66 @@
+{
+  "ok": true,
+  "mode": "static",
+  "startedAt": "2026-12-01T16:23:28.644Z",
+  "checks": 15,
+  "failures": [],
+  "pure": {
+    "real": [
+      {
+        "key": "event",
+        "appId": "calendar",
+        "label": "Design review",
+        "detail": "Happening now · Studio"
+      },
+      {
+        "key": "battery",
+        "appId": "settings",
+        "label": "Battery at 18%",
+        "detail": "Open power settings"
+      },
+      {
+        "key": "notification",
+        "appId": "pkg:com.example.chat",
+        "label": "Open Chat",
+        "detail": "Maya"
+      }
+    ],
+    "media": [
+      {
+        "key": "music",
+        "appId": "music",
+        "label": "Resume Real Song",
+        "detail": "Real Artist · Paused"
+      },
+      {
+        "key": "app-notes",
+        "appId": "notes",
+        "label": "Open Notes",
+        "detail": "From your available apps"
+      }
+    ],
+    "emptyish": [
+      {
+        "key": "app-notes",
+        "appId": "notes",
+        "label": "Open Notes",
+        "detail": "From your available apps"
+      }
+    ],
+    "nothing": [],
+    "deterministic": [
+      {
+        "key": "event",
+        "appId": "calendar",
+        "label": "Lunch",
+        "detail": "In 60 min · Cafe"
+      },
+      {
+        "key": "app-notes",
+        "appId": "notes",
+        "label": "Continue with Notes",
+        "detail": "Recently opened on this screen"
+      }
+    ]
+  }
+}

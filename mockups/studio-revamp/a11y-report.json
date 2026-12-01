@@ -1,0 +1,28 @@
+{
+  "note": "axe-core 4.14.0 run in the chat's cloud Chromium against the built mockup. Two targets: the studio root and the OS-only URL the installed build loads. The first run on 2026-11-13 found three color-contrast failures; --muted and --faint were darkened and both targets now pass.",
+  "tool": "axe-core",
+  "version": "4.14.0",
+  "tags": ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"],
+  "targets": [
+    {
+      "url": "/",
+      "violations": [],
+      "passes": 27,
+      "incomplete": ["aria-prohibited-attr", "color-contrast"]
+    },
+    {
+      "url": "/?app=1&native=1&surface=main&os=1&home=1",
+      "violations": [],
+      "passes": 27,
+      "incomplete": ["aria-prohibited-attr", "color-contrast"]
+    }
+  ],
+  "firstRun": {
+    "violations": [
+      { "id": "color-contrast", "impact": "serious", "nodes": 3, "worstRatio": 2.04 }
+    ],
+    "fix": "studio.css --muted #777367 -> #5c584e, --faint #a39e91 -> #615c51; measured 5.09-6.23:1 on the paper surfaces"
+  },
+  "incompleteNote": "Both remaining incomplete rules need pixels axe cannot sample: color-contrast sits on a wallpaper gradient, and aria-prohibited-attr is reported for decorative nodes inside aria-hidden regions.",
+  "pass": true
+}

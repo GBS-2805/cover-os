@@ -1,8 +1,39 @@
 node_modules
 dist
+dist-native
+android/build
+android/app/src/main/assets/www
+android/debug.keystore
+android/*.jks
+android/keystore.properties
 .wrangler
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
 .DS_Store
 *.log
+# The browser verification report is evidence, not a disposable log.
+!artifacts/evidence/browser-verification.log
+# Per-run gate reports: written every run, uploaded as CI artifacts, never read from git.
+artifacts/evidence/verify-all-*
+
+# Local Android build caches and machine-local SDK paths
+android/.gradle/
+android/app/build/
+android/.kotlin/
+android/local.properties
+# Generated harness and review captures; the committed site carries web copies
+artifacts/evidence/*.png
+artifacts/handoff-desktop/
+artifacts/handoff-published/
+artifacts/*.png
+
+# staged external bundles (never committed)
+_incoming/
+
+# Local machine env (runner preview hostname, etc.)
+.env.local
+
+# Legacy lockfile beside the canonical bun.lock
+package-lock.json
+/freebuff-sites-build/

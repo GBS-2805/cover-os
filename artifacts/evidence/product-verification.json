@@ -1,0 +1,7 @@
+{
+  "ok": false,
+  "error": "page.waitForSelector: Timeout 15000ms exceeded.\nCall log:\n  - waiting for locator('.home-screen') to be visible\n\n    at waitHome (/workspace/chats/ae78fc5c6d35ff7ffeb810b7/scripts/verify-consumer.mjs:137:16)\n    at /workspace/chats/ae78fc5c6d35ff7ffeb810b7/scripts/verify-consumer.mjs:208:9",
+  "checks": 0,
+  "steps": [],
+  "errors": []
+}
