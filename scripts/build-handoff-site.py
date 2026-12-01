@@ -138,15 +138,28 @@ def main() -> int:
         with Image.open(png) as im:
             im.convert("RGB").save(evidence_out / f"{png.stem}.webp", "WEBP", quality=76, method=6)
 
+    # The harness PNGs are git-ignored, so a checkout can hold WebP copies whose source no longer
+    # exists. Carry those forward instead of silently dropping every capture the PNGs do not cover.
+    kept = []
+    previous = ROOT / "site" / "artifacts" / "evidence" / "web"
+    if previous.is_dir():
+        for webp in sorted(previous.glob("*.webp")):
+            target = evidence_out / webp.name
+            if target.exists():
+                continue
+            shutil.copy2(webp, target)
+            kept.append(webp)
+    names = sorted([png.stem for png in captures] + [webp.stem for webp in kept])
+
     report = json.loads((evidence / "browser-verification.json").read_text())
     checks = report.get("checks", 0)
     built = datetime.strptime(meta["builtAt"], "%Y-%m-%dT%H:%M:%SZ")
     day = f"{built.day} {built.strftime('%b %Y')}"
 
     cards = "\n".join(
-        f'      <a class="shot" href="web/{png.stem}.webp"><img src="web/{png.stem}.webp" alt="{png.stem}" loading="lazy" />'
-        f'<span>{png.stem}</span></a>'
-        for png in captures
+        f'      <a class="shot" href="web/{name}.webp"><img src="web/{name}.webp" alt="{name}" loading="lazy" />'
+        f'<span>{name}</span></a>'
+        for name in names
     )
     index = f"""<!doctype html>
 <html lang="en">
@@ -172,7 +185,7 @@ def main() -> int:
 <body>
 <div class="wrap">
   <p class="kicker">Lumen OS · browser harness · {day}</p>
-  <h1>{len(captures)} captures</h1>
+  <h1>{len(names)} captures</h1>
   <p>Every screenshot written by <code>verify:browser</code>, published as web-optimised WebP copies. The original PNGs stay in the repository at <code>artifacts/evidence/</code>. Machine-readable results: <a href="browser-verification.json">browser-verification.json</a> · back to the <a href="../../handoff/">build handoff</a>.</p>
   <div class="grid">
 {cards}
@@ -194,7 +207,10 @@ def main() -> int:
     total = sum(p.stat().st_size for p in out.rglob("*") if p.is_file())
     count = sum(1 for p in out.rglob("*") if p.is_file())
     print(f"site: {count} files, {total} bytes ({total / 1024 / 1024:.2f} MiB)")
-    print(f"evidence: {len(captures)} webp captures")
+    print(
+        f"evidence: {len(captures)} from PNGs + {len(kept)} kept without a source PNG "
+        f"({len(names)} webp captures)"
+    )
     print(f"apk: {apk_name} · {meta['bytes']} bytes · {digest[:12]}…")
     return 0
 
