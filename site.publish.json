@@ -1,7 +1,7 @@
 {
   "siteId": "7d3f2a68-1c4b-4e9f-9a52-8c6b1f0e4d21",
   "name": "Lumen OS — live site",
-  "live": "preview",
+  "live": "production",
   "manifest": "site-app-deploy.json",
   "app": {
     "root": "/",

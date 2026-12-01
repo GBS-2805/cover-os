@@ -61,19 +61,15 @@ copy(join(ROOT, 'artifacts', `${releaseName}.release.json`), join(STAGE, 'artifa
 copy(join(ROOT, 'artifacts', 'platform-report.json'), join(STAGE, 'artifacts', 'platform-report.json'))
 copy(join(ROOT, 'artifacts', 'evidence', 'browser-verification.json'), join(STAGE, 'artifacts', 'evidence', 'browser-verification.json'))
 
+/* Six captures, not twelve: the signed APK plus the app and handoff fill the 10 MiB hosting
+   allowance, and the extra studio shots pushed the composition over it. */
 const evidence = [
   ['00-editorial-home', 'Editorial Home'],
   ['00-editorial-lock', 'Editorial lock'],
-  ['20-main-home', 'Inner Home'],
-  ['39-cover-settings-surface', 'Cover Settings'],
-  ['06-settings-default', 'Settings directory'],
-  ['42-studio-lint', 'Studio · lint'],
-  ['43-studio-pack', 'Studio · pack'],
-  ['44-studio-shell', 'Studio · shell'],
   ['45-studio-compare', 'Studio · compare'],
   ['46-studio-region-map', 'Studio · region map'],
   ['47-studio-assets', 'Studio · assets'],
-  ['48-studio-boot', 'Studio · boot'],
+  ['43-studio-pack', 'Studio · pack'],
 ]
 for (const [name] of evidence) {
   copy(
