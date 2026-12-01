@@ -88,6 +88,13 @@ public class MainActivity extends Activity {
     private int shellBuilds;
     private int shellTeardowns;
     private String lastLoadedUrl;
+    /**
+     * Set while a surface that must not be captured is in front. FLAG_SECURE
+     * covers screenshots, screen recording and the Recents thumbnail in one
+     * flag; there is no partial variant, which is why it is only raised for
+     * the lock screen and told apart by the shell rather than guessed here.
+     */
+    private boolean privacyGuard;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -576,6 +583,9 @@ public class MainActivity extends Activity {
         // Display moves do not always produce a configuration change on
         // Samsung's cover; re-check after the window is interactive.
         applySurface("resume");
+        // A window can come back from a different focus stack; re-assert the
+        // flag rather than trusting it survived.
+        applyPrivacyFlag();
     }
 
     @Override
@@ -589,6 +599,27 @@ public class MainActivity extends Activity {
     /* ------------------------------------------------------------------ */
     /*  Test seams: observable shell identity and deterministic resolution */
     /* ------------------------------------------------------------------ */
+
+    void setPrivacyMode(boolean on) {
+        privacyGuard = on;
+        applyPrivacyFlag();
+    }
+
+    private void applyPrivacyFlag() {
+        if (privacyGuard) {
+            getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        } else {
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        }
+    }
+
+    boolean privacyModeForTest() {
+        return privacyGuard;
+    }
+
+    boolean secureFlagForTest() {
+        return (getWindow().getAttributes().flags & WindowManager.LayoutParams.FLAG_SECURE) != 0;
+    }
 
     void setResolverForTest(SurfaceResolver replacement) {
         this.resolver = replacement;

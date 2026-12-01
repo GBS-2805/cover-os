@@ -356,9 +356,14 @@ export function OSProvider({ children, surface }: { children: ReactNode; surface
   const [demoApps, setDemoApps] = useState<AppDef[]>([])
   const [screen, setScreen] = useState<'on' | 'off'>('on')
   // The shipped launcher opens on Home. `?lock=1` keeps the lock screen for
-  // the explicit demo and regression paths; Studio is never the default view.
-  const [view, setView] = useState<View>(() => (new URLSearchParams(window.location.search).has('lock') ? 'lock' : 'home'))
-  const [appId, setAppId] = useState<string | null>(null)
+  // the explicit demo and regression paths. `/studio` and `?studio=1` are
+  // explicit deep links to the advanced editor; Studio is never the default.
+  const directStudio = useMemo(() => {
+    const params = new URLSearchParams(window.location.search)
+    return params.get('studio') === '1' || /^\/studio\/?$/.test(window.location.pathname)
+  }, [])
+  const [view, setView] = useState<View>(() => (directStudio ? 'app' : new URLSearchParams(window.location.search).has('lock') ? 'lock' : 'home'))
+  const [appId, setAppId] = useState<string | null>(() => (directStudio ? 'studio' : null))
   const [overlay, setOverlay] = useState<ConsumerOverlay>('none')
   const [pendingLock, setPendingLock] = useState<string | null>(null)
   const [pinError, setPinError] = useState<string | null>(null)

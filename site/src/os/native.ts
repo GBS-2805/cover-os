@@ -297,6 +297,7 @@ interface NativeBridgeApi {
   mediaAction(action: string, positionMs: number, packageName?: string): boolean
   selectMediaSession(packageName: string): boolean
   getSurfaceDiagnostics(): string
+  setPrivacyMode(on: boolean): void
 }
 
 declare global {
@@ -491,6 +492,14 @@ export function setBrightness(percent: number) {
     return window.LumenNative?.setBrightness(percent) ?? false
   } catch {
     return false
+  }
+}
+
+export function setPrivacyMode(on: boolean) {
+  try {
+    window.LumenNative?.setPrivacyMode?.(on)
+  } catch {
+    // A broken bridge must never take the shell down with it.
   }
 }
 

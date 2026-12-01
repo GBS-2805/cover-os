@@ -7,6 +7,10 @@
  * instead of being rewritten; the validator only judges the fields it knows.
  */
 import { MATERIAL_STATE_LAYERS } from '../contracts/documents'
+import { TARGET_FLOOR_LIMITS } from '../a11yTargets'
+import { FRAME_BUDGET_LIMITS } from '../perf/frameBudget'
+import { EFFECT_LIMITS } from '../perf/effects'
+import { TEXT_ART } from '../typeArt'
 import type { ThemeDoc } from '../contracts/documents'
 
 export const THEME_VERSION = 2 as const
@@ -371,6 +375,7 @@ export function validateTheme(value: unknown): ThemeValidation {
     oneOf(type.displayWeight, 'type.displayWeight', errors, WEIGHTS)
     number(type.tracking, 'type.tracking', errors, THEME_LIMITS.tracking.min, THEME_LIMITS.tracking.max)
     flag(type.uppercaseLabels, 'type.uppercaseLabels', errors)
+    if (type.art !== undefined) oneOf(type.art, 'type.art', errors, TEXT_ART)
     number(type.lineHeight, 'type.lineHeight', errors, THEME_LIMITS.lineHeight.min, THEME_LIMITS.lineHeight.max)
     if (type.axes !== undefined) {
       const axes = bag(type.axes, 'type.axes', errors)
@@ -423,6 +428,37 @@ export function validateTheme(value: unknown): ThemeValidation {
     number(motion.speed, 'motion.speed', errors, THEME_LIMITS.motionSpeed.min, THEME_LIMITS.motionSpeed.max)
     oneOf(motion.spring, 'motion.spring', errors, SPRINGS)
     flag(motion.reduced, 'motion.reduced', errors)
+  }
+
+  if (value.a11y !== undefined) {
+    const a11y = bag(value.a11y, 'a11y', errors)
+    if (a11y) {
+      number(a11y.targets, 'a11y.targets', errors, TARGET_FLOOR_LIMITS.min, TARGET_FLOOR_LIMITS.max)
+      /* A floor is a whole number of px, the same rule the cover's document keeps: no control offers 44.5. */
+      if (typeof a11y.targets === 'number' && !Number.isInteger(a11y.targets)) {
+        errors.push('a11y.targets must be a whole number of px')
+      }
+    }
+  }
+
+  if (value.performance !== undefined) {
+    const performance = bag(value.performance, 'performance', errors)
+    if (performance) {
+      /* Optional, like every field of a document stored before the row existed: absent is the shipped 16. */
+      if (performance.frameBudget !== undefined) {
+        number(performance.frameBudget, 'performance.frameBudget', errors, FRAME_BUDGET_LIMITS.min, FRAME_BUDGET_LIMITS.max)
+        if (typeof performance.frameBudget === 'number' && !Number.isInteger(performance.frameBudget)) {
+          errors.push('performance.frameBudget must be a whole number of ms')
+        }
+      }
+      /* Optional, like every field of a document stored before the row existed: absent is the shipped 2. */
+      if (performance.effects !== undefined) {
+        number(performance.effects, 'performance.effects', errors, EFFECT_LIMITS.min, EFFECT_LIMITS.max)
+        if (typeof performance.effects === 'number' && !Number.isInteger(performance.effects)) {
+          errors.push('performance.effects must be a whole number of effects')
+        }
+      }
+    }
   }
 
   const principles = bag(value.principles, 'principles', errors)

@@ -1,6 +1,6 @@
 # Current mockup
 
-**Version:** 1.10.0 (23)
+**Version:** 1.11.0 (24)
 **Status:** Prompt 1 reference implementation; production port is Prompt 2.
 **Canonical source:** `mockups/studio-revamp/index.html`, `studio.css`,
 `surface.css`, `studio.js`.

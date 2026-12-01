@@ -7,14 +7,21 @@
  * without writing, and every real edit goes through `setTheme(patch, scope)`
  * with one undo entry. Scope tabs keep the existing OS -> user -> app cascade.
  */
-import { Activity, ArrowLeftRight, ArrowUpRight, Check, Download, Image as ImageIcon, LayoutDashboard, Map, Palette, Redo2, RotateCcw, Share2, SlidersHorizontal, Type as TypeIcon, Undo2, Upload } from 'lucide-react'
+import { SegmentedControl, SegmentedControlItem } from '@astryxdesign/core/SegmentedControl'
+import { Selector } from '@astryxdesign/core/Selector'
+import { Activity, ArrowUpRight, Check, Download, Image as ImageIcon, LayoutDashboard, Map, Palette, Redo2, RotateCcw, Share2, SlidersHorizontal, Type as TypeIcon, Undo2, Upload, X } from 'lucide-react'
 import { useEffect, useState, type CSSProperties } from 'react'
 
 import type { LockComposition, SceneDoc, ThemeDoc, ThemeLayout } from '../contracts/documents'
 import { DEFAULT_SETTINGS } from '../defaults'
 import { SHELF_FONTS, SHELF_PATTERNS, SHELF_WALLPAPER_LIST } from '../assets/registry'
-import { Wallpaper } from '../components/Wallpaper'
 import { WallpaperPicker } from '../components/WallpaperPicker'
+import { useNow } from '../lib/hooks'
+import { TARGET_FLOOR_LIMITS } from '../a11yTargets'
+import { binder } from '../bindings'
+import { FRAME_BUDGET_LIMITS } from '../perf/frameBudget'
+import { EFFECT_LIMITS } from '../perf/effects'
+import { TEXT_ART, TEXT_ART_NAMES } from '../typeArt'
 import { useData, useOS } from '../store'
 import { lintTheme, type ThemeLintWarning } from '../theme/lint'
 import { exportThemePack, parseThemePack } from '../theme/pack'
@@ -22,14 +29,18 @@ import { THEME_PRESET_DOCS, type ThemePresetDoc } from '../theme/presets'
 import type { ReferenceScene } from '../theme/scenes'
 import { readSurfaceSettings, settingsFromTheme, type ThemePatch, type ThemeScope } from '../theme/store'
 import type { AppProps, Surface } from '../types'
+import { AstryxAppearance } from './AstryxAppearance'
+import { PresetThumb } from './PresetThumb'
 import { SceneEditor } from './SceneEditor'
+import { CapabilityInspector } from './Inspector'
+import { StudioSizes } from './StudioSizes'
 import { StudioPreview, type PreviewRegion } from './StudioPreview'
 import './studio.css'
 
 type ScopeTab = 'global' | Surface
-type Mode = 'look' | 'type' | 'form' | 'compose' | 'motion' | 'assets' | 'share'
+type Mode = 'look' | 'type' | 'form' | 'compose' | 'motion' | 'assets' | 'share' | 'registry'
 
-const SCOPE_LABEL: Record<ScopeTab, string> = { global: 'This phone', cover: 'Cover', main: 'Inner' }
+const SCOPE_LABEL: Record<ScopeTab, string> = { global: 'Phone', cover: 'Cover', main: 'Inner' }
 const MODES: { id: Mode; label: string; title: string; detail: string }[] = [
   { id: 'look', label: 'Look', title: 'Surface and signal', detail: 'Presets, accents and the character of the surface.' },
   { id: 'type', label: 'Type', title: 'Typefaces and scale', detail: 'Four bundled faces, measured for the live shell.' },
@@ -37,6 +48,7 @@ const MODES: { id: Mode; label: string; title: string; detail: string }[] = [
   { id: 'compose', label: 'Compose', title: 'Screens and instruments', detail: 'Reference boards, floating cards, orbs, panels, custom widgets and lock compositions.' },
   { id: 'motion', label: 'Motion', title: 'Speed and spring', detail: 'Real shell durations, tuned without a reload.' },
   { id: 'assets', label: 'Assets', title: 'Wallpapers and patterns', detail: 'Six offline wallpapers and six generated patterns.' },
+  { id: 'registry', label: 'Registry', title: 'Capability inspector', detail: 'Every capability row has a control or states why it is not editable.' },
   { id: 'share', label: 'Share', title: 'Pack this document', detail: 'Move this scope in one validated theme pack.' },
 ]
 const MODE_ICONS = {
@@ -47,11 +59,20 @@ const MODE_ICONS = {
   motion: Activity,
   assets: ImageIcon,
   share: Share2,
+  registry: SlidersHorizontal,
 }
 const CORNERS = [
   { value: 'soft' as const, label: 'Soft' },
   { value: 'round' as const, label: 'Round' },
   { value: 'square' as const, label: 'Sharp' },
+]
+const DISPLAY_FACE_OPTIONS = [
+  { value: 'display', label: 'Bricolage Grotesque' },
+  ...Object.values(SHELF_FONTS).map((font) => ({ value: font.cssFamily, label: font.name })),
+]
+const MONO_FACE_OPTIONS = [
+  { value: 'mono', label: 'System mono' },
+  ...Object.values(SHELF_FONTS).map((font) => ({ value: font.cssFamily, label: font.name })),
 ]
 const WEIGHTS = [
   { value: 400, label: 'Regular' },
@@ -59,6 +80,7 @@ const WEIGHTS = [
   { value: 600, label: 'Semibold' },
   { value: 700, label: 'Bold' },
 ]
+const TEXT_ART_CHOICES = TEXT_ART.map((art) => ({ value: art, label: TEXT_ART_NAMES[art] }))
 const ICONS = [
   { value: 'soft' as const, label: 'Soft' },
   { value: 'pixel' as const, label: 'Pixel' },
@@ -119,7 +141,7 @@ const REGION_MODE: Record<PreviewRegion, Mode> = {
   dock: 'form',
   gesture: 'form',
 }
-const HEX = /^#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/i
+const CSS_COLOUR = /^(?:#(?:[0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}(?:\s*,\s*(?:0|1|0?\.\d+))?\s*\))$/i
 
 function colourInputValue(value: string): string {
   if (/^#[0-9a-f]{6}$/i.test(value)) return value
@@ -127,7 +149,10 @@ function colourInputValue(value: string): string {
     const [r, g, b] = value.slice(1).split('')
     return `#${r}${r}${g}${g}${b}${b}`
   }
-  return '#000000'
+  const rgb = value.trim().match(/^rgba?\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})/i)
+  if (!rgb) return '#000000'
+  const channels = rgb.slice(1, 4).map((part) => Math.min(255, Number(part)))
+  return `#${channels.map((channel) => channel.toString(16).padStart(2, '0')).join('')}`
 }
 
 function ColourField({
@@ -153,7 +178,7 @@ function ColourField({
 
   const write = (next: string) => {
     setText(next)
-    if (HEX.test(next.trim())) {
+    if (CSS_COLOUR.test(next.trim())) {
       setInvalid(false)
       onChange(next.trim())
     } else {
@@ -185,7 +210,7 @@ function ColourField({
       </div>
       {invalid && (
         <p className="studio-invalid" role="status" data-studio-invalid={token}>
-          Enter a hex colour such as #4BE0A8. Nothing was written.
+          Enter a hex or rgb/rgba colour such as #4BE0A8 or rgba(20, 22, 30, 0.18). Nothing was written.
         </p>
       )}
       {hint && <p className="studio-hint">{hint}</p>}
@@ -240,7 +265,58 @@ function StudioRange({
   )
 }
 
+/* P9: the limits this screen holds itself to, one entry per bound row. The range is the document's own, so the
+   control cannot offer a value the validator would refuse; the value and the write come from the row's binding. */
+const BOUND_LIMITS = [
+  { capability: 'performance.budgets', token: 'performance.frameBudget', label: 'Frame budget', unit: 'ms', step: 4, min: FRAME_BUDGET_LIMITS.min, max: FRAME_BUDGET_LIMITS.max },
+  { capability: 'performance.effects', token: 'performance.effects', label: 'Effect budget', unit: '', step: 1, min: EFFECT_LIMITS.min, max: EFFECT_LIMITS.max },
+  { capability: 'a11y.targets', token: 'a11y.targets', label: 'Tap floor', unit: 'px', step: 2, min: TARGET_FLOOR_LIMITS.min, max: TARGET_FLOOR_LIMITS.max },
+]
+
 function StudioChoice<T extends string | number>({
+  token,
+  label,
+  value,
+  options,
+  onChange,
+  layout = 'fill',
+}: {
+  token: string
+  label: string
+  value: T
+  options: { value: T; label: string }[]
+  onChange: (value: T) => void
+  layout?: 'fill' | 'hug'
+}) {
+  return (
+    <div className="studio-field" data-studio-token={token}>
+      <div className="studio-field-head">
+        <span className="studio-field-label">{label}</span>
+        <span className="studio-field-meta">{options.find((option) => option.value === value)?.label ?? String(value)}</span>
+      </div>
+      <SegmentedControl
+        label={label}
+        value={String(value)}
+        onChange={(next) => {
+          const option = options.find((candidate) => String(candidate.value) === next)
+          if (option) onChange(option.value)
+        }}
+        layout={layout}
+        size="sm"
+      >
+        {options.map((option) => (
+          <SegmentedControlItem
+            key={String(option.value)}
+            value={String(option.value)}
+            label={option.label}
+          />
+        ))}
+      </SegmentedControl>
+    </div>
+  )
+}
+
+function StudioSelect<T extends string>({
   token,
   label,
   value,
@@ -257,21 +333,20 @@ function StudioChoice<T extends string | number>({
     <div className="studio-field" data-studio-token={token}>
       <div className="studio-field-head">
         <span className="studio-field-label">{label}</span>
-        <span className="studio-field-meta">{options.find((option) => option.value === value)?.label ?? String(value)}</span>
+        <span className="studio-field-meta">{options.find((option) => option.value === value)?.label ?? value}</span>
       </div>
-      <div className="studio-choice" role="group" aria-label={label}>
-        {options.map((option) => (
-          <button
-            key={String(option.value)}
-            type="button"
-            aria-pressed={option.value === value}
-            className={option.value === value ? 'is-on' : ''}
-            onClick={() => onChange(option.value)}
-          >
-            {option.label}
-          </button>
-        ))}
-      </div>
+      <Selector
+        label={label}
+        isLabelHidden
+        value={value}
+        options={options}
+        onChange={(next) => {
+          const option = options.find((candidate) => candidate.value === next)
+          if (option) onChange(option.value)
+        }}
+        size="sm"
+        width="100%"
+      />
     </div>
   )
 }
@@ -341,8 +416,11 @@ export function StudioApp({ close }: AppProps) {
     resetTheme,
     resolveTheme,
     themeOverrideScopes,
+    apps,
+    notifications,
   } = useOS()
   const { photos } = useData()
+  const now = useNow(30_000)
   const [scope, setScope] = useState<ScopeTab>(surface)
   const [mode, setMode] = useState<Mode>('look')
   const [mapOpen, setMapOpen] = useState(false)
@@ -353,6 +431,7 @@ export function StudioApp({ close }: AppProps) {
   const [packError, setPackError] = useState('')
   const [previewScreen, setPreviewScreen] = useState<'home' | 'lock'>('home')
   const [selectedLayer, setSelectedLayer] = useState<string | null>(null)
+  const [inspectorOpen, setInspectorOpen] = useState(false)
 
   const target: ThemeScope = scope
   const doc: ThemeDoc = target === surface ? theme : resolveTheme(target)
@@ -408,6 +487,33 @@ export function StudioApp({ close }: AppProps) {
   }
   const commit = (patch: ThemePatch) => applyTheme(patch)
   const commitLayout = (patch: Partial<ThemeLayout>) => commit({ layout: { ...layout, ...patch } })
+  /* P9: a bound limit drawn from the registry. The row names the capability; its binding reads and writes the
+     document, so this screen never learns where the limit is stored, and the range is the document's own. A row
+     whose binding is missing states that instead of vanishing. */
+  const boundLimit = (row: (typeof BOUND_LIMITS)[number]) => {
+    const binding = binder('main', row.capability)
+    if (!binding) {
+      return (
+        <p className="studio-hint" data-studio-token={row.token} key={row.token}>
+          {row.capability} has no binding on this screen yet.
+        </p>
+      )
+    }
+    const value = binding.read(doc)
+    return (
+      <StudioRange
+        key={row.token}
+        token={row.token}
+        label={row.label}
+        value={typeof value === 'number' ? value : row.min}
+        min={row.min}
+        max={row.max}
+        step={row.step}
+        onChange={(next) => applyTheme(binding.write(doc, next))}
+        format={(next) => `${next}${row.unit}`}
+      />
+    )
+  }
   const undo = () => {
     const entry = past[past.length - 1]
     if (!entry) return
@@ -452,6 +558,7 @@ export function StudioApp({ close }: AppProps) {
   const focusRegion = (region: PreviewRegion) => {
     setActiveRegion(region)
     setMode(REGION_MODE[region])
+    setInspectorOpen(true)
   }
   const startCompare = (preset: ThemePresetDoc) => {
     setCompare(preset)
@@ -486,7 +593,7 @@ export function StudioApp({ close }: AppProps) {
 
   return (
     <div
-      className={`app studio-app studio-shell-v3 ${compare ? 'is-comparing' : ''}`}
+      className={`app studio-app studio-shell-v3 ${compare ? 'is-comparing' : ''} ${inspectorOpen ? 'is-inspector-open' : ''}`}
       data-studio-shell="2"
       data-studio-scope={scope}
       data-studio-inherited={inherited ? 'true' : 'false'}
@@ -504,6 +611,8 @@ export function StudioApp({ close }: AppProps) {
       data-studio-label-scale={String(layout.appLabelScale)}
       data-studio-app-labels={layout.appLabels ? 'on' : 'off'}
       data-studio-scale={String(doc.type.scale)}
+      data-studio-display-font={doc.type.families.display}
+      data-studio-mono-font={doc.type.families.mono}
       data-studio-state-hover={String(doc.color.state.hover)}
       data-studio-wallpaper={doc.wallpaper.id}
       data-studio-motion={doc.motion.reduced ? 'off' : 'on'}
@@ -517,6 +626,8 @@ export function StudioApp({ close }: AppProps) {
       data-studio-region-active={activeRegion ?? ''}
       data-studio-compare={compare?.id ?? ''}
       data-studio-lint-count={String(warnings.length)}
+      data-studio-theme-mode={doc.mode}
+      data-studio-theme-direction={doc.direction ?? 'ltr'}
     >
       <header className="studio-topbar">
         <div className="studio-id">
@@ -585,8 +696,8 @@ export function StudioApp({ close }: AppProps) {
       <div className="studio-body">
         <nav className="studio-modes" aria-label="Studio categories">
           <div className="studio-modes-head">
-            <span>Categories</span>
-            <em>0{MODES.length}</em>
+            <span>Workspace</span>
+            <em>0{MODES.length} tools</em>
           </div>
           {MODES.map((entry, index) => {
             const Icon = MODE_ICONS[entry.id]
@@ -601,6 +712,7 @@ export function StudioApp({ close }: AppProps) {
                 onClick={() => {
                   setMode(entry.id)
                   setActiveRegion(null)
+                  setInspectorOpen(true)
                 }}
               >
                 <Icon size={16} strokeWidth={1.8} aria-hidden />
@@ -612,7 +724,7 @@ export function StudioApp({ close }: AppProps) {
           <div className="studio-modes-foot">
             <span className={`studio-health ${warnings.length ? 'has-warnings' : ''}`}>
               <i aria-hidden />
-              {warnings.length ? `${warnings.length} checks` : 'All checks clear'}
+              {warnings.length ? `${warnings.length} ${warnings.length === 1 ? 'check' : 'checks'}` : 'All checks clear'}
             </span>
             <small>Live preview</small>
           </div>
@@ -621,14 +733,42 @@ export function StudioApp({ close }: AppProps) {
         <section className="studio-stage" aria-label="Home screen preview">
           <header className="studio-stage-head">
             <div>
-              <p className="studio-kicker">Preview</p>
-              <h2>{compare ? 'Before / after' : previewScreen === 'lock' ? 'Your lock screen' : 'Your home screen'}</h2>
+              <p className="studio-kicker">Artboard / {previewSurface === 'main' ? 'Inner' : 'Cover'}</p>
+              <h2>{compare ? 'Before / after' : previewScreen === 'lock' ? 'Lock screen' : 'Home screen'}</h2>
             </div>
             <div className="studio-stage-tools">
+              {!compare && (
+                <div className="studio-stage-tabs" role="group" aria-label="Preview screen">
+                  <button
+                    type="button"
+                    className={previewScreen === 'home' ? 'is-on' : ''}
+                    aria-pressed={previewScreen === 'home'}
+                    data-studio-preview-tab="home"
+                    onClick={() => {
+                      setPreviewScreen('home')
+                      setMapOpen(false)
+                    }}
+                  >
+                    Home
+                  </button>
+                  <button
+                    type="button"
+                    className={previewScreen === 'lock' ? 'is-on' : ''}
+                    aria-pressed={previewScreen === 'lock'}
+                    data-studio-preview-tab="lock"
+                    onClick={() => {
+                      setPreviewScreen('lock')
+                      setMapOpen(false)
+                    }}
+                  >
+                    Lock
+                  </button>
+                </div>
+              )}
               <span className="studio-live"><i aria-hidden /> Live</span>
               {warnings.length > 0 && (
                 <span className="studio-lint-chip" data-studio-lint-chip>
-                  {warnings.length} checks
+                  {warnings.length} {warnings.length === 1 ? 'check' : 'checks'}
                 </span>
               )}
               {!compare && previewScreen === 'home' && (
@@ -643,14 +783,43 @@ export function StudioApp({ close }: AppProps) {
                   {mapOpen ? 'Close picker' : 'Pick an area'}
                 </button>
               )}
+              <button
+                type="button"
+                className="studio-sheet-toggle"
+                aria-controls="studio-inspector"
+                aria-expanded={inspectorOpen}
+                data-studio-sheet-toggle
+                onClick={() => setInspectorOpen((open) => !open)}
+              >
+                <SlidersHorizontal size={15} />
+                Controls
+              </button>
             </div>
           </header>
 
           {compare ? (
             <>
               <div className="studio-compare-grid">
-                <StudioPreview doc={previewDoc} surface={previewSurface} label="Current" compact screen={previewScreen} />
-                <StudioPreview doc={compare.doc} surface={previewSurface} label={compare.name} compact screen={previewScreen} />
+                <section className="studio-compare-variant" data-studio-compare-variant="current">
+                  <header className="studio-compare-variant-head">
+                    <span className="studio-kicker">Current</span>
+                    <span>Home + Lock</span>
+                  </header>
+                  <div className="studio-compare-pair">
+                    <StudioPreview doc={previewDoc} surface={previewSurface} label="Home" compact screen="home" />
+                    <StudioPreview doc={previewDoc} surface={previewSurface} label="Lock" compact screen="lock" />
+                  </div>
+                </section>
+                <section className="studio-compare-variant" data-studio-compare-variant="preset">
+                  <header className="studio-compare-variant-head">
+                    <span className="studio-kicker">Preset</span>
+                    <strong>{compare.name}</strong>
+                  </header>
+                  <div className="studio-compare-pair">
+                    <StudioPreview doc={compare.doc} surface={previewSurface} label="Home" compact screen="home" />
+                    <StudioPreview doc={compare.doc} surface={previewSurface} label="Lock" compact screen="lock" />
+                  </div>
+                </section>
               </div>
               <div className="studio-compare-bar" data-studio-compare-bar>
                 <div>
@@ -688,16 +857,48 @@ export function StudioApp({ close }: AppProps) {
           </p>
         </section>
 
-        <aside className="studio-inspector" data-studio-inspector>
+        {inspectorOpen && (
+          <button
+            type="button"
+            className="studio-sheet-scrim"
+            aria-label="Close controls"
+            onClick={() => setInspectorOpen(false)}
+          />
+        )}
+        <aside className="studio-inspector" id="studio-inspector" data-studio-inspector>
+          <div className="studio-sheet-grip" aria-hidden />
           <header className="studio-inspector-head">
             <div>
               <p className="studio-kicker">0{MODES.findIndex((entry) => entry.id === mode) + 1} / {activeMode.label}</p>
               <h2>{activeMode.title}</h2>
               <p className="studio-inspector-detail">{activeMode.detail}</p>
             </div>
-            <ArrowLeftRight size={18} aria-hidden />
+            <button
+              type="button"
+              className="studio-sheet-close"
+              aria-label="Close controls"
+              onClick={() => setInspectorOpen(false)}
+            >
+              <span>Close</span>
+              <X size={16} aria-hidden />
+            </button>
           </header>
           <div className="studio-inspector-body" key={mode}>
+            {mode === 'registry' && (
+              <>
+              <StudioSizes widgetId="weather" />
+              <CapabilityInspector
+                values={{ 'tokens.colorRoles': doc.color.accent }}
+                onEdit={(capability, value) => {
+                  if (capability.id === 'tokens.colorRoles' && typeof value === 'string') {
+                    commit({ color: { accent: value } })
+                    return true
+                  }
+                  return false
+                }}
+              />
+              </>
+            )}
             {mode === 'compose' && (
               <SceneEditor
                 scene={doc.scene}
@@ -716,6 +917,13 @@ export function StudioApp({ close }: AppProps) {
             )}
             {mode === 'look' && (
               <>
+                <AstryxAppearance
+                  mode={doc.mode}
+                  direction={doc.direction ?? 'ltr'}
+                  onMode={(value) => commit({ mode: value })}
+                  onDirection={(value) => commit({ direction: value })}
+                />
+
                 <section className="studio-group">
                   <div className="studio-group-head">
                     <p className="studio-kicker">Presets</p>
@@ -728,12 +936,17 @@ export function StudioApp({ close }: AppProps) {
                         type="button"
                         className={`studio-preset ${compare?.id === preset.id ? 'is-on' : ''}`}
                         data-preset={preset.id}
-                        aria-label={`Compare ${preset.name} preset`}
+                        aria-label={`Compare ${preset.name} preset, Home and Lock preview`}
                         onClick={() => startCompare(preset)}
                       >
                         <span className="studio-look-visual">
-                          <Wallpaper id={preset.doc.wallpaper.id} dim={preset.doc.wallpaper.dim} />
-                          <span className="studio-look-swatch" style={{ background: preset.doc.color.accent }} />
+                          <PresetThumb
+                            doc={preset.doc}
+                            settings={layoutSettingsFor(scope)}
+                            apps={apps}
+                            now={now}
+                            notice={notifications[0]}
+                          />
                         </span>
                         <span className="studio-preset-copy">
                           <strong>{preset.name}</strong>
@@ -780,6 +993,41 @@ export function StudioApp({ close }: AppProps) {
                     value={doc.color.surface}
                     onChange={(value) => commit({ color: { surface: value } })}
                     hint="Tints the dock and widget glass in the artboard."
+                  />
+                  <div className="studio-group-head">
+                    <p className="studio-kicker">Canvas and ink</p>
+                    <span>Quiet surfaces for minimal layouts</span>
+                  </div>
+                  <ColourField
+                    token="color.bg"
+                    label="Canvas"
+                    value={doc.color.bg}
+                    onChange={(value) => commit({ color: { bg: value } })}
+                  />
+                  <ColourField
+                    token="color.ink"
+                    label="Ink"
+                    value={doc.color.ink}
+                    onChange={(value) => commit({ color: { ink: value } })}
+                  />
+                  <ColourField
+                    token="color.inkMuted"
+                    label="Muted ink"
+                    value={doc.color.inkMuted}
+                    onChange={(value) => commit({ color: { inkMuted: value } })}
+                  />
+                  <ColourField
+                    token="color.line"
+                    label="Hairline"
+                    value={doc.color.line}
+                    onChange={(value) => commit({ color: { line: value } })}
+                    hint="Rules and borders; rgba keeps a translucent hairline."
+                  />
+                  <ColourField
+                    token="color.surfaceAlt"
+                    label="Nested surface"
+                    value={doc.color.surfaceAlt}
+                    onChange={(value) => commit({ color: { surfaceAlt: value } })}
                   />
                   <StudioChoice
                     token="principles.contrast"
@@ -836,19 +1084,19 @@ export function StudioApp({ close }: AppProps) {
                     </button>
                   ))}
                 </div>
-                <StudioChoice
+                <StudioSelect
                   token="type.families.display"
                   label="Display face"
                   value={doc.type.families.display}
                   onChange={(value) => commit({ type: { families: { display: value } } })}
-                  options={Object.values(SHELF_FONTS).map((font) => ({ value: font.cssFamily, label: font.name }))}
+                  options={DISPLAY_FACE_OPTIONS}
                 />
-                <StudioChoice
+                <StudioSelect
                   token="type.families.mono"
                   label="Mono face"
                   value={doc.type.families.mono}
                   onChange={(value) => commit({ type: { families: { mono: value } } })}
-                  options={Object.values(SHELF_FONTS).map((font) => ({ value: font.cssFamily, label: font.name }))}
+                  options={MONO_FACE_OPTIONS}
                 />
                 <StudioRange
                   token="type.scale"
@@ -866,6 +1114,56 @@ export function StudioApp({ close }: AppProps) {
                   value={doc.type.displayWeight}
                   onChange={(value) => commit({ type: { displayWeight: value } })}
                   options={WEIGHTS}
+                  layout="hug"
+                />
+                {/* P8: the same three arts the cover's Face tab offers, on the theme's document. */}
+                <StudioChoice
+                  token="type.art"
+                  label="Display art"
+                  value={doc.type.art ?? 'fill'}
+                  onChange={(value) => commit({ type: { art: value } })}
+                  options={TEXT_ART_CHOICES}
+                  layout="hug"
+                />
+                <div className="studio-group-head">
+                  <p className="studio-kicker">Measured steps</p>
+                  <span>Independent of the multiplier</span>
+                </div>
+                <StudioRange
+                  token="type.steps.display"
+                  label="Display size"
+                  value={doc.type.steps.display}
+                  min={8}
+                  max={160}
+                  onChange={(value) => commit({ type: { steps: { display: value } } })}
+                  format={(value) => `${value}px`}
+                />
+                <StudioRange
+                  token="type.steps.title"
+                  label="Title size"
+                  value={doc.type.steps.title}
+                  min={8}
+                  max={160}
+                  onChange={(value) => commit({ type: { steps: { title: value } } })}
+                  format={(value) => `${value}px`}
+                />
+                <StudioRange
+                  token="type.steps.body"
+                  label="Body size"
+                  value={doc.type.steps.body}
+                  min={8}
+                  max={160}
+                  onChange={(value) => commit({ type: { steps: { body: value } } })}
+                  format={(value) => `${value}px`}
+                />
+                <StudioRange
+                  token="type.steps.caption"
+                  label="Caption size"
+                  value={doc.type.steps.caption}
+                  min={8}
+                  max={160}
+                  onChange={(value) => commit({ type: { steps: { caption: value } } })}
+                  format={(value) => `${value}px`}
                 />
                 <StudioRange
                   token="type.tracking"
@@ -964,6 +1262,8 @@ export function StudioApp({ close }: AppProps) {
                   onChange={(value) => commit({ icons: value })}
                   options={ICONS}
                 />
+                {/* P9: the tap-target floor the shell audits its own controls against, the same row and the
+                    same measurement the cover's Face tab carries. */}
                 <div className="studio-group-head">
                   <p className="studio-kicker">Density</p>
                   <span>Grid and rhythm</span>
@@ -1007,6 +1307,15 @@ export function StudioApp({ close }: AppProps) {
                   min={0}
                   max={64}
                   onChange={(value) => commit({ spacing: { margin: value } })}
+                  format={(value) => `${value}px`}
+                />
+                <StudioRange
+                  token="spacing.baseline"
+                  label="Baseline step"
+                  value={doc.spacing.baseline}
+                  min={4}
+                  max={20}
+                  onChange={(value) => commit({ spacing: { baseline: value } })}
                   format={(value) => `${value}px`}
                 />
                 <StudioRange
@@ -1054,6 +1363,13 @@ export function StudioApp({ close }: AppProps) {
                   checked={layout.appLabels}
                   onChange={(checked) => commitLayout({ appLabels: checked })}
                 />
+                {/* P9: the two numbers this screen holds itself to. Neither is shape or spacing, so they read
+                    together at the end rather than interrupting the groups they are not part of. */}
+                <div className="studio-group-head">
+                  <p className="studio-kicker">Limits</p>
+                  <span>Measured, not declared</span>
+                </div>
+                {BOUND_LIMITS.map(boundLimit)}
                 <InlineLint warnings={warnings} mode={mode} />
               </section>
             )}

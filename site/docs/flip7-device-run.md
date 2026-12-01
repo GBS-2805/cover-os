@@ -14,7 +14,7 @@ claims device proof cannot pass on a machine that has never seen a Flip 7.
 - USB-C data cable, or `adb connect <phone-ip>` from a machine on the same network.
 - `adb` from Android platform-tools on `PATH`; `adb devices` must show one device
   in state `device` (not `unauthorized`).
-- Repo checkout at the release commit, with `artifacts/LumenOS-1.10.0.apk` present.
+- Repo checkout at the release commit, with `artifacts/LumenOS-1.11.0.apk` present.
 - For the probe build only: JDK 17 and Android SDK 34 (`ANDROID_HOME`), which the
   Gradle wrapper uses.
 - The phone's system WebView is up to date (Play Store → WebView).
@@ -22,11 +22,11 @@ claims device proof cannot pass on a machine that has never seen a Flip 7.
 ## Rebuild and reinstall after changes
 
 ```sh
-bun run release:full        # 16 gates, the 503-check browser suite, signed APK, audits, handoff bundle
+bun run release:full        # 16 gates, the 506-check browser suite, signed APK, audits, handoff bundle
 # APK only, no gates: bun run apk
-sha256sum artifacts/LumenOS-1.10.0.apk
+sha256sum artifacts/LumenOS-1.11.0.apk
 adb devices
-adb install -r artifacts/LumenOS-1.10.0.apk
+adb install -r artifacts/LumenOS-1.11.0.apk
 adb shell am start -n os.lumen.cover/.MainActivity
 ```
 
@@ -39,9 +39,9 @@ phone should carry the shipping APK.
 ## Part A — release APK, behavioural pass
 
 ```sh
-sha256sum artifacts/LumenOS-1.10.0.apk   # must print 328ac8d0e18248292c1cc7ab5b7a92ba53a325f6e47fbf6ee067dd7c807f66bc
+sha256sum artifacts/LumenOS-1.11.0.apk   # must print bd5a1178c0acdb7302eb43ac74ff7ff69b0735c3e1e0c644ec98a8fb34bc0f50
 adb devices
-adb install -r artifacts/LumenOS-1.10.0.apk
+adb install -r artifacts/LumenOS-1.11.0.apk
 adb shell am start -n os.lumen.cover/.MainActivity
 ```
 
@@ -113,7 +113,7 @@ that face to have a declared fallback (they all do, listed in
 
 ```sh
 adb uninstall os.lumen.cover
-adb install -r artifacts/LumenOS-1.10.0.apk
+adb install -r artifacts/LumenOS-1.11.0.apk
 bun run verify:platform:device        # still 0, reading the recorded report
 ```
 

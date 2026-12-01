@@ -37,7 +37,7 @@ Only `mockups/studio-revamp/dist/mockup` may be deployed. It is composed by
 
 - The runtime fetches `./version.json` with `cache: "no-store"`.
 - The build copies the repository root `version.json`; the current value is
-  `1.10.0` (23).
+  `1.11.0` (24).
 - CSS and JS URLs carry a content token, not the human version. Any edit to
   `studio.css`, `surface.css` or `studio.js` produces a new query string, so a
   browser cannot keep serving pre-fix CSS after a deploy.

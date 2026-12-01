@@ -85,8 +85,8 @@ browser or device.
   state are rendered only after a successful read; the battery element starts
   hidden. If the API is absent, it remains hidden and labelled unavailable.
 - Version: fetched from `./version.json` with `cache: "no-store"`. The build
-  copies the repository root `version.json`; the current value is `1.10.0`
-  (`versionCode` 23). A failed fetch produces **Version unavailable**.
+  copies the repository root `version.json`; the current value is `1.11.0`
+  (`versionCode` 24). A failed fetch produces **Version unavailable**.
 
 ## Library and commands
 

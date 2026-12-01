@@ -17,6 +17,8 @@
  *     reported through `problems` so a bad write can never blank the launcher.
  */
 import type { ThemeDoc } from '../contracts/documents'
+import type { StorageDriver } from '../contracts/persist'
+import { clearDocument, readDocument, writeDocument } from '../persist/documentStore'
 import { themeDefaults, validateTheme } from '../schema/theme'
 import { themeFromSettings } from './migrate'
 import type { Settings, Surface } from '../types'
@@ -179,56 +181,69 @@ export function resolveTheme(state: ThemeState, scope: ThemeScope, surface?: Sur
   return cascadeAppearance(appearanceLayers(state, scope))
 }
 
-interface StoredEntry {
-  present: boolean
-  value: unknown
+/*
+ * Every theme document now travels through the shared document store: same keys
+ * as before, same bare JSON on disk (so an existing install keeps reading), but
+ * writes stage to a temporary key and keep a last-good copy, and a corrupt
+ * value recovers instead of blanking the theme.
+ */
+const driverFor = (storage: ThemeStorage): StorageDriver => ({
+  get: (key) => storage.getItem(key),
+  set: (key, value) => storage.setItem(key, value),
+  remove: (key) => storage.removeItem(key),
+})
+
+const THEME_DOCUMENT = { kind: 'theme', surface: 'cover', format: 'bare' } as const
+
+function readTheme(storage: ThemeStorage, key: string) {
+  return readDocument<ThemeDoc>({ ...THEME_DOCUMENT, key, driver: driverFor(storage), validate: validateTheme })
 }
 
-function read(storage: ThemeStorage, key: string): StoredEntry {
-  const raw = storage.getItem(key)
-  if (raw === null) return { present: false, value: undefined }
-  try {
-    return { present: true, value: JSON.parse(raw) }
-  } catch {
-    return { present: true, value: undefined }
-  }
+function writeTheme(storage: ThemeStorage, key: string, doc: ThemeDoc): void {
+  const result = writeDocument({ ...THEME_DOCUMENT, key, driver: driverFor(storage), validate: validateTheme }, doc)
+  if (!result.ok) throw new Error(`theme write refused: ${result.errors[0]}`)
+}
+
+function dropTheme(storage: ThemeStorage, key: string): void {
+  clearDocument('theme', 'cover', driverFor(storage), key)
 }
 
 export function loadThemeState(storage: ThemeStorage, settings: Settings): ThemeState {
   const problems: string[] = []
-  const storedGlobal = read(storage, THEME_KEYS.global)
+  const storedGlobal = readTheme(storage, THEME_KEYS.global)
   let global: ThemeDoc
-  if (!storedGlobal.present) {
-    global = themeFromSettings(settings)
-    storage.setItem(THEME_KEYS.global, JSON.stringify(global))
+  if (storedGlobal.doc && storedGlobal.source !== 'last-good') {
+    global = storedGlobal.doc
+  } else if (storedGlobal.doc) {
+    global = storedGlobal.doc
+    problems.push(storedGlobal.problems[0] ?? `${THEME_KEYS.global}: recovered from last good copy`)
   } else {
-    const result = validateTheme(storedGlobal.value)
-    if (result.ok) {
-      global = storedGlobal.value as ThemeDoc
-    } else {
-      problems.push(`${THEME_KEYS.global}: ${result.errors[0]}`)
-      global = themeFromSettings(settings)
-    }
+    global = themeFromSettings(settings)
+    // A missing document is saved once; an invalid one is derived in memory
+    // only, so a bad write can never be silently replaced on disk.
+    if (storedGlobal.source === 'empty') writeTheme(storage, THEME_KEYS.global, global)
+    else problems.push(storedGlobal.problems[0] ?? `${THEME_KEYS.global}: invalid document`)
   }
 
   const overrides: Partial<Record<Surface, ThemeDoc>> = {}
   for (const scope of ['cover', 'main'] as const) {
-    const entry = read(storage, THEME_KEYS[scope])
-    if (!entry.present) continue
-    const result = validateTheme(entry.value)
-    if (result.ok) overrides[scope] = entry.value as ThemeDoc
-    else problems.push(`${THEME_KEYS[scope]}: ${result.errors[0]}`)
+    const entry = readTheme(storage, THEME_KEYS[scope])
+    if (entry.doc) overrides[scope] = entry.doc
+    if (entry.problems.length > 0) problems.push(entry.problems[0] as string)
   }
 
   const apps: Record<string, ThemeDoc> = {}
-  const index = read(storage, APP_THEME_INDEX)
-  const appIds = Array.isArray(index.value) ? index.value.filter((id): id is string => typeof id === 'string') : []
+  let appIds: string[] = []
+  try {
+    const parsed = JSON.parse(storage.getItem(APP_THEME_INDEX) ?? 'null') as unknown
+    if (Array.isArray(parsed)) appIds = parsed.filter((id): id is string => typeof id === 'string')
+  } catch {
+    appIds = []
+  }
   for (const appId of appIds) {
-    const entry = read(storage, appThemeKey(appId))
-    if (!entry.present) continue
-    const result = validateTheme(entry.value)
-    if (result.ok) apps[appId] = entry.value as ThemeDoc
-    else problems.push(`${appThemeKey(appId)}: ${result.errors[0]}`)
+    const entry = readTheme(storage, appThemeKey(appId))
+    if (entry.doc) apps[appId] = entry.doc
+    if (entry.problems.length > 0) problems.push(entry.problems[0] as string)
   }
 
   return { global, overrides, apps, problems }
@@ -250,12 +265,12 @@ export function writeThemeDoc(
   if (!result.ok) throw new Error(`theme rejected: ${result.errors[0]}`)
   if (isAppScope(scope)) {
     const appId = appIdFromScope(scope)
-    storage.setItem(appThemeKey(appId), JSON.stringify(next))
+    writeTheme(storage, appThemeKey(appId), next)
     const apps = { ...state.apps, [appId]: next }
     writeAppIndex(storage, apps)
     return { ...state, apps }
   }
-  storage.setItem(THEME_KEYS[scope], JSON.stringify(next))
+  writeTheme(storage, THEME_KEYS[scope], next)
   if (scope === 'global') return { ...state, global: next }
   return { ...state, overrides: { ...state.overrides, [scope]: next } }
 }
@@ -274,7 +289,7 @@ export function resetThemeState(
   if (isAppScope(scope)) {
     const appId = appIdFromScope(scope)
     if (!state.apps[appId]) return state
-    storage.removeItem(appThemeKey(appId))
+    dropTheme(storage, appThemeKey(appId))
     const apps = { ...state.apps }
     delete apps[appId]
     writeAppIndex(storage, apps)
@@ -282,13 +297,13 @@ export function resetThemeState(
   }
   if (scope !== 'global') {
     if (!state.overrides[scope]) return state
-    storage.removeItem(THEME_KEYS[scope])
+    dropTheme(storage, THEME_KEYS[scope])
     const overrides = { ...state.overrides }
     delete overrides[scope]
     return { ...state, overrides }
   }
   const global = themeDefaults(mode)
-  storage.setItem(THEME_KEYS.global, JSON.stringify(global))
+  writeTheme(storage, THEME_KEYS.global, global)
   return { ...state, global }
 }
 

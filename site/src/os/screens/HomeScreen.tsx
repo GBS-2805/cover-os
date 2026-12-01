@@ -8,6 +8,8 @@ import { StatusBar } from '../components/StatusBar'
 import { AppIcon, Sheet } from '../components/ui'
 import { Widget } from '../components/widgets'
 import { HomeScene } from './HomeScene'
+import { composeEntry } from '../compose'
+import { DocumentSurface } from '../layout/DocumentSurface'
 import { useSwipe } from '../lib/hooks'
 import { useOS } from '../store'
 
@@ -71,6 +73,11 @@ export function HomeScreen() {
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [editing])
+
+  /* The document flag decides the surface: with it on, the stored layout
+     document paints through the composition renderer instead of zones. */
+  const documentSurface = composeEntry(surface)
+  const documentMode = documentSurface.status === 'rendered'
 
   const visible = (id: string) => !s.hidden.includes(id)
   const main = surface === 'main'
@@ -209,7 +216,9 @@ export function HomeScreen() {
         }
       />
 
-      {scene ? (
+      {documentMode ? (
+        <DocumentSurface screen="home" surface={surface} />
+      ) : scene ? (
         <HomeScene scene={scene} />
       ) : (
         <>
@@ -248,7 +257,7 @@ export function HomeScreen() {
         </>
       )}
 
-      {(!scene || scene.dock) && <Dock apps={dockApps} onOpen={openApp} badges={badges} onAllApps={openDrawer} onSearch={openDrawer} />}
+      {!documentMode && (!scene || scene.dock) && <Dock apps={dockApps} onOpen={openApp} badges={badges} onAllApps={openDrawer} onSearch={openDrawer} />}
       <GestureBar />
 
       {editing && (

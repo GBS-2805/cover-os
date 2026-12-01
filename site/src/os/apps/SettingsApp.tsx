@@ -216,7 +216,7 @@ function ComposeDiagnostics() {
         title="Renderer"
         detail={
           snapshot.renderer
-            ? `${snapshot.renderer} is registered and paints the enabled surface.`
+            ? `${snapshot.renderer} is registered for ${snapshot.rendererSurfaces.map(surfaceName).join(' and ') || 'no surface'}. The cover face paints the cover from its own document; ?legacy=1 keeps the legacy screen on that surface instead.`
             : 'No composition renderer is registered yet; Phase 2 supplies it and the enabled flags paint through this same entry point.'
         }
         right={<span className="settings-tag">{snapshot.renderer ?? 'Phase 2'}</span>}
@@ -1301,7 +1301,7 @@ export function SettingsApp({ close }: AppProps) {
             <p className="settings-label">App PIN <span>{s.pinHash ? 'Set' : 'Not set'}</span></p>
             <p className="settings-hint">
               Four to eight digits. It gates the apps you lock below when they are opened from Lumen.
-              The PIN is stored as a salted SHA-256 digest in this screen’s private settings.
+              The PIN is stored as a PBKDF2-SHA-256 digest (600 000 iterations) in this screen’s private settings.
             </p>
             <form
               className="settings-pin-row"
