@@ -12,8 +12,11 @@ app root and the preserved handoff are current:
 2. Deploy to the Sites project recorded in `site.publish.json` (production, and preview when asked)
    using `site-app-deploy.json`.
 3. Run `bun run audit:live` and require exit 0. It checks the anonymous production app root, JS/CSS,
-   deep routes, Studio, the handoff and the signed APK/record. `bun run audit:studio` adds the
-   Playwright check that `/studio` renders the full editor.
+   every asset a deep route references resolved against that route as a browser resolves it (a
+   relative link that 404s on `/settings/appearance` fails), the served CSP still naming
+   `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in
+   `connect-src` for the host's analytics beacon, Studio, the handoff and the signed APK/record.
+   `bun run audit:studio` adds the Playwright check that `/studio` renders the full editor.
 
 `site.publish.json` also names `live`: the environment that actually runs the current build. The handoff
 refresh links that URL and `audit:live` audits it, so the page and the audit cannot disagree about which

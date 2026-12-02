@@ -1,20 +1,18 @@
-# Task: 2026-12-02-audit-gate-hardening
+# Task: 2026-12-02-audit-review-and-docs
 
-Request: "Make audit:live resolve deep-route asset links the way a browser does and fail if the served CSP stops naming the beacon origins, so the two bugs we just fixed would have been caught by the gate."
+Request: "Review the audit:live change with fresh eyes and simplify anything that is extra, then update docs/agents/publishing.md so its checklist matches the new deep-route and CSP checks."
 
-Restated: change `scripts/audit-live.mjs` so deep-route `<script>`/`<link>` URLs are resolved against the route URL the browser used (not the origin root), and so a live CSP that no longer names `https://static.cloudflareinsights.com` in `script-src` or `https://cloudflareinsights.com` in `connect-src` fails the audit; then prove both new checks fire on a broken fixture and stay quiet on the current production site.
+Restated: re-read the two checks added to `scripts/audit-live.mjs`, delete the parts that earn nothing, keep their behaviour and failure messages, re-prove them on the broken fixture and against production, and rewrite the audit step in `docs/agents/publishing.md` so the documented checklist names the deep-route resolution and the CSP beacon origins.
 
 ## Requirements
 
 | # | Requirement (the user's words) | Delivery | Evidence |
 | --- | --- | --- | --- |
-| 1 | "resolve deep-route asset links the way a browser does" | this task | deep-route assets are built with `new URL(path, documentUrl)` where `documentUrl` is the route that served the HTML. Against a local HTTPS fixture whose `/settings/appearance` carries `href="./assets/rel.css"` (200 at `/assets/rel.css`, 404 under `/settings/`), the new audit fails with `✗ https://localhost:8443/settings/assets/rel.css returned HTTP 404` plus the content-type mismatch, while the HEAD version of the same script, run on the same fixture, reports 13 problems and **zero** mentions of `rel.css` — it silently accepted the broken link. Live site after the change: `audit:live` exit 0 |
-| 2 | "fail if the served CSP stops naming the beacon origins" | this task | the audit reads the root response's `content-security-policy`, splits the named directives and requires both beacon origins. The same fixture, serving `script-src 'self'` and `connect-src 'self'`, fails with `✗ served content-security-policy script-src no longer names https://static.cloudflareinsights.com; the platform beacon needs it` and the matching `connect-src` line; production, whose deployed policy does name both, passes (`OK — ... CSP beacon origins ...`) |
-| 3 | "so the two bugs we just fixed would have been caught by the gate" | this task | one red run reports all four lines for the exact regressions (relative deep-route asset, missing beacon origins) and the old script reports none of them; `bun run audit:live` against production exits 0 with the extended OK line |
+| 1 | "Review the audit:live change with fresh eyes and simplify anything that is extra" | this task | removed the `assetUrl(path, documentUrl)` wrapper and inlined `new URL(path, …).toString()` at both call sites; replaced the `REQUIRED_CSP_SOURCES` table plus `cspSources(csp, directive)` parser with one `cspSources(directive)` closure reading the already-captured `servedCsp` and two explicit `check(...)` calls — `41` lines changed in `scripts/audit-live.mjs`, net `-8` for the file. Behaviour unchanged: the red fixture still reports the same four lines (`script-src` origin, `connect-src` origin, `/settings/assets/rel.css` 404 and its content-type) with `FAILED (17 problems)`, and `bun run audit:live` exits 0 on production |
+| 2 | "update docs/agents/publishing.md so its checklist matches the new deep-route and CSP checks" | this task | step 3 now says the audit checks "every asset a deep route references resolved against that route as a browser resolves it (a relative link that 404s on `/settings/appearance` fails)" and "the served CSP still naming `https://static.cloudflareinsights.com` in `script-src` and `https://cloudflareinsights.com` in `connect-src` for the host's analytics beacon" — a 7-line edit in the existing step, with the rest of the page untouched |
 
 ## Notes
 
-- Scope: `scripts/audit-live.mjs` only — the header comment, an `assetUrl(path, documentUrl)` helper used by both the root and deep-route loops, a `REQUIRED_CSP_SOURCES` list with a directive parser, and the extended OK line. No deploy and no app or worker change.
-- The red run used a throwaway Bun HTTPS fixture on `localhost:8443` with a self-signed certificate and a temporarily edited `site.publish.json`; the file was restored from a byte copy afterwards (`git status` shows only the two intended files).
-- Two assertions I first added — a `frame-ancestors *` rejection and a cross-origin reference guard — were removed before verifying, because the request named only the two checks.
-- `docs/agents/publishing.md` still lists the older audit checklist; it was left untouched as out of scope.
+- Kept deliberately: the two-line header comment naming the new checks, the inline comment at the deep-route resolution, and the extended `OK —` line, because each states what the gate now covers.
+- The failure strings are unchanged, which is why the red-fixture assertions still match after the refactor.
+- Scope: `scripts/audit-live.mjs` and `docs/agents/publishing.md`. No deploy, no app or worker change, no new check.

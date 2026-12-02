@@ -74,37 +74,25 @@ function assetPaths(html) {
   )]
 }
 
-/* A relative asset link resolves against the document that carried it, not against the origin: the
-   root-relative rewrite that keeps `/studio` working is exactly what must be checked here. */
-function assetUrl(path, documentUrl) {
-  return new URL(path, documentUrl).toString()
-}
-
-/* The host injects Cloudflare Web Analytics into every page; its beacon only loads while the policy
-   names these two origins. Dropping either is a live console error, so the audit fails on it. */
-const REQUIRED_CSP_SOURCES = [
-  ['script-src', 'https://static.cloudflareinsights.com'],
-  ['connect-src', 'https://cloudflareinsights.com'],
-]
-
-function cspSources(csp, directive) {
-  const match = new RegExp(`(?:^|;)\\s*${directive}\\s+([^;]+)`, 'i').exec(csp)
-  return match ? match[1].trim().split(/\s+/) : []
-}
-
 console.log(`audit:live: ${base} · Lumen ${version.versionName}`)
 
 const root = await get(`${base}/`, 'text/html')
 check(root.body.includes('<div id="root"></div>'), 'app root does not contain the React root')
 check(root.body.includes('Lumen OS'), 'app root does not name Lumen OS')
 
+/* The host injects Cloudflare Web Analytics; its beacon only loads while the policy names these two
+   origins, so dropping either is a live console error worth failing on. */
 const servedCsp = root.response.headers.get('content-security-policy') ?? ''
-for (const [directive, origin] of REQUIRED_CSP_SOURCES) {
-  check(
-    cspSources(servedCsp, directive).includes(origin),
-    `served content-security-policy ${directive} no longer names ${origin}; the platform beacon needs it`,
-  )
-}
+const cspSources = (directive) =>
+  (servedCsp.match(new RegExp(`(?:^|;)\\s*${directive}\\s+([^;]+)`, 'i'))?.[1] ?? '').split(/\s+/)
+check(
+  cspSources('script-src').includes('https://static.cloudflareinsights.com'),
+  'served content-security-policy script-src no longer names https://static.cloudflareinsights.com; the platform beacon needs it',
+)
+check(
+  cspSources('connect-src').includes('https://cloudflareinsights.com'),
+  'served content-security-policy connect-src no longer names https://cloudflareinsights.com; the platform beacon needs it',
+)
 
 /* This build, not merely some app on the origin: the entry script the origin serves is the one
    dist/site ships, so a handoff link to an older deployment fails here instead of silently passing. */
@@ -121,7 +109,7 @@ if (!existsSync(localIndex)) {
   )
 }
 for (const path of assetPaths(root.body)) {
-  const absolute = assetUrl(path, `${base}/`)
+  const absolute = new URL(path, `${base}/`).toString()
   const expected = absolute.endsWith('.css') ? 'text/css' : 'text/javascript'
   await get(absolute, expected)
 }
@@ -130,7 +118,8 @@ for (const route of ['/settings/appearance', '/studio']) {
   const deep = await get(`${base}${route}`, 'text/html')
   check(deep.body.includes('<div id="root"></div>'), `${route} did not return the app HTML`)
   for (const path of assetPaths(deep.body)) {
-    const absolute = assetUrl(path, `${base}${route}`)
+    /* Resolved against the route that served it, exactly as a browser would. */
+    const absolute = new URL(path, `${base}${route}`).toString()
     const expected = absolute.endsWith('.css') ? 'text/css' : 'text/javascript'
     await get(absolute, expected)
   }
