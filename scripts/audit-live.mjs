@@ -4,7 +4,9 @@
  *
  * It checks anonymously:
  *   - app root HTML, JS and CSS;
- *   - the root-absolute assets from a deep SPA route;
+ *   - the assets a deep SPA route references, resolved against that route the way a browser
+ *     resolves them, so a relative link that 404s on `/settings/appearance` cannot pass;
+ *   - the served CSP still naming the two origins the platform's analytics beacon needs;
  *   - the expanded Studio control markers in the served JS;
  *   - the preserved handoff page, its images and the signed APK/record;
  *   - that the handoff names the current version and the live app root.
@@ -72,11 +74,37 @@ function assetPaths(html) {
   )]
 }
 
+/* A relative asset link resolves against the document that carried it, not against the origin: the
+   root-relative rewrite that keeps `/studio` working is exactly what must be checked here. */
+function assetUrl(path, documentUrl) {
+  return new URL(path, documentUrl).toString()
+}
+
+/* The host injects Cloudflare Web Analytics into every page; its beacon only loads while the policy
+   names these two origins. Dropping either is a live console error, so the audit fails on it. */
+const REQUIRED_CSP_SOURCES = [
+  ['script-src', 'https://static.cloudflareinsights.com'],
+  ['connect-src', 'https://cloudflareinsights.com'],
+]
+
+function cspSources(csp, directive) {
+  const match = new RegExp(`(?:^|;)\\s*${directive}\\s+([^;]+)`, 'i').exec(csp)
+  return match ? match[1].trim().split(/\s+/) : []
+}
+
 console.log(`audit:live: ${base} · Lumen ${version.versionName}`)
 
 const root = await get(`${base}/`, 'text/html')
 check(root.body.includes('<div id="root"></div>'), 'app root does not contain the React root')
 check(root.body.includes('Lumen OS'), 'app root does not name Lumen OS')
+
+const servedCsp = root.response.headers.get('content-security-policy') ?? ''
+for (const [directive, origin] of REQUIRED_CSP_SOURCES) {
+  check(
+    cspSources(servedCsp, directive).includes(origin),
+    `served content-security-policy ${directive} no longer names ${origin}; the platform beacon needs it`,
+  )
+}
 
 /* This build, not merely some app on the origin: the entry script the origin serves is the one
    dist/site ships, so a handoff link to an older deployment fails here instead of silently passing. */
@@ -93,7 +121,7 @@ if (!existsSync(localIndex)) {
   )
 }
 for (const path of assetPaths(root.body)) {
-  const absolute = new URL(path, `${base}/`).toString()
+  const absolute = assetUrl(path, `${base}/`)
   const expected = absolute.endsWith('.css') ? 'text/css' : 'text/javascript'
   await get(absolute, expected)
 }
@@ -102,7 +130,7 @@ for (const route of ['/settings/appearance', '/studio']) {
   const deep = await get(`${base}${route}`, 'text/html')
   check(deep.body.includes('<div id="root"></div>'), `${route} did not return the app HTML`)
   for (const path of assetPaths(deep.body)) {
-    const absolute = new URL(path, `${base}/`).toString()
+    const absolute = assetUrl(path, `${base}${route}`)
     const expected = absolute.endsWith('.css') ? 'text/css' : 'text/javascript'
     await get(absolute, expected)
   }
@@ -190,5 +218,5 @@ if (problems.length > 0) {
 }
 
 console.log(
-  `audit:live: OK — app root, CSS/JS, deep routes, Studio${withBrowser ? ' UI' : ' controls'}, handoff and ${record.name} all match`,
+  `audit:live: OK — app root, CSS/JS, deep-route assets, CSP beacon origins, Studio${withBrowser ? ' UI' : ' controls'}, handoff and ${record.name} all match`,
 )
