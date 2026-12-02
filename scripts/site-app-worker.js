@@ -8,11 +8,15 @@
 const DEFAULT_FRAME_ANCESTORS = "'self' https://freebuff.com https://*.freebuff.com"
 const CONTENT_SECURITY_POLICY = [
   "default-src 'none'",
-  "script-src 'self'",
+  /* The host injects Cloudflare Web Analytics into every page it serves, and blocking its beacon
+     was the live site's only console error. Analytics is switched on the platform side, so the
+     policy names the two exact origins the beacon needs — its script and the RUM endpoint it
+     posts to — and nothing else. */
+  "script-src 'self' https://static.cloudflareinsights.com",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob:",
   "font-src 'self'",
-  "connect-src 'self'",
+  "connect-src 'self' https://cloudflareinsights.com",
   "media-src 'self' blob:",
   "object-src 'none'",
   "base-uri 'none'",

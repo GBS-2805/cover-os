@@ -194,7 +194,7 @@ try {
       failList(environment, problems)
     } else {
       console.log(
-        `ok   ${environment}: 200, frame-ancestors enforced, ${state.images.length}/${state.images.length} images, ${state.stylesheets} stylesheet, ${state.links} links; only the known Cloudflare beacon block`,
+        `ok   ${environment}: 200, frame-ancestors enforced, ${state.images.length}/${state.images.length} images, ${state.stylesheets} stylesheet, ${state.links} links; no unexpected console errors`,
       )
     }
     await page.close()

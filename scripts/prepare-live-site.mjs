@@ -114,7 +114,10 @@ a{color:#ff7a4d}footer{margin-top:32px;color:#8a8b96;font-size:14px}
 const indexPath = join(STAGE, 'index.html')
 let index = readFileSync(indexPath, 'utf8')
 index = index.replace('href="./favicon.svg"', 'href="/favicon.svg"')
-index = index.replace('src="./assets/', 'src="/assets/').replace('href="./assets/', 'href="/assets/')
+/* Every asset link, not only the first of each kind: a relative one resolves under the route it is
+   opened from, so `/settings/appearance` asked for `/settings/assets/…` and the page loaded without
+   its CSS or JS. */
+index = index.replaceAll('src="./assets/', 'src="/assets/').replaceAll('href="./assets/', 'href="/assets/')
 writeFileSync(indexPath, index)
 
 console.log('deploy:prepare: budget')
