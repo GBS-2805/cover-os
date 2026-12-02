@@ -49,10 +49,20 @@ function replace(pattern, value, label) {
   html = html.replace(pattern, value)
 }
 
+/* The install paragraph names other builds on purpose — the key history that tells a reader whether
+   they can install over their current version. Mask that clause before the blanket version rewrite,
+   or it becomes "shares its signing key with <this version>" and the advice turns into nonsense. */
+const keyHistoryPattern = /(This build shares its signing key with[\s\S]*?leaves Smart Launcher untouched\.)/
+const keyHistoryMatch = html.match(keyHistoryPattern)
+if (!keyHistoryMatch) throw new Error('handoff:refresh: handoff is missing the signing-key install clause')
+const keyHistoryMask = '@@KEY-HISTORY@@'
+html = html.replace(keyHistoryPattern, keyHistoryMask)
+
 /* Replace the facts in place so the prose and layout remain hand-editable.
    Patterns match any current value, not this release's literals, so the script
    is idempotent across versions. */
 replace(/\b\d+\.\d+\.\d+\b/g, versionName, 'a version literal')
+html = html.replace(keyHistoryMask, keyHistoryMatch[1])
 replace(/versionCode \d+/g, `versionCode ${release.versionCode}`, 'the version code')
 replace(/(Download the APK · )[\d,]+( bytes)/g, `$1${Number(release.bytes).toLocaleString('en-US')}$2`, 'the APK byte count')
 replace(/(<dt>Size<\/dt><dd>)[\d,]+( bytes<\/dd>)/g, `$1${Number(release.bytes).toLocaleString('en-US')}$2`, 'the receipt byte count')
