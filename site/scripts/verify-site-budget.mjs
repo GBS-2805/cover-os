@@ -16,6 +16,9 @@ import { join, resolve } from 'node:path'
 
 const HOST_LIMIT_BYTES = 10 * 1024 * 1024
 const HOST_LIMIT_FILES = 1_000
+/* A bundle that lands on the exact limit publishes once and breaks the next release, so a
+   bundle is only ready when this much of the allowance is still free for the next APK or asset. */
+const MIN_FREE_BYTES = 256 * 1024
 
 const arg = process.argv[2] ?? 'site'
 const target = resolve(arg)
@@ -50,6 +53,11 @@ if (bytes > HOST_LIMIT_BYTES) {
   problems.push(
     `${bytes.toLocaleString('en-US')} bytes is over the ${HOST_LIMIT_BYTES.toLocaleString('en-US')}-byte (10 MiB) hosting limit`,
   )
+} else if (HOST_LIMIT_BYTES - bytes < MIN_FREE_BYTES) {
+  problems.push(
+    `${bytes.toLocaleString('en-US')} bytes leaves ${(HOST_LIMIT_BYTES - bytes).toLocaleString('en-US')} bytes free, ` +
+      `under the ${MIN_FREE_BYTES.toLocaleString('en-US')}-byte (256 KiB) margin this gate requires so the next release still fits`,
+  )
 }
 if (files > HOST_LIMIT_FILES) {
   problems.push(
@@ -66,5 +74,6 @@ if (problems.length > 0) {
 console.log(
   `OK: ${label} fits the hosting allowance (${files.toLocaleString('en-US')} files, ` +
     `${bytes.toLocaleString('en-US')} bytes; limit ${HOST_LIMIT_BYTES.toLocaleString('en-US')} bytes / ` +
-    `${HOST_LIMIT_FILES.toLocaleString('en-US')} files)`,
+    `${HOST_LIMIT_FILES.toLocaleString('en-US')} files; ` +
+    `${(HOST_LIMIT_BYTES - bytes).toLocaleString('en-US')} bytes free, margin ${MIN_FREE_BYTES.toLocaleString('en-US')})`,
 )

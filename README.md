@@ -103,7 +103,7 @@ APK output (both toolchains):
 
 | Build | Artifact |
 | --- | --- |
-| Release artifact | `artifacts/LumenOS-1.11.0.apk` (4,216,319 bytes, plus `.sha256`) — the single APK to install |
+| Release artifact | `artifacts/LumenOS-1.12.0.apk` (3,097,091 bytes, plus `.sha256`) — the single APK to install |
 | Gradle (`assembleRelease`) | `android/app/build/outputs/apk/release/app-release.apk` (intermediate; not shipped) |
 
 ```sh
@@ -186,11 +186,11 @@ scripts/serve-handoff.sh          # http://localhost:3000/handoff/
 
 ## Install on the phone
 
-There is no Play Store listing; the APK is a normal sideloaded build (~4.2 MB).
+There is no Play Store listing; the APK is a normal sideloaded build (~3.0 MB).
 
-1. Copy `artifacts/LumenOS-1.11.0.apk` to the phone — Google Drive, Quick Share, or a USB cable.
+1. Copy `artifacts/LumenOS-1.12.0.apk` to the phone — Google Drive, Quick Share, or a USB cable.
 2. Tap the file in **My Files**. Android asks once to allow installs from that app; allow it, then tap **Install**. Keep Play Protect on.
-3. Optional integrity check: `artifacts/LumenOS-1.11.0.apk.sha256` records the expected digest (currently `bd5a1178c0acdb7302eb43ac74ff7ff69b0735c3e1e0c644ec98a8fb34bc0f50`). The APK and its `.sha256` record the same digest.
+3. Optional integrity check: `artifacts/LumenOS-1.12.0.apk.sha256` records the expected digest (currently `ba3f6812fd8f3244cea397c1fc7e4b73ba708633db382567a3b874338e3fa030`). The APK and its `.sha256` record the same digest.
 4. Press Home and pick **Lumen Cover** in Android's chooser, or set it explicitly under Settings → Apps → Choose default apps → **Home app**. Smart Launcher stays installed and selectable; switching back is one tap.
 5. Open Lumen's Settings to import a Smart Launcher backup, adopt or choose a wallpaper, and grant notification access (see [Move your Smart Launcher look into Lumen](#move-your-smart-launcher-look-into-lumen)).
 
@@ -200,14 +200,14 @@ With Developer options → USB debugging enabled and the phone's RSA prompt acce
 
 ```sh
 adb devices                                 # phone must be listed as "device", not "unauthorized"
-adb install -r artifacts/LumenOS-1.11.0.apk  # -r keeps Lumen's existing settings
+adb install -r artifacts/LumenOS-1.12.0.apk  # -r keeps Lumen's existing settings
 adb shell am start -n os.lumen.cover/.MainActivity
 adb logcat | grep -i -E "lumen|wallpaper"   # bridge errors while exercising the UI
 ```
 
 `adb uninstall os.lumen.cover` removes Lumen and its own settings only; Smart Launcher and its data are untouched. Wireless `adb connect <phone-ip>` works only from a machine on the same network as the phone — a cloud workspace cannot reach it.
 
-**Device platform proof is recorded.** The in-app probe from the 1.7.3 build (the platform feature set is unchanged in 1.11.0) ran the twelve probes on a Samsung **SM-F766U** (Android 17, Android WebView 156.0.8078.47) on 11 Nov 2026: all twelve features are supported. The validated report is [`artifacts/platform-report.json`](artifacts/platform-report.json), and `bun run verify:platform:device` exits 0 against it. To reproduce, open **Settings → About → Platform check** in the release build and tap **Copy JSON**; the debug-build probe in [docs/flip7-device-run.md](docs/flip7-device-run.md) remains available when you want the report produced over DevTools.
+**Device platform proof is recorded.** The in-app probe from the 1.7.3 build (the platform feature set is unchanged in 1.12.0) ran the twelve probes on a Samsung **SM-F766U** (Android 17, Android WebView 156.0.8078.47) on 11 Nov 2026: all twelve features are supported. The validated report is [`artifacts/platform-report.json`](artifacts/platform-report.json), and `bun run verify:platform:device` exits 0 against it. To reproduce, open **Settings → About → Platform check** in the release build and tap **Copy JSON**; the debug-build probe in [docs/flip7-device-run.md](docs/flip7-device-run.md) remains available when you want the report produced over DevTools.
 
 ### If the install is refused
 
@@ -373,7 +373,7 @@ bun run verify:suggestions         # browser migration, first-paint, reload and 
 (cd android && ./gradlew :app:testDebugUnitTest --no-daemon)  # 27 native JVM tests: widget host, surface resolution, fold rule, docs contract, WebView boundary
 bun run build:native
 bash scripts/build-apk.sh
-$ANDROID_HOME/build-tools/34.0.0/apksigner verify --verbose artifacts/LumenOS-1.11.0.apk
+$ANDROID_HOME/build-tools/34.0.0/apksigner verify --verbose artifacts/LumenOS-1.12.0.apk
 ```
 
 ### Bridge audit
