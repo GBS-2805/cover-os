@@ -271,11 +271,13 @@ check(!COVER_FONTS.sans.includes('Space Mono') && !COVER_FONTS.mono.includes('Sp
 check(COVER_FONTS.sans.includes('system-ui') && COVER_FONTS.mono.includes('monospace'), 'both font stacks keep a system fallback')
 const stylesCss = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8')
 check(
-  stylesCss.includes("@import '@fontsource-variable/inter'") &&
+  stylesCss.includes("font-family: 'Inter Variable'") &&
+    stylesCss.includes('inter-latin.woff2') &&
+    existsSync(new URL('../src/assets/library/fonts/inter-latin.woff2', import.meta.url)) &&
     stylesCss.includes("font-family: 'IBM Plex Mono'") &&
     stylesCss.includes('ibm-plex-mono.woff2') &&
     existsSync(new URL('../src/assets/library/fonts/ibm-plex-mono.woff2', import.meta.url)),
-  'styles.css declares both families and the Plex Mono file is committed, so the face fetches no webfont',
+  'styles.css declares both families and both files are committed, so the face fetches no webfont',
 )
 check(vars['--cover-lens'] === '#070708' && vars['--cover-lens-ring'] === '#1C1C20', 'the lens glass and its ring are the prototype’s .cutout values')
 
