@@ -53,7 +53,8 @@ for (const entry of ['index.html', 'favicon.svg', 'assets']) {
 /* Preserved handoff, release files and docs. */
 copy(join(ROOT, 'site', 'handoff'), join(STAGE, 'handoff'))
 copy(join(ROOT, 'README.md'), join(STAGE, 'README.md'))
-copy(join(ROOT, 'NOTICE.md'), join(STAGE, 'NOTICE.md'))
+/* NOTICE.md is third-party attribution for the app itself; it stays in the repository and out of
+   the upload, which spends its allowance on the APK, the app and the handoff. */
 copy(join(ROOT, 'docs', 'flip7-device-run.md'), join(STAGE, 'docs', 'flip7-device-run.md'))
 copy(join(ROOT, 'artifacts', `${releaseName}.apk`), join(STAGE, 'artifacts', `${releaseName}.apk`))
 copy(join(ROOT, 'artifacts', `${releaseName}.apk.sha256`), join(STAGE, 'artifacts', `${releaseName}.apk.sha256`))

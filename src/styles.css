@@ -4,8 +4,24 @@
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/preflight.css' layer(base);
 @import 'tailwindcss/utilities.css' layer(utilities);
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/bricolage-grotesque';
+/* Latin-only variable faces. The fontsource packages also ship cyrillic, greek, vietnamese and
+   latin-ext subsets that the published bundle pays for but this English UI never fetches, so the
+   latin files are committed beside the other OFL fonts below and named here directly. */
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('./assets/library/fonts/inter-latin.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Bricolage Grotesque Variable';
+  src: url('./assets/library/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
 @import './os/apps.css';
 
 /* Committed OFL fonts from src/assets/library/fonts; Vite bundles these locally. */
