@@ -6,6 +6,10 @@ four OFL font files, their licence texts and six public-domain wallpapers,
 then derives the cover/inner/thumb crops and generated patterns. Outputs and
 the manifest are committed, so the app never fetches an asset at run time.
 
+Pass --rehash after re-encoding a committed asset: it recomputes the recorded
+size, digest and dimensions from the files on disk without downloading or
+re-cropping anything, so the manifest cannot drift from the shelf.
+
 Requires Python 3.10+, Pillow with WebP and AVIF support. The committed shelf
 uses AVIF for cover/inner wallpapers, WebP for thumbnails and SVG for patterns.
 """
@@ -319,9 +323,43 @@ def attribution(assets: list[dict]) -> str:
     return "\n".join(lines)
 
 
+def rehash_manifest() -> int:
+    manifest_path = LIBRARY / "manifest.json"
+    manifest = json.loads(manifest_path.read_text())
+    updated = 0
+    missing = []
+    for asset in manifest["assets"]:
+        for record in asset["files"]:
+            path = LIBRARY / record["path"]
+            if not path.is_file():
+                missing.append(record["path"])
+                continue
+            fresh = {"sha256": sha256(path), "bytes": path.stat().st_size}
+            if record.get("format") in ("avif", "webp"):
+                with Image.open(path) as image:
+                    fresh["width"], fresh["height"] = image.size
+            for key, value in fresh.items():
+                if record.get(key) != value:
+                    print(f"  {record['path']}: {key} {record.get(key)} -> {value}")
+                    record[key] = value
+                    updated += 1
+    if missing:
+        for path in missing:
+            print(f"ERROR: manifest names a missing file: {path}", file=sys.stderr)
+        return 1
+    manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n")
+    print(f"rehash: {updated} field{'s' if updated != 1 else ''} updated across {len(manifest['assets'])} assets")
+    return 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--force", action="store_true", help="re-download every source")
+    parser.add_argument(
+        "--rehash",
+        action="store_true",
+        help="recompute the manifest's file records from the committed assets, without re-downloading or re-encoding",
+    )
     parser.add_argument(
         "--cache",
         type=Path,
@@ -329,6 +367,8 @@ def main() -> int:
         help="raw source cache (not committed)",
     )
     args = parser.parse_args()
+    if args.rehash:
+        return rehash_manifest()
     args.cache.mkdir(parents=True, exist_ok=True)
 
     assets = font_assets(args.force) + wallpaper_assets(args.force, args.cache) + pattern_assets(args.force)
