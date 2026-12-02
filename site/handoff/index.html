@@ -250,7 +250,7 @@ h2 em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:
         <p class="folio">03 / Build</p>
         <div>
           <h2>Take the <em>signed build.</em></h2>
-          <p>Version 1.12.0 (versionCode 25). Android may ask you to allow installs from the app you open it with. This build is signed with a new release key, so it does not install over an earlier Lumen build: uninstall Lumen first, which discards Lumen's own settings and leaves Smart Launcher untouched. The live web root above serves the same working tree this APK was built from.</p>
+          <p>Version 1.12.0 (versionCode 25). Android may ask you to allow installs from the app you open it with. This build shares its signing key with 1.10.0 and 1.11.0, so <code>adb install -r</code> replaces either of them in place and keeps Lumen's settings. Builds 1.6.2 to 1.9.1 used a retired key: installing over one of those fails with "App not installed", so uninstall Lumen first — that discards Lumen's own settings and leaves Smart Launcher untouched. The live web root above serves the same working tree this APK was built from.</p>
         </div>
       </div>
       <div class="download-row">

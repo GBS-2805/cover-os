@@ -1,8 +1,8 @@
 {
   "ok": true,
-  "startedAt": "2026-12-02T04:44:09.699Z",
-  "base": "http://127.0.0.1:41045/?app=1&legacy=1&lock=1",
-  "editorialBase": "http://127.0.0.1:41045/?app=1&surface=main",
+  "startedAt": "2026-12-02T16:18:57.230Z",
+  "base": "http://127.0.0.1:39665/?app=1&legacy=1&lock=1",
+  "editorialBase": "http://127.0.0.1:39665/?app=1&surface=main",
   "viewport": {
     "width": 948,
     "height": 1048,
@@ -112,7 +112,7 @@
     },
     {
       "step": "shader",
-      "detail": "32:0012a2df -> 57:9a20fef7 at 26.7ms"
+      "detail": "32:9da80a89 -> 63:1cb220e6 at 15.9ms"
     },
     {
       "step": "shader fallback",
@@ -124,7 +124,7 @@
     },
     {
       "step": "type art",
-      "detail": "{\"cover\":{\"pressed\":\"true\",\"art\":\"outline\",\"words\":1,\"outlined\":1,\"fill\":\"rgba(0, 0, 0, 0)\",\"stroke\":\"1.5px\"},\"main\":{\"attribute\":\"gradient\",\"hero\":\"4:40\",\"clip\":\"text\",\"fill\":\"rgba(0, 0, 0, 0)\",\"targets\":{\"floor\":\"44\",\"scale\":1,\"count\":23,\"smallest\":44,\"below\":0},\"frames\":{\"budget\":4,\"worst\":33.4,\"samples\":40,\"over\":true},\"effects\":{\"budget\":6,\"running\":0,\"over\":false}}}"
+      "detail": "{\"cover\":{\"pressed\":\"true\",\"art\":\"outline\",\"words\":1,\"outlined\":1,\"fill\":\"rgba(0, 0, 0, 0)\",\"stroke\":\"1.5px\"},\"main\":{\"attribute\":\"gradient\",\"hero\":\"4:15\",\"clip\":\"text\",\"fill\":\"rgba(0, 0, 0, 0)\",\"targets\":{\"floor\":\"44\",\"scale\":1,\"count\":23,\"smallest\":44,\"below\":0},\"frames\":{\"budget\":4,\"worst\":33.3,\"samples\":40,\"over\":true},\"effects\":{\"budget\":6,\"running\":0,\"over\":false}}}"
     },
     {
       "step": "surface switch",
@@ -156,7 +156,7 @@
     },
     {
       "step": "drawer",
-      "detail": "suggestions=3 \"SUGGESTED NOW\\nReply to Maya\\nMessages · Perfect. Bringing the prints to show you 🖤\\nResume Soft Focus\\nMusic · Nocturne · Paused\\nWind down\\nBreathe · Four rounds of 4·4·6·2 breathing\""
+      "detail": "suggestions=3 \"SUGGESTED NOW\\nReply to Maya\\nMessages · Perfect. Bringing the prints to show you 🖤\\nResume Soft Focus\\nMusic · Nocturne · Paused\\nCover screen\\nNotes · Edited 20h ago\""
     },
     {
       "step": "shot",
@@ -396,7 +396,7 @@
     },
     {
       "step": "readability-shade",
-      "detail": "cover {\"missing\":false,\"overflowX\":false,\"clipped\":[],\"beyond\":[],\"small\":[],\"scrollOk\":true,\"scroll\":{\"scrollable\":true,\"moved\":true,\"lastBottom\":944,\"containerBottom\":949}}"
+      "detail": "cover {\"missing\":false,\"overflowX\":false,\"clipped\":[],\"beyond\":[],\"small\":[],\"scrollOk\":true,\"scroll\":{\"scrollable\":true,\"moved\":true,\"lastBottom\":941,\"containerBottom\":946}}"
     },
     {
       "step": "readability-settings",
