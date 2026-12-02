@@ -134,8 +134,8 @@
       "files": [
         {
           "path": "walls/great-wave-cover.avif",
-          "sha256": "5f782c858cfabbf833c4e30a626d1ca1099689f4bcb1bc7bd1c0f56db6977733",
-          "bytes": 172927,
+          "sha256": "fd9f98cef7076ccb6a128bc30a4241bef4b7ef00b23d6aca7398164b96836e78",
+          "bytes": 113560,
           "width": 948,
           "height": 1048,
           "format": "avif",
@@ -143,8 +143,8 @@
         },
         {
           "path": "walls/great-wave-inner.avif",
-          "sha256": "95e95929f6bfcc30fdbc55a697d404102fa4d565102f949d6ae5f8863a8d2449",
-          "bytes": 335728,
+          "sha256": "f6c82c30055e6bee2d3a409b7f0dd2de56a21648824a8ca2d7a025f219598d9c",
+          "bytes": 242660,
           "width": 1080,
           "height": 2400,
           "format": "avif",
@@ -152,8 +152,8 @@
         },
         {
           "path": "walls/great-wave-thumb.webp",
-          "sha256": "115f015686259ec3079d10b587201bb0c7d85fa3e49462d3c6160b24444c30d4",
-          "bytes": 15204,
+          "sha256": "fa6089b6cec4279689ebb5e18ad111de34a56658f13bbabde9e4745a509ecd82",
+          "bytes": 14498,
           "width": 240,
           "height": 266,
           "format": "webp",
@@ -187,8 +187,8 @@
       "files": [
         {
           "path": "walls/wanderer-cover.avif",
-          "sha256": "4516d0d6fe4aaa75523c135da96b3c4df9014f63a4819fc2decf6f6ad0bea6b4",
-          "bytes": 94567,
+          "sha256": "ed09090817f120974f4b92d8ff523c3c29d0819e02c565a453e643b3f9e5f2cf",
+          "bytes": 65485,
           "width": 948,
           "height": 1048,
           "format": "avif",
@@ -196,8 +196,8 @@
         },
         {
           "path": "walls/wanderer-inner.avif",
-          "sha256": "89cde7ab20f7752baedbf2d6da3f1ae6a945fcbdc50af8d344b2bb9416b8e4f2",
-          "bytes": 265049,
+          "sha256": "7aa3b0c64184bb470e9cc0794a0bb01dff8ac8e29fd2affb69e9d2d9b035576a",
+          "bytes": 201830,
           "width": 1080,
           "height": 2400,
           "format": "avif",
@@ -240,8 +240,8 @@
       "files": [
         {
           "path": "walls/earthrise-cover.avif",
-          "sha256": "aacebd6811c9606e4ced9e32822b4d581e46fe61c596e7e0daf0006a828f8f06",
-          "bytes": 27251,
+          "sha256": "4e6b22150e4342ddb4b7c5bc137497539334535fe2a1a5d641ff5987d23ad9bd",
+          "bytes": 18035,
           "width": 948,
           "height": 1048,
           "format": "avif",
@@ -249,8 +249,8 @@
         },
         {
           "path": "walls/earthrise-inner.avif",
-          "sha256": "caa3d918be36437372f4f71bf7e6057be99ac4d3e97924cdb75e3f9bf4eea9b1",
-          "bytes": 63392,
+          "sha256": "3e0978b260df7b2d22fd4eeb22ff522c9534ba0e2358b939b2b5ed714e39b6ef",
+          "bytes": 46231,
           "width": 1080,
           "height": 2400,
           "format": "avif",
@@ -293,8 +293,8 @@
       "files": [
         {
           "path": "walls/blue-marble-cover.avif",
-          "sha256": "7633b5454d28cf41702fb515d84914ca5ec8268f3006d5fa92ad5b7f0a59ec8b",
-          "bytes": 115962,
+          "sha256": "9b7458e839fa10aab69d184717e2a901703c86d3d9ccc6a19a457e074dbc7bae",
+          "bytes": 74357,
           "width": 948,
           "height": 1048,
           "format": "avif",
@@ -302,8 +302,8 @@
         },
         {
           "path": "walls/blue-marble-inner.avif",
-          "sha256": "643e978df382965f30b976a6a158490bf05fbda437b3dc8764b4fe9b7f554103",
-          "bytes": 280123,
+          "sha256": "79c995d08c5d97f7ef3f09d94db972c477c1522b50c00d87bfbd5bde6853b4a0",
+          "bytes": 199597,
           "width": 1080,
           "height": 2400,
           "format": "avif",
@@ -311,8 +311,8 @@
         },
         {
           "path": "walls/blue-marble-thumb.webp",
-          "sha256": "45605616f43f592d5dd475f483ce0e75c4ccf8e676185b5ca58c485e9aadcc74",
-          "bytes": 9978,
+          "sha256": "ca3f3d743653d7b02b4929ff82c51f0b7ed7c0df247cd5d2a506f7a30646db17",
+          "bytes": 9580,
           "width": 240,
           "height": 266,
           "format": "webp",
@@ -346,8 +346,8 @@
       "files": [
         {
           "path": "walls/impression-sunrise-cover.avif",
-          "sha256": "5a41361f100c086951d1e2a547a073f69e5dcf26267cc93b6931b15413fa81ac",
-          "bytes": 146676,
+          "sha256": "4059b2cca37983b52b61d563d7eb320678c77ab56bf5aa8bd07a54c0f54fe01e",
+          "bytes": 96176,
           "width": 948,
           "height": 1048,
           "format": "avif",
@@ -355,8 +355,8 @@
         },
         {
           "path": "walls/impression-sunrise-inner.avif",
-          "sha256": "19351af1b5aa7ba90c0627819215aad5726df80c7c706115ae0180977f82d82f",
-          "bytes": 216380,
+          "sha256": "187fbf1615c89f0959f9a3816e1deeae9976263141f352ac47c44bbc9d799018",
+          "bytes": 168137,
           "width": 1080,
           "height": 2400,
           "format": "avif",
@@ -364,8 +364,8 @@
         },
         {
           "path": "walls/impression-sunrise-thumb.webp",
-          "sha256": "2cbecd350eaa187939ed46536edf236c1d049ec810b35193a4c1afb083fc086f",
-          "bytes": 5934,
+          "sha256": "d8f6ea1195105a977dfc0df2c2b8074a397f932b24f1a234148cd837c6b7500b",
+          "bytes": 5298,
           "width": 240,
           "height": 266,
           "format": "webp",
@@ -399,8 +399,8 @@
       "files": [
         {
           "path": "walls/starry-night-cover.avif",
-          "sha256": "54d38e096df87075968f4f846945d1c01a4d3325f70b513df230d198440bdb37",
-          "bytes": 215655,
+          "sha256": "6ff1c43ae85cb7c40419c34f123f0984735101a073b216de060a8d5b75f65521",
+          "bytes": 138260,
           "width": 948,
           "height": 1048,
           "format": "avif",
@@ -408,8 +408,8 @@
         },
         {
           "path": "walls/starry-night-inner.avif",
-          "sha256": "859ef1babbac16d20644f3df9523eeba5b27de72253b09cfab1ae99416b9e799",
-          "bytes": 412020,
+          "sha256": "6374b4f4a6229c1e96a084b04aee764d14e630355ccfcd1acb14b12c656e038a",
+          "bytes": 288408,
           "width": 1080,
           "height": 2400,
           "format": "avif",
@@ -417,8 +417,8 @@
         },
         {
           "path": "walls/starry-night-thumb.webp",
-          "sha256": "7d71c4c990462e8a43b8a19ed56e7df113b819320e2b7d7580dac9107fa80e40",
-          "bytes": 10750,
+          "sha256": "73b92879b2b262b69482ed545b49d0b91f38b2227c5ae3fdfa978bcafbb4b887",
+          "bytes": 10004,
           "width": 240,
           "height": 266,
           "format": "webp",
