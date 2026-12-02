@@ -33,7 +33,7 @@ VERSION="$(node -p "require(process.argv[1]).versionName" "$ROOT/version.json")"
 VERSION_CODE="$(node -p "require(process.argv[1]).versionCode" "$ROOT/version.json")"
 export ANDROID_HOME="$SDK"
 export ANDROID_SDK_ROOT="$SDK"
-EXPECTED_SIGNER="${LUMEN_SIGNER_SHA256:-83950a41a693671569b7498912da17a3a964dd82ec98ac247710d460d538c962}"
+EXPECTED_SIGNER="${LUMEN_SIGNER_SHA256:-a5da18d3b013127b4ee91c452baabf3effd740933ef2d1adebf395b2720509b8}"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
