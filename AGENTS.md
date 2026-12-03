@@ -62,7 +62,7 @@ they overlap with this agreement, the stricter rule wins.
 | Preview hostname | copy `.env.example` to `.env.local`; refresh it when the sandbox changes |
 | Build | `bun run build` (`vite build && node scripts/postbuild.mjs`) |
 | Typecheck | `bun run typecheck` (`tsc --noEmit`) |
-| All gates | `bun run verify:gates` (26 units, ≈245 s; `--tier=release\|faults`) |
+| All gates | `bun run verify:gates` (27 units, ≈245 s; `--tier=release\|faults`) |
 | Native JVM tests | `bun run verify:jvm` (28 tests) |
 | Mockup build + gate | `bun run mockup:build && bun run mockup:verify` |
 | Shade/flick, perf | `node scripts/verify-shade.mjs`, `node scripts/verify-perf.mjs` |

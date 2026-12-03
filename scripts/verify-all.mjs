@@ -96,6 +96,7 @@ const FAST_GATES = [
   { name: 'docs-metadata', cmd: ['node', 'scripts/verify-docs-metadata.mjs', '--release', releaseJson], timeoutMs: 60_000 },
   { name: 'site-budget', cmd: ['bun', 'run', 'verify:site-budget'], timeoutMs: 30_000 },
   { name: 'handoff-links', cmd: ['bun', 'run', 'verify:handoff-links'], timeoutMs: 15_000 },
+  { name: 'handoff-install', cmd: ['bun', 'run', 'verify:handoff-install'], timeoutMs: 15_000 },
   { name: 'mockup-gate', cmd: ['node', 'scripts/verify-mockup.mjs'], timeoutMs: 90_000 },
   { name: 'pin-gate', cmd: ['node', 'scripts/verify-pin.mjs'], timeoutMs: 90_000 },
   { name: 'perf-budget', cmd: ['node', 'scripts/verify-perf.mjs'], timeoutMs: 30_000 },

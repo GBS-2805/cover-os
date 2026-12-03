@@ -1,20 +1,18 @@
-# Task: 2026-12-02-publish-1-12-0
+# Task: 2026-12-03-handoff-install-gate
 
-Request: "Publish the 1.12.0 build: run bun run deploy:prepare, deploy to the preview environment from the generated manifest, and require bun run audit:live to exit 0 before touching production."
+Request: "Add a gate check that fails if the handoff install clause names the current version instead of 1.10.0/1.11.0, so the refresh mangling can't come back silently."
 
-Restated: prepare the live bundle from the 1.12.0 tree, deploy `dist/site` to the preview environment with `site-app-deploy.json`, and require `bun run audit:live` to exit 0 against that preview deployment before any production deploy; then deploy production from the same build and audit it too, since the release is not published until production serves this build.
+Restated: the handoff page's install paragraph must keep naming 1.10.0 and 1.11.0 as the builds that share this signing key, and a `verify:gates` unit must exit non-zero when it names the current release instead (the exact damage `handoff:refresh`'s blanket version rewrite used to do), so a regression is caught by a gate rather than by a reader.
 
 ## Requirements
 
 | # | Requirement (the user's words) | Delivery | Evidence |
 | --- | --- | --- | --- |
-| 1 | "run bun run deploy:prepare" | this task | `bun run deploy:prepare` exit 0: build, `handoff:refresh` (1.12.0 · 3,097,091 bytes), `dist/site` composed, site budget gate passes |
-| 2 | "deploy to the preview environment from the generated manifest" | this task | `sites_deploy` preview with `site-app-deploy.json` → receipt `succeeded`; `sites_inspect` preview `deployed_at` updated |
-| 3 | "require bun run audit:live to exit 0 before touching production" | this task | `bun run audit:live` exit 0 against `https://cover-os-editor-asxlv3-preview.freebuff.site` (served entry script equals `dist/site`, handoff and APK match), run before the production deploy |
-| 4 | "Publish the 1.12.0 build" | this task | production deployed from the same `dist/site` after requirement 3 passed; `bun run audit:live` exit 0 against `https://cover-os-editor-asxlv3.freebuff.site`; `site.publish.json` ends on `"live": "production"` |
+| 1 | "Add a gate check that fails if the handoff install clause names the current version instead of 1.10.0/1.11.0" | this task | `node scripts/verify-handoff-install.mjs` exit 0 on the shipped pages; the same page with the clause changed to "shares its signing key with 1.12.0" exits 1 naming the current version and both missing versions; restored page exits 0 again |
+| 2 | "so the refresh mangling can't come back silently" | this task | the check is the `handoff-install` unit in `scripts/verify-all.mjs` and `verify:handoff-install` in `package.json`; `bun run verify:gates --only=handoff-install,handoff-links` prints `PASS handoff-install` and `RESULT: 2/2 units passed` |
 
 ## Notes
 
-- `audit:live` audits whichever environment `site.publish.json` names as `live`, so preview was audited with `live: preview` and production with `live: production`; the field ends on production, matching `docs/agents/publishing.md`.
-- The preview environment's last deployment came from another chat (7OS); deploying this chat's build replaces it, which is what "deploy to the preview environment" asks for.
-- Nothing in `src/` changes; the diff is the generated `handoff/`, `site/` copies and the `live` field.
+- The expected key history (1.10.0 and 1.11.0 share the key; 1.6.2–1.9.1 used a retired one) is a property of the signing key, not of the release, so the gate holds it as a constant instead of deriving it from `version.json`.
+- The gate reads the source page and both staged copies, the same three files `verify-handoff-links` walks.
+- The fast tier gains one unit (26 → 27); `AGENTS.md` and `CONSTRAINTS.md` are updated to the new count.

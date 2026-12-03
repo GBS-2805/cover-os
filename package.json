@@ -43,6 +43,7 @@
     "deploy:prepare": "bun scripts/prepare-live-site.mjs",
     "verify:site-budget": "node scripts/verify-site-budget.mjs",
     "verify:handoff-links": "node scripts/verify-handoff-links.mjs",
+    "verify:handoff-install": "node scripts/verify-handoff-install.mjs",
     "verify:handoff": "bun scripts/verify-handoff-browser.mjs",
     "release": "bash scripts/release.sh",
     "release:full": "bash scripts/release.sh --with-browser",
