@@ -1,17 +1,19 @@
-# Task: 2026-12-03-cover-layout-followups
+# Task: 2026-12-03-cover-sheet-measurements
 
-Request: "The camera circles were traced by eye — confirm them against the second sheet, or take exact numbers from me, and fix the constants and gate if they're off. Also decide the dock: the sheet says y 820 but the code draws 826."
+Request: "The camera circles were traced by eye — confirm them against the second sheet, or take exact numbers from me, and fix the constants and gate if they're off. Also decide the dock: the sheet says y 820 but the code draws 826." — then: "I dont have the camera numbers so just put it over your image and match it"
 
-Restated: the two lens circles in `CAMERA` are a trace, not a measurement, so they need either a real confirmation against the second sheet or your numbers; the dock's top edge is the sheet's `y 820` against the code's `y 826`, and that one is a decision to make and land.
+Restated: stop eyeballing the sheet. Measure the sheet's own 948 × 1048 render and its `cover_grid.json` source, land the measured lens circles and dock box in `geometry.ts`, and pin them in the gate.
 
 ## Requirements
 
 | # | Requirement (the user's words) | Delivery | Evidence |
 | --- | --- | --- | --- |
-| 1 | "confirm them against the second sheet, or take exact numbers from me, and fix the constants and gate if they're off" | failed | the sheet labels the keep-out box (`x > 500, y > 815`) and the grid, not the circles, and the pasted image is not a file this session can measure — so `(648, 898)` / `(810, 898)` at radius 60 stay an unconfirmed trace until you send the numbers |
-| 2 | "decide the dock: the sheet says y 820 but the code draws 826" | this task | `DOCK.y` moved to the sheet's 820 (box `y 820–1002`, 46 px band), with `bun run verify:cover`, `bun run typecheck` and `bun run verify:gates` after the edit |
+| 1 | "confirm them against the second sheet … and fix the constants and gate if they're off" | this task | measured from `cover_grid_1x.png` (Drive file `1LsgeXfwcKg4k6xRlToXK36CVAEN4mQLJ`, 948 × 1048): ring edges x 582–698 / 742–858, y 860–976 → centres `(640, 918)` / `(800, 918)`, outer radius 58.5; `bun run verify:cover` pins them |
+| 2 | "decide the dock: the sheet says y 820 but the code draws 826" | this task | the sheet's own data says **826**: `cover_grid.json` dock `y 826` and the rendered panel measures 36–482 / 826–1008. My 820 came from misreading the label, so the dock is back at 826 with its 40 px band |
+| 3 | "just put it over your image and match it" | this task | `artifacts/cover-overlay.png` — the sheet PNG blended 50/50 over the rendered face at 948 × 1048, viewed: grid lines, dock panel and both rings land on the rendered ones |
 
 ## Notes
 
-- The dock follows the sheet rather than the prototype's 826: the sheet is the newest layout reference, it prints `DOCK x36 y820 446x182`, and the 6 px move keeps every slot, the panel's bottom-anchored growth and the `Edit cover` control working.
-- The camera row is open, not silently accepted: the traced pair is what the face paints today, and the gate pins it so a later correction is a visible edit rather than drift.
+- The sheet prints the keep-out box and the grid; the circles were only ever in the render, which is why the trace drifted 20 px. Measuring the PNG is the confirmation the user asked for.
+- A radius of 58.5 is the sheet's measured outer edge (117 px across), not a rounded design token; the gate pins the half-pixel so a future edit cannot quietly round it.
+- The sheet's printed dock label says `y820`, but its own drawing measures 36–482 / 826–1008 and `cover_grid.json` says 826. The label is the outlier, so the code keeps 826.

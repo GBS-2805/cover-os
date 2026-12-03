@@ -2,7 +2,7 @@
  * The cover face — the Cover OS canvas, painted from the repo's cover document.
  *
  * 948 × 1048, the block grid inset 36, the eight-slot dock in two rows of four at
- * y 820 and the two camera lenses in the bottom-right: every number comes from
+ * y 826 and the two camera lenses in the bottom-right: every number comes from
  * `geometry.ts` and every colour from `tokens.ts` through `--cover-*` properties,
  * so this component carries no value of its own.
  *

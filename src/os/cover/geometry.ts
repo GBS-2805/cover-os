@@ -32,29 +32,28 @@ export const GRID = {
 } as const
 
 /**
- * The camera. `box` is the printed keep-out (`x > 500, y > 815`); `lenses` are the
- * two circles the 948 × 1048 layout sheet draws inside it, and placement tests the
- * circles, so they are the authority.
+ * The camera. `box` is the sheet's keep-out (`x > 500, y > 815`, 448 × 233 in
+ * `cover_grid.json`); `lenses` are the two circles that sheet draws inside it, and
+ * placement tests the circles, so they are the authority.
  *
- * The sheet prints the box and the grid but not the circles, so the centres and the
- * radius are traced from it: that puts the pair higher and wider than the b87
- * prototype's `(640, 918)` / `(790, 918)` circles at radius 50, which sat low enough
- * to read as corner decoration rather than as the phone's two lenses.
- * Centres at y 898 sit below the grid's bottom edge (800) by design.
+ * The circles are measured, not traced: the sheet's own 948 × 1048 render
+ * (`cover_grid_1x.png`) puts their orange outer edges at x 582–698 and x 742–858,
+ * y 860–976 — centres `(640, 918)` and `(800, 918)`, outer radius 58.5 on a 113 px
+ * glass disc. Those centres sit below the grid's bottom edge (800) by design.
  */
 export const CAMERA = {
   box: { x: 500, y: 815 },
   lenses: [
-    { x: 648, y: 898, radius: 60 },
-    { x: 810, y: 898, radius: 60 },
+    { x: 640, y: 918, radius: 58.5 },
+    { x: 800, y: 918, radius: 58.5 },
   ],
 } as const
 
 /**
  * Bottom-left dock: eight apps in two rows of four by default, in the sheet's box
- * `x 36–482, y 820–1002`. 4 × 102.5 slots + 3 × 12 gaps = 446 wide, ending at
+ * `x 36–482, y 826–1008`. 4 × 102.5 slots + 3 × 12 gaps = 446 wide, ending at
  * x 482 so it clears the lens box at x 500; 2 × 73 rows + 12 gap + 2 × 12 padding
- * = 182 tall, which leaves the 46 px band under it.
+ * = 182 tall, which leaves the 40 px band under it.
  *
  * The arrangement is data, not a shape: `cols` and `rows` are the only two numbers
  * the slot arithmetic reads, so four across in one row, eight across, or three by
@@ -63,7 +62,7 @@ export const CAMERA = {
  */
 export const DOCK = {
   x: 36,
-  y: 820,
+  y: 826,
   width: 446,
   height: 182,
   cols: 4,
@@ -122,7 +121,7 @@ export function gridInset(): number {
   return GRID.x
 }
 
-/** Face band below the dock: 46 px with the default two rows, so content can round away. */
+/** Face band below the dock: 40 px with the default two rows, so content can round away. */
 export function bottomInset(): number {
   return FACE.height - (DOCK.y + DOCK.height)
 }
@@ -267,7 +266,7 @@ export function isUnderCamera(rect: Pick<Rect, 'left' | 'top'>): boolean {
  * Push a free rect clear of the camera, for blocks that are not grid-snapped.
  *
  * Leaving the box is not enough — the box begins at x 500 while the left lens
- * reaches back to x 588, so a rect can clear the box and still sit under glass.
+ * reaches back to x 582, so a rect can clear the box and still sit under glass.
  * The box move happens first (cheapest axis wins), then any lens still in contact
  * pushes the rect left of its circle. Returns the same object when the rect was
  * already clear, so callers can compare by identity for a no-op.

@@ -45,10 +45,9 @@ padding). Widget window 352 × 389 dp, min height 339 dp. Touch floor 44 × 44, 
 360 / 390, 40-block limit.
 
 **The camera is circles, not a box.** The b87 prototype places two lenses at `(640, 918)` and
-`(790, 918)`, radius 50. This repo now follows the newer 948 × 1048 layout sheet, which prints the
-same `x > 500, y > 815` keep-out and draws the pair higher and larger — `(648, 898)` and
-`(810, 898)`, radius 60, traced from that sheet because it labels the box and the grid but not the
-circles. The `x > 500, y > 815` keep-out is the prototype's summary of them, and its source says so:
+`(790, 918)`, radius 50. This repo follows the newer 948 × 1048 layout sheet, measured from its own
+render (`cover_grid_1x.png`): centres `(640, 918)` and `(800, 918)`, outer radius 58.5 on a 113 px
+glass disc. The `x > 500, y > 815` keep-out is the prototype's summary of them, and its source says so:
 that box starts below the grid (which ends at y 800), so no grid-aligned block can reach it.
 The test that actually runs before a block is placed is nearest-point distance to a lens
 centre `< radius`.
