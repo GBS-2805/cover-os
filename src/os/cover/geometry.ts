@@ -32,15 +32,21 @@ export const GRID = {
 } as const
 
 /**
- * The camera. `box` is the prototype's coarse keep-out and `lenses` are the two
- * circles it draws; placement tests the circles, so they are the authority.
- * Centres at y 918 sit below the grid's bottom edge (800) by design.
+ * The camera. `box` is the printed keep-out (`x > 500, y > 815`); `lenses` are the
+ * two circles the 948 × 1048 layout sheet draws inside it, and placement tests the
+ * circles, so they are the authority.
+ *
+ * The sheet prints the box and the grid but not the circles, so the centres and the
+ * radius are traced from it: that puts the pair higher and wider than the b87
+ * prototype's `(640, 918)` / `(790, 918)` circles at radius 50, which sat low enough
+ * to read as corner decoration rather than as the phone's two lenses.
+ * Centres at y 898 sit below the grid's bottom edge (800) by design.
  */
 export const CAMERA = {
   box: { x: 500, y: 815 },
   lenses: [
-    { x: 640, y: 918, radius: 50 },
-    { x: 790, y: 918, radius: 50 },
+    { x: 648, y: 898, radius: 60 },
+    { x: 810, y: 898, radius: 60 },
   ],
 } as const
 
@@ -261,7 +267,7 @@ export function isUnderCamera(rect: Pick<Rect, 'left' | 'top'>): boolean {
  * Push a free rect clear of the camera, for blocks that are not grid-snapped.
  *
  * Leaving the box is not enough — the box begins at x 500 while the left lens
- * reaches back to x 590, so a rect can clear the box and still sit under glass.
+ * reaches back to x 588, so a rect can clear the box and still sit under glass.
  * The box move happens first (cheapest axis wins), then any lens still in contact
  * pushes the rect left of its circle. Returns the same object when the rect was
  * already clear, so callers can compare by identity for a no-op.

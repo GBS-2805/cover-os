@@ -219,10 +219,10 @@ check(DOCK.x + DOCK.width === 482, 'the dock stops at x 482, clear of the lens b
 check(DOCK.cols === 4 && DOCK.rows === 2 && DOCK_SLOTS === 8, 'the dock defaults to eight apps in two rows of four')
 check(
   CAMERA.lenses.length === 2 &&
-    CAMERA.lenses[0].x === 640 &&
-    CAMERA.lenses[1].x === 790 &&
-    CAMERA.lenses.every((lens) => lens.y === 918 && lens.radius === 50),
-  'both lenses sit at y 918 with radius 50, at x 640 and x 790',
+    CAMERA.lenses[0].x === 648 &&
+    CAMERA.lenses[1].x === 810 &&
+    CAMERA.lenses.every((lens) => lens.y === 898 && lens.radius === 60),
+  'both lenses sit at y 898 with radius 60, at x 648 and x 810 — the layout sheet’s pair',
 )
 check(CAMERA.box.x === 500 && CAMERA.box.y === 815, 'the coarse keep-out box is x 500, y 815')
 check(!touchesCamera({ left: DOCK.x, top: DOCK.y, width: DOCK.width, height: DOCK.height }), 'the dock does not touch a lens')
@@ -736,8 +736,8 @@ check(
   'the fourth slot paints as the toggle the export ships, all four off',
 )
 check(
-  tally('data-cover-lens="') === 2 && faceMarkup.includes('data-cover-lens-x="640"') && faceMarkup.includes('data-cover-lens-x="790"') && faceMarkup.includes('data-cover-lens-radius="50"'),
-  'both lenses are painted where the phone has them',
+  tally('data-cover-lens="') === 2 && faceMarkup.includes('data-cover-lens-x="648"') && faceMarkup.includes('data-cover-lens-x="810"') && faceMarkup.includes('data-cover-lens-radius="60"'),
+  'both lenses are painted where the layout sheet puts them',
 )
 
 const paperFace = renderToStaticMarkup(createElement(CoverFace, { doc: { v: COVER_DOC_VERSION, bg: '#ECEAE2', blocks: [], dock: [] } }))

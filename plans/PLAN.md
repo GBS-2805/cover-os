@@ -1,17 +1,18 @@
-# Task: 2026-12-03-mockup-version-sync
+# Task: 2026-12-03-cover-camera-cutout
 
-Request: "Make the release pipeline bump mockups/studio-revamp/version.json and the version pin in scripts/verify-mockup.mjs with version.json, so a release can't leave the mockup gate demanding the old version again. Then we can get back to the app"
+Request: "check these two images, visually analyze them, these are the grid and layout order. camera cutout should match second one. its the most accurate rn"
 
-Restated: `version.json` is the only version source, so the mockup's own `version.json` and the gate's pinned expectation must be derived from it mechanically. `scripts/sync-mockup-version.mjs` does the rewrite, `release.sh` runs it before the first gate, and `mockup-gate` still fails if a tree was bumped without it.
+Restated: the two reference sheets (948 × 1048 canvas template; 6 × 6 grid with the dock and camera keep-out) are the layout truth, and the cover face's camera cutout must take the second sheet's geometry — two lenses inside the printed `x > 500, y > 815` keep-out, traced from that sheet — instead of the older prototype pair the face paints today.
 
 ## Requirements
 
 | # | Requirement (the user's words) | Delivery | Evidence |
 | --- | --- | --- | --- |
-| 1 | "Make the release pipeline bump mockups/studio-revamp/version.json" | this task | `scripts/sync-mockup-version.mjs` writes the name and code; `release.sh` runs it as its first step |
-| 2 | "and the version pin in scripts/verify-mockup.mjs with version.json" | this task | the pin is one `CANONICAL_VERSION` line the sync script rewrites from `version.json` |
-| 3 | "so a release can't leave the mockup gate demanding the old version again" | this task | root bumped to 1.13.0/26 → sync moved both files → root restored → sync moved both back with a clean diff; `mockup:verify` 35/35 |
+| 1 | "check these two images, visually analyze them" | this task | both read at 948 × 1048; the second sheet's printed numbers (margin 36, gap 14, dock 446 × 182 at y 820, keep-out x 500 / y 815) compared against `geometry.ts` in the report |
+| 2 | "these are the grid and layout order" | this task | `bun run verify:cover` pins grid 36 / 876 × 764 / 6 × 6 / gap 14 and the eight-slot 446 × 182 dock, which are the sheet's numbers |
+| 3 | "camera cutout should match second one" | this task | `CAMERA.lenses` set to the sheet's circles and pinned by `bun run verify:cover`; face screenshot at 948 × 1048 viewed |
 
 ## Notes
 
-- The pin stays a literal rather than being read from `version.json` at gate time: reading it would make the check compare the file to itself. Keeping it written-out lets `mockup-gate` catch a tree bumped by hand, while the release can no longer ship in that state.
+- The sheet prints the keep-out box and the grid but not the lens centres or radii, so those two circles are traced from the image; the constants carry that provenance in `geometry.ts`.
+- The dock stays at y 826 (bottom-anchored, 40 px band) while the sheet's label reads y 820. Moving it is a separate decision, not part of the cutout.

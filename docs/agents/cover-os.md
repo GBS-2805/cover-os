@@ -162,7 +162,9 @@ say so. What it adds:
 ## Invariants (from the handoff)
 
 1. Cover canvas **948 × 1048**, **6 × 6**, cell **134 × 116**, gap **14**.
-2. Camera keep-out `x > 500, y > 815` — nothing meaningful under the lens.
+2. Camera keep-out `x > 500, y > 815` — nothing meaningful under the lens. The two lenses are at
+   `(648, 898)` and `(810, 898)`, radius 60, traced from the 948 × 1048 layout sheet; the placement test
+   is nearest-point distance to a centre `< radius`, not the box.
 3. Dock bottom-left, **8** slots in **2 rows of 4**, `x 36–482`, `y 826–1008`. The b87 prototype's
    `DOCK_LEN = 4` in one 460 × 144 row is superseded by the spec's two-row dock; slots fill row-major and
    the arrangement stays configuration, not a shape the renderer hard-codes. The panel fits the rows it

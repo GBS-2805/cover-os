@@ -275,7 +275,7 @@ function GestureButton({ block, onGesture }: { block: CoverBlockDoc; onGesture: 
  * The one control the face carries of its own, so it never sits on a block: immediately right of the
  * dock, in the band the two-row dock leaves free. The dock's 182 px box ends 40 px above the face's
  * bottom edge, and a 44 px control does not fit in 40 px, so it sits beside the dock rather than
- * straddling its panel — still below the lens circles, which end at y 968. 44 px tall, quiet enough to
+ * straddling its panel — still below the lens circles, which end at y 958. 44 px tall, quiet enough to
  * ignore until someone looks for it.
  */
 const editPill: CSSProperties = {
