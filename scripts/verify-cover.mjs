@@ -210,11 +210,11 @@ check(near(gridSpan().width, 876) && near(gridSpan().height, 764), 'the grid spa
 check(gridInset() === 36, 'the grid sits 36 px in from the face edge')
 const last = cellRect(GRID.cols - 1, GRID.rows - 1)
 check(near(last.left + last.width, 912) && near(last.top + last.height, 800), 'the grid ends at x 912 and y 800')
-check(near(bottomInset(), 40) && near(FACE.height - (DOCK.y + DOCK.height), 40), 'the band below the two-row dock is 40 px, inside the 78 px corner radius')
+check(near(bottomInset(), 46) && near(FACE.height - (DOCK.y + DOCK.height), 46), 'the band below the two-row dock is 46 px, inside the 78 px corner radius')
 check(FACE.width === 948 && FACE.height === 1048, 'the face is 948 × 1048')
 
 /* 2. Dock and lens positions */
-check(DOCK.width === 446 && DOCK.y === 826 && DOCK.height === 182, 'the dock is the spec’s 446 × 182 box at y 826')
+check(DOCK.width === 446 && DOCK.y === 820 && DOCK.height === 182, 'the dock is the sheet’s 446 × 182 box at y 820')
 check(DOCK.x + DOCK.width === 482, 'the dock stops at x 482, clear of the lens box at x 500')
 check(DOCK.cols === 4 && DOCK.rows === 2 && DOCK_SLOTS === 8, 'the dock defaults to eight apps in two rows of four')
 check(
@@ -411,7 +411,7 @@ check(
   'a dock uses one row for the first four slots and two rows from the fifth',
 )
 check(
-  near(dockPanelHeight(4), 97) && near(dockPanelTop(4), 911) && near(dockPanelHeight(8), DOCK.height) && near(dockPanelTop(8), DOCK.y),
+  near(dockPanelHeight(4), 97) && near(dockPanelTop(4), 905) && near(dockPanelHeight(8), DOCK.height) && near(dockPanelTop(8), DOCK.y),
   'a four-slot dock is one 97 px row ending on the dock box’s bottom edge, and eight fills the 182 px box',
 )
 check(dockPanelHeight(0) === 0 && dockPanelTop(0) === DOCK.y + DOCK.height, 'an empty dock draws no panel')
@@ -728,7 +728,7 @@ check(faceMarkup.includes('data-render-image="wall-great-wave"') && faceMarkup.i
 const dockRowStyle = (markup) => markup.match(/data-cover-dock-row=""[^>]*style="([^"]*)"/)?.[1] ?? ''
 check(tally('data-cover-dock="') === 4 && migratedFace.dock.map((slot) => slot.name).join(',') === 'Me,Map,Fit,Tune', 'the dock paints four slots, in the migrated order')
 check(
-  /top:\s*911px/.test(dockRowStyle(faceMarkup)) && /height:\s*97px/.test(dockRowStyle(faceMarkup)),
+  /top:\s*905px/.test(dockRowStyle(faceMarkup)) && /height:\s*97px/.test(dockRowStyle(faceMarkup)),
   'the four-slot face draws one full row, not a panel with an empty second row',
 )
 check(
@@ -2152,8 +2152,8 @@ check(
   'all eight starter dock slots are real buttons that open their app',
 )
 check(
-  /top:\s*826px/.test(dockRowStyle(dockMarkup)) && /height:\s*182px/.test(dockRowStyle(dockMarkup)),
-  'the eight-slot face fills the whole 182 px dock box from y 826',
+  /top:\s*820px/.test(dockRowStyle(dockMarkup)) && /height:\s*182px/.test(dockRowStyle(dockMarkup)),
+  'the eight-slot face fills the whole 182 px dock box from y 820',
 )
 check(dockMarkup.includes('font-size:11px'), 'a real app name fits its dock label, where the prototype’s 26 px could not')
 const migratedDock = renderToStaticMarkup(createElement(CoverFace, { doc: migratedFace, apps: editorApps, onOpenApp: () => {} }))
@@ -2826,7 +2826,7 @@ check(
 )
 check(
   coverFaceTheme({ ...splitFillDoc, bgFill: { kind: 'gradient' } }).paper === COVER_THEMES.ink.paper &&
-    coverFaceTheme(splitFillDoc, { left: 36, top: 826, width: 446, height: 182 }).paper === COVER_THEMES.ink.paper,
+    coverFaceTheme(splitFillDoc, { left: 36, top: 820, width: 446, height: 182 }).paper === COVER_THEMES.ink.paper,
   'a one-tap gradient keeps the ink the face was resolved for, and the dock reads the fill at its own corner',
 )
 

@@ -33,7 +33,7 @@ explaining.
   `y > 815`). Safe margin: keep every item at least **36 px** from all screen edges (the corners are rounded).
 - Widgets sit on a **6 × 6 grid** inside `x 36–912`, `y 36–800` (**14 px gaps**, cells about **134 × 116**,
   card corners 34–40 px).
-- The dock sits bottom left (`x 36–482`, `y 826–1008`): **8 apps in 2 rows of 4**. The arrangement is
+- The dock sits bottom left (`x 36–482`, `y 820–1002`): **8 apps in 2 rows of 4**. The arrangement is
   configuration (`DOCK.cols` × `DOCK.rows` in `src/os/cover/geometry.ts`), so a face can change it later
   without touching the renderer.
 - Use the same safe margin in every theme and layout.
@@ -165,12 +165,12 @@ say so. What it adds:
 2. Camera keep-out `x > 500, y > 815` — nothing meaningful under the lens. The two lenses are at
    `(648, 898)` and `(810, 898)`, radius 60, traced from the 948 × 1048 layout sheet; the placement test
    is nearest-point distance to a centre `< radius`, not the box.
-3. Dock bottom-left, **8** slots in **2 rows of 4**, `x 36–482`, `y 826–1008`. The b87 prototype's
+3. Dock bottom-left, **8** slots in **2 rows of 4**, `x 36–482`, `y 820–1002`. The b87 prototype's
    `DOCK_LEN = 4` in one 460 × 144 row is superseded by the spec's two-row dock; slots fill row-major and
    the arrangement stays configuration, not a shape the renderer hard-codes. The panel fits the rows it
    fills — bottom-anchored, so four apps is one full 97 px row and eight is 182 px, never a half-empty row.
-   Bottom-anchoring is the point: it holds the dock's bottom edge and the 40 px band (and the `Edit cover`
-   control beside it) still while apps are added; anchoring at the top, `y 826`, would leave the empty space
+   Bottom-anchoring is the point: it holds the dock's bottom edge and the 46 px band (and the `Edit cover`
+   control beside it) still while apps are added; anchoring at the top, `y 820`, would leave the empty space
    below instead.
 4. Touch floor **44 × 44** in editor chrome. No clipped text, no horizontal overflow, at 360 px wide up.
 5. Touch and mouse events only — no custom pointer framework, no hover-only affordances.

@@ -51,10 +51,10 @@ export const CAMERA = {
 } as const
 
 /**
- * Bottom-left dock: eight apps in two rows of four by default, in the spec's box
- * `x 36–482, y 826–1008`. 4 × 102.5 slots + 3 × 12 gaps = 446 wide, ending at
+ * Bottom-left dock: eight apps in two rows of four by default, in the sheet's box
+ * `x 36–482, y 820–1002`. 4 × 102.5 slots + 3 × 12 gaps = 446 wide, ending at
  * x 482 so it clears the lens box at x 500; 2 × 73 rows + 12 gap + 2 × 12 padding
- * = 182 tall, which leaves the 40 px band under it.
+ * = 182 tall, which leaves the 46 px band under it.
  *
  * The arrangement is data, not a shape: `cols` and `rows` are the only two numbers
  * the slot arithmetic reads, so four across in one row, eight across, or three by
@@ -63,7 +63,7 @@ export const CAMERA = {
  */
 export const DOCK = {
   x: 36,
-  y: 826,
+  y: 820,
   width: 446,
   height: 182,
   cols: 4,
@@ -122,7 +122,7 @@ export function gridInset(): number {
   return GRID.x
 }
 
-/** Face band below the dock: 40 px with the default two rows, so content can round away. */
+/** Face band below the dock: 46 px with the default two rows, so content can round away. */
 export function bottomInset(): number {
   return FACE.height - (DOCK.y + DOCK.height)
 }
