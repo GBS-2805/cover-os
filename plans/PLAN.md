@@ -1,18 +1,17 @@
-# Task: 2026-12-03-full-gates
+# Task: 2026-12-03-mockup-version-sync
 
-Request: "Run bun run verify:gates in the background and report where it lands, so the new handoff-install unit is green in the full tier."
+Request: "Make the release pipeline bump mockups/studio-revamp/version.json and the version pin in scripts/verify-mockup.mjs with version.json, so a release can't leave the mockup gate demanding the old version again. Then we can get back to the app"
 
-Restated: run the whole fast tier — all 27 units, browser harness and the new `handoff-install` check included — detached with its output in a log, then report its exit status and the unit verdicts, so `handoff-install` is proven green alongside the rest rather than only under `--only=`.
+Restated: `version.json` is the only version source, so the mockup's own `version.json` and the gate's pinned expectation must be derived from it mechanically. `scripts/sync-mockup-version.mjs` does the rewrite, `release.sh` runs it before the first gate, and `mockup-gate` still fails if a tree was bumped without it.
 
 ## Requirements
 
 | # | Requirement (the user's words) | Delivery | Evidence |
 | --- | --- | --- | --- |
-| 1 | "Run bun run verify:gates in the background" | this task | `bun run verify:gates` started detached with `setsid nohup`, output in `/tmp/verify-gates-full-3.log`, polled until it exited |
-| 2 | "report where it lands" | this task | the log's `RESULT: 27/27 units passed in 290.6s (budget 420s)`, with every unit's `PASS` line reported as printed |
-| 3 | "so the new handoff-install unit is green in the full tier" | this task | `PASS handoff-install 0.2s` inside that same 27-unit run |
+| 1 | "Make the release pipeline bump mockups/studio-revamp/version.json" | this task | `scripts/sync-mockup-version.mjs` writes the name and code; `release.sh` runs it as its first step |
+| 2 | "and the version pin in scripts/verify-mockup.mjs with version.json" | this task | the pin is one `CANONICAL_VERSION` line the sync script rewrites from `version.json` |
+| 3 | "so a release can't leave the mockup gate demanding the old version again" | this task | root bumped to 1.13.0/26 → sync moved both files → root restored → sync moved both back with a clean diff; `mockup:verify` 35/35 |
 
 ## Notes
 
-- The tier's long pole is `browser-harness` (360 s timeout); a restore can leave Chromium uninstalled, which the harness reports as an invalid case rather than a pass.
-- The first run landed 26/27: `mockup-gate` failed because the restorable sandbox had no `mockups/studio-revamp/dist/mockup` build, and once rebuilt the gate's own pin still demanded `1.11.0`/24 — the 1.12.0 release updated neither the mockup's `version.json` nor the pin in `scripts/verify-mockup.mjs`. Both were brought to 1.12.0/25, `mockup:verify` went 35/35, and the tier rerun landed 27/27.
+- The pin stays a literal rather than being read from `version.json` at gate time: reading it would make the check compare the file to itself. Keeping it written-out lets `mockup-gate` catch a tree bumped by hand, while the release can no longer ship in that state.

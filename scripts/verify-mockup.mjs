@@ -14,6 +14,11 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const source = join(root, 'mockups/studio-revamp')
 const output = join(source, 'dist/mockup')
+// The mockup ships with the app, so the gate pins the release the tree was cut
+// from instead of trusting the file it is checking. scripts/release.sh runs
+// scripts/sync-mockup-version.mjs first, which rewrites this line from
+// version.json, so a cut release cannot leave the pin on the old version.
+const CANONICAL_VERSION = { versionName: '1.12.0', versionCode: 25 }
 const failures = []
 const passes = []
 
@@ -223,8 +228,14 @@ check('version is canonical', () => {
   const version = JSON.parse(read(join(root, 'version.json')))
   const sourceVersion = JSON.parse(read(join(source, 'version.json')))
   const outputVersion = JSON.parse(read(join(output, 'version.json')))
-  assert(version.versionName === '1.12.0', `expected versionName 1.12.0, got ${version.versionName}`)
-  assert(version.versionCode === 25, `expected versionCode 25, got ${version.versionCode}`)
+  assert(
+    version.versionName === CANONICAL_VERSION.versionName,
+    `expected versionName ${CANONICAL_VERSION.versionName}, got ${version.versionName}`,
+  )
+  assert(
+    version.versionCode === CANONICAL_VERSION.versionCode,
+    `expected versionCode ${CANONICAL_VERSION.versionCode}, got ${version.versionCode}`,
+  )
   assert(sourceVersion.versionName === version.versionName, 'source version.json drifted from root')
   assert(outputVersion.versionName === version.versionName, 'dist version.json drifted from root')
   assert(outputVersion.versionCode === version.versionCode, 'dist versionCode drifted from root')

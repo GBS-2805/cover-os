@@ -69,6 +69,9 @@ done
 export JAVA_HOME="$JDK"
 export PATH="$JDK/bin:$PATH"
 
+step "Sync: mockup version"
+ok "$(node scripts/sync-mockup-version.mjs)"
+
 step "Gate: TypeScript project"
 bun run typecheck
 ok "typecheck clean"

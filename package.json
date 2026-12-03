@@ -40,6 +40,7 @@
     "audit:live": "bun scripts/audit-live.mjs",
     "audit:studio": "bun scripts/audit-live.mjs --with-browser",
     "handoff:refresh": "bun scripts/refresh-handoff.mjs",
+    "version:sync": "node scripts/sync-mockup-version.mjs",
     "deploy:prepare": "bun scripts/prepare-live-site.mjs",
     "verify:site-budget": "node scripts/verify-site-budget.mjs",
     "verify:handoff-links": "node scripts/verify-handoff-links.mjs",
