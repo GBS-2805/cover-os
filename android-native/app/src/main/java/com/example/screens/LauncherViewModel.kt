@@ -659,6 +659,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun handleCoverQuickAction(action: String) {
         when (action.lowercase()) {
+            "home" -> navigateTo(AppDestination.HOME)
             "set" -> navigateTo(AppDestination.SETTINGS)
             "torch" -> toggleTorch()
             "tune" -> {

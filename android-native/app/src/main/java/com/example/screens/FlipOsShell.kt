@@ -466,6 +466,7 @@ private fun InstalledAppsDrawerSheet(
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
             ) {
                 listOf(
+                    "Home" to FlipGlyph.HOME,
                     "Cam" to FlipGlyph.CAMERA,
                     "Me" to FlipGlyph.HOME,
                     "Net" to FlipGlyph.STUDIO,
@@ -476,6 +477,10 @@ private fun InstalledAppsDrawerSheet(
                     Row(
                         modifier = Modifier
                             .weight(1f)
+                            .then(
+                                if (action == "Home") Modifier.testTag("apps_drawer_home_btn")
+                                else Modifier
+                            )
                             .height(44.dp)
                             .clip(RoundedCornerShape(12.dp))
                             .background(if (isLit) lumen.pillActiveBg else lumen.card)

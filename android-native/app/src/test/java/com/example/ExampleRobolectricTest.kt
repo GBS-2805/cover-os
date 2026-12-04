@@ -125,7 +125,12 @@ class ExampleRobolectricTest {
 
     composeRule.onNodeWithTag("cover_swipe_surface").performTouchInput { swipeUp() }
     step(480L)
-    composeRule.onNodeWithTag("apps_drawer_close_btn").assertIsDisplayed().performClick()
+    // The drawer's quick row carries a labeled Home tile, so Cover Play has a
+    // visible exit to Main Home that does not run through Settings.
+    composeRule.onNodeWithTag("apps_drawer_close_btn").assertIsDisplayed()
+    composeRule.onNodeWithTag("apps_drawer_home_btn").assertIsDisplayed().performClick()
+    step(480L)
+    composeRule.onNodeWithTag("home_dock_cover").assertIsDisplayed().performClick()
     step(480L)
     composeRule.onNodeWithTag("cover_dock_tips").assertIsDisplayed()
   }
