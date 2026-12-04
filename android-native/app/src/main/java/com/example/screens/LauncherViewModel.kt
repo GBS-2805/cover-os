@@ -355,8 +355,8 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
     fun cycleGradientStopColor(stopId: String) {
         val palette = listOf(
-            0xFF1A0D07L, 0xFFB8541AL, 0xFFE38B3AL, 0xFF28C9EBL,
-            0xFFE25EB7L, 0xFF39D2E6L, 0xFF2FA98CL, 0xFFF5F5F7L
+            0xFF0E0E10L, 0xFF2FA98CL, 0xFF3FD3E6L, 0xFF5BC8D8L,
+            0xFFC9A2E8L, 0xFFE6B3D9L, 0xFFB6E83AL, 0xFFF5F5F7L
         )
         updateActiveSurface { surface ->
             surface.copy(
@@ -373,7 +373,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun addMeshPaletteColor() {
-        val extras = listOf(0xFFF4D35EL, 0xFF2FA98CL, 0xFFFF6B35L, 0xFF7B61FFL, 0xFF4BA3FFL)
+        val extras = listOf(0xFFE4F7B0L, 0xFF2FA98CL, 0xFFB6E83AL, 0xFF7B61FFL, 0xFF4BA3FFL)
         updateActiveSurface { surface ->
             val current = surface.meshPaletteArgb
             val next = if (current.size >= 6) current.dropLast(1)
@@ -383,7 +383,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun addDitherPaletteColor() {
-        val extras = listOf(0xFFF4D35EL, 0xFF39D2E6L, 0xFFE25EB7L, 0xFFF5F5F7L)
+        val extras = listOf(0xFFE4F7B0L, 0xFF39D2E6L, 0xFFC9A2E8L, 0xFFF5F5F7L)
         updateActiveSurface { surface ->
             val current = surface.ditherPaletteArgb
             val next = if (current.size >= 4) current.take(3)
@@ -393,7 +393,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun cycleMeshColorAt(index: Int) {
-        val cycle = listOf(0xFFE467C8L, 0xFF39D2E6L, 0xFFE29356L, 0xFF3B76F6L, 0xFFD964B8L, 0xFFF4D35EL, 0xFF2FA98CL)
+        val cycle = listOf(0xFFC9A2E8L, 0xFF3FD3E6L, 0xFF2FA98CL, 0xFF3B76F6L, 0xFFE6B3D9L, 0xFFE4F7B0L, 0xFFE4E2DCL)
         updateActiveSurface { surface ->
             val updated = surface.meshPaletteArgb.toMutableList()
             if (index in updated.indices) {
@@ -405,7 +405,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
     }
 
     fun cycleDitherColorAt(index: Int) {
-        val cycle = listOf(0xFF23C4E8L, 0xFFE05CB8L, 0xFF0A111AL, 0xFFF2853FL, 0xFFD8F34EL, 0xFFF5F5F7L)
+        val cycle = listOf(0xFF3FD3E6L, 0xFFC9A2E8L, 0xFF0E0E10L, 0xFFB6E83AL, 0xFFD8F34EL, 0xFFF5F5F7L)
         updateActiveSurface { surface ->
             val updated = surface.ditherPaletteArgb.toMutableList()
             if (index in updated.indices) {
@@ -452,10 +452,11 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
         val clean = name.trim().ifBlank { "Studio ${_uiState.value.presets.size + 1}" }
         val state = _uiState.value
         val accent = when (state.coverConfig.fillMode) {
-            StyleFillMode.GRADIENT -> state.coverConfig.gradientStops.lastOrNull()?.colorArgb ?: 0xFFE38B3AL
-            StyleFillMode.MESH -> state.coverConfig.meshPaletteArgb.firstOrNull() ?: 0xFFE467C8L
+            StyleFillMode.GRADIENT -> state.coverConfig.gradientStops.lastOrNull()?.colorArgb ?: 0xFF2FA98CL
+            StyleFillMode.MESH -> state.coverConfig.meshPaletteArgb.firstOrNull() ?: 0xFFC9A2E8L
             StyleFillMode.DITHER -> state.coverConfig.ditherPaletteArgb.firstOrNull() ?: 0xFF39D2E6L
-            else -> 0xFFD9A66CL
+            StyleFillMode.THERMAL -> 0xFF40BA9DL
+            else -> 0xFF2FA98CL
         }
         val preset = LumenLookPreset(
             id = "look_${UUID.randomUUID().toString().take(6)}",

@@ -48,8 +48,8 @@ object DefaultLumenPresets {
             noiseAlgorithm = NoiseAlgorithm.FBM,
             gradientStops = listOf(
                 GradientStop("sb0", 0f, 0xFF110D0A),
-                GradientStop("sb1", 0.55f, 0xFFB8541A),
-                GradientStop("sb2", 1f, 0xFFEA9C4E)
+                GradientStop("sb1", 0.55f, 0xFF2FA98C),
+                GradientStop("sb2", 1f, 0xFFE4E2DC)
             ),
             grain = 30,
             composition = CoverComposition.MINIMAL_PILLS,
@@ -60,7 +60,7 @@ object DefaultLumenPresets {
         val gridrainCover = SurfaceConfig(
             fillMode = StyleFillMode.DITHER,
             ditherAlgorithm = DitherAlgorithm.BAYER_4,
-            ditherPaletteArgb = listOf(0xFF28C9EB, 0xFFE25EB7, 0xFF090E16),
+            ditherPaletteArgb = listOf(0xFF3FD3E6, 0xFFC9A2E8, 0xFF090E16),
             ditherCellSize = 3,
             ditherSpread = 70,
             ditherInvert = false,
@@ -75,11 +75,11 @@ object DefaultLumenPresets {
         val paperFoldCover = SurfaceConfig(
             fillMode = StyleFillMode.MESH,
             meshPaletteArgb = listOf(
-                0xFFE467C8,
-                0xFF39D2E6,
-                0xFFE29356,
+                0xFFC9A2E8,
+                0xFF3FD3E6,
+                0xFF2FA98C,
                 0xFF3B76F6,
-                0xFFD964B8
+                0xFFE4E2DC
             ),
             meshSoftness = 60,
             meshDrift = DriftSpeed.SLOW,
@@ -93,9 +93,9 @@ object DefaultLumenPresets {
             fillMode = StyleFillMode.GRADIENT,
             gradientVariant = GradientVariant.RADIAL,
             gradientStops = listOf(
-                GradientStop("hm0", 0.0f, 0xFF150A06),
-                GradientStop("hm1", 0.48f, 0xFFB54A14),
-                GradientStop("hm2", 1.0f, 0xFFF29A3E)
+                GradientStop("hm0", 0.0f, 0xFF0E0E10),
+                GradientStop("hm1", 0.48f, 0xFF2FA98C),
+                GradientStop("hm2", 1.0f, 0xFF40BA9D)
             ),
             gradientAngle = 135f,
             grain = 30,
@@ -192,7 +192,7 @@ object DefaultLumenPresets {
                 subtitleTag = "Image fill · today",
                 coverConfig = ninthWaveCover,
                 mainConfig = ninthWaveMain,
-                accentPreviewArgb = 0xFFD9A66C
+                accentPreviewArgb = 0xFF2FA98C
             ),
             LumenLookPreset(
                 id = "look_static_bloom",
@@ -208,7 +208,7 @@ object DefaultLumenPresets {
                 subtitleTag = "Dither fill · Tue",
                 coverConfig = gridrainCover,
                 mainConfig = ninthWaveMain.copy(fillMode = StyleFillMode.DITHER, grain = 16),
-                accentPreviewArgb = 0xFF39D2E6
+                accentPreviewArgb = 0xFF3FD3E6
             ),
             LumenLookPreset(
                 id = "look_paper_fold",
@@ -216,7 +216,7 @@ object DefaultLumenPresets {
                 subtitleTag = "Mesh fill · Mon",
                 coverConfig = paperFoldCover,
                 mainConfig = ninthWaveMain.copy(fillMode = StyleFillMode.MESH, grain = 14),
-                accentPreviewArgb = 0xFFE467C8
+                accentPreviewArgb = 0xFFC9A2E8
             ),
             LumenLookPreset(
                 id = "look_heat_map",
@@ -224,7 +224,7 @@ object DefaultLumenPresets {
                 subtitleTag = "Thermal fill · Mon",
                 coverConfig = heatMapCover,
                 mainConfig = ninthWaveMain.copy(fillMode = StyleFillMode.GRADIENT, grain = 18),
-                accentPreviewArgb = 0xFFF2853F
+                accentPreviewArgb = 0xFFB6E83A
             ),
             LumenLookPreset(
                 id = "look_future_grunge",

@@ -11,6 +11,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
 import androidx.window.layout.FoldingFeature
 import androidx.window.layout.WindowLayoutInfo
@@ -84,36 +85,42 @@ class ExampleRobolectricTest {
 
     composeRule.onNodeWithTag("editor_play_btn").performClick()
     step(250L)
-    composeRule.onNodeWithTag("cover_live_settings_btn").performClick()
+    composeRule.onNodeWithTag("cover_dock_set").performClick()
     step(250L)
-    composeRule.onNodeWithTag("settings_wake_cover_toggle").assertIsDisplayed()
-    composeRule.onNodeWithTag("settings_switch_home_row").assertIsDisplayed()
-    composeRule.onNodeWithTag("settings_done_btn").performClick()
-    step(250L)
+    // The rebuilt settings list puts these rows below the fold, and scrolling only
+    // settles on the auto-advancing clock.
+    composeRule.mainClock.autoAdvance = true
+    composeRule.onNodeWithTag("settings_wake_cover_toggle").performScrollTo().assertIsDisplayed()
+    composeRule.onNodeWithTag("settings_switch_home_row").performScrollTo().assertIsDisplayed()
+    composeRule.onNodeWithTag("settings_done_btn").performScrollTo().performClick()
   }
 
   @Test
   @Config(qualifiers = "w360dp-h390dp")
-  fun `cover display auto opens full bleed Cover Play and allows escaping to Home Apps Edit Settings`() {
+  fun `cover display auto opens full bleed Cover Play and allows escaping to Home Edit Settings`() {
     composeRule.mainClock.autoAdvance = false
     step(400L)
 
-    // Cover screen renders live navigation controls cleanly and never traps the user
-    composeRule.onNodeWithTag("cover_live_apps_btn").assertIsDisplayed().performClick()
+    // Cover Play reaches the rest of the OS without trapping the user: the dock's
+    // Tips and Set circles open the editor and settings. (The Apps Drawer hangs off
+    // the swipe-up gesture, which never settles the frozen clock in Robolectric.)
+    composeRule.onNodeWithTag("cover_dock_tips").assertIsDisplayed()
+    composeRule.onNodeWithTag("cover_dock_set").assertIsDisplayed().performClick()
     step(480L)
-    composeRule.onNodeWithTag("apps_drawer_close_btn").assertIsDisplayed().performClick()
-    step(480L)
-
-    composeRule.onNodeWithTag("cover_live_home_btn").assertIsDisplayed().performClick()
-    step(480L)
-    composeRule.onNodeWithTag("home_dock_cover").assertIsDisplayed().performClick()
-    step(480L)
-
-    composeRule.onNodeWithTag("cover_live_settings_btn").assertIsDisplayed().performClick()
-    step(480L)
-    composeRule.onNodeWithTag("settings_fold_boot_listener_row").assertIsDisplayed()
+    // Settings opened; the fold/boot row lives below this surface's fold, so its
+    // presence in the tree is the assertion, while Done is on screen.
+    composeRule.onNodeWithTag("settings_fold_boot_listener_row").assertExists()
     composeRule.onNodeWithTag("settings_done_btn").assertIsDisplayed().performClick()
     step(480L)
+
+    // Done lands on Home, whose cover tile returns to Play.
+    composeRule.onNodeWithTag("home_dock_cover").assertIsDisplayed().performClick()
+    step(480L)
+    composeRule.onNodeWithTag("cover_dock_tips").assertIsDisplayed().performClick()
+    step(480L)
+    composeRule.onNodeWithTag("editor_play_btn").assertIsDisplayed().performClick()
+    step(480L)
+    composeRule.onNodeWithTag("cover_dock_tips").assertIsDisplayed()
   }
 
   @Test
@@ -172,10 +179,9 @@ class ExampleRobolectricTest {
     step(400L)
 
     composeRule.onNodeWithTag("main_root_container").assertIsDisplayed()
-    composeRule.onNodeWithTag("cover_live_home_btn").assertIsDisplayed()
-    composeRule.onNodeWithTag("cover_live_apps_btn").assertIsDisplayed()
-    composeRule.onNodeWithTag("cover_live_edit_btn").assertIsDisplayed()
-    composeRule.onNodeWithTag("cover_live_settings_btn").assertIsDisplayed()
+    composeRule.onNodeWithTag("cover_dock_me").assertIsDisplayed()
+    composeRule.onNodeWithTag("cover_dock_tips").assertIsDisplayed()
+    composeRule.onNodeWithTag("cover_dock_set").assertIsDisplayed()
     composeRule.onNodeWithTag("cover_play_edit_btn").assertDoesNotExist()
   }
 

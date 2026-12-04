@@ -340,8 +340,8 @@ fun LumenSurfaceBackdrop(
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     val stops = config.gradientStops.sortedBy { it.position }.ifEmpty {
                         listOf(
-                            com.example.faces.GradientStop("a", 0f, 0xFF1A0D07),
-                            com.example.faces.GradientStop("b", 1f, 0xFFE38B3A)
+                            com.example.faces.GradientStop("a", 0f, 0xFF0E0E10),
+                            com.example.faces.GradientStop("b", 1f, 0xFF2FA98C)
                         )
                     }
                     val colorStops = stops.map {
@@ -434,7 +434,7 @@ fun LumenSurfaceBackdrop(
             StyleFillMode.MESH -> {
                 val meshColors = config.meshPaletteArgb.map {
                     applySaturation(Color(it.toInt()), monochrome)
-                }.ifEmpty { listOf(Color(0xFFE467C8), Color(0xFF39D2E6), Color(0xFF3B76F6)) }
+                }.ifEmpty { listOf(Color(0xFFC9A2E8), Color(0xFF3FD3E6), Color(0xFF3B76F6)) }
                 val softness = (config.meshSoftness / 100f).coerceIn(0.15f, 1f)
                 Canvas(modifier = Modifier.fillMaxSize()) {
                     drawRect(Color(0xFF0A0B0F))
@@ -461,6 +461,23 @@ fun LumenSurfaceBackdrop(
                             radius = rad
                         )
                     }
+                }
+            }
+
+            StyleFillMode.THERMAL -> {
+                Canvas(modifier = Modifier.fillMaxSize()) {
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            listOf(
+                                Color(0xFF0B2777),
+                                Color(0xFF2C4898),
+                                Color(0xFF3854A4),
+                                Color(0xFF40BA9D)
+                            )
+                        ),
+                        topLeft = Offset.Zero,
+                        size = size
+                    )
                 }
             }
 
@@ -622,7 +639,7 @@ private fun renderNoiseBitmap(config: SurfaceConfig): Bitmap {
     val stops = config.gradientStops.sortedBy { it.position }
     val cDark = stops.firstOrNull()?.let { Color(it.colorArgb.toInt()) } ?: Color(0xFF120B08)
     val cMid = stops.getOrNull(stops.size / 2)?.let { Color(it.colorArgb.toInt()) } ?: Color(0xFFAD4E19)
-    val cBright = stops.lastOrNull()?.let { Color(it.colorArgb.toInt()) } ?: Color(0xFFE38B3A)
+    val cBright = stops.lastOrNull()?.let { Color(it.colorArgb.toInt()) } ?: Color(0xFF2FA98C)
 
     for (y in 0 until h) {
         val ny = y / h.toFloat()
@@ -706,10 +723,10 @@ private fun renderDitherBitmap(config: SurfaceConfig): Bitmap {
     val pixels = IntArray(w * h)
 
     val pal = config.ditherPaletteArgb.map { Color(it.toInt()) }.ifEmpty {
-        listOf(Color(0xFF28C9EB), Color(0xFFE25EB7), Color(0xFF090E16))
+        listOf(Color(0xFF3FD3E6), Color(0xFFC9A2E8), Color(0xFF090E16))
     }
     val c0 = if (config.ditherInvert) pal.last() else pal.first()
-    val c1 = pal.getOrElse(1) { Color(0xFFE25EB7) }
+    val c1 = pal.getOrElse(1) { Color(0xFFC9A2E8) }
     val c2 = if (config.ditherInvert) pal.first() else pal.last()
     val spread = (config.ditherSpread / 100f).coerceIn(0.1f, 1.2f)
 

@@ -294,7 +294,7 @@ fun LumenEditorScreen(
                                                     StyleFillMode.GRADIENT,
                                                     StyleFillMode.NOISE,
                                                     StyleFillMode.DITHER,
-                                                    StyleFillMode.IMAGE -> CoverComposition.MINIMAL_PILLS
+                                                    StyleFillMode.IMAGE, StyleFillMode.THERMAL -> CoverComposition.MINIMAL_PILLS
                                                     StyleFillMode.SOLID -> s.composition
                                                 }
                                             } else s.composition

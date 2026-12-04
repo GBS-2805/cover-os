@@ -25,6 +25,7 @@ enum class StyleFillMode(val label: String) {
     GRADIENT("Gradient"),
     MESH("Mesh"),
     NOISE("Noise"),
+    THERMAL("Thermal"),
     DITHER("Dither"),
     IMAGE("Image")
 }
@@ -212,17 +213,17 @@ data class SurfaceConfig(
     val solidColorArgb: Long = 0xFF14161A,
     val gradientVariant: GradientVariant = GradientVariant.RADIAL,
     val gradientStops: List<GradientStop> = listOf(
-        GradientStop("s0", 0.0f, 0xFF1A0D07),
-        GradientStop("s1", 0.52f, 0xFFB8541A),
-        GradientStop("s2", 1.0f, 0xFFE38B3A)
+        GradientStop("s0", 0.0f, 0xFF0E0E10),
+        GradientStop("s1", 0.52f, 0xFF2FA98C),
+        GradientStop("s2", 1.0f, 0xFFE4E2DC)
     ),
     val gradientAngle: Float = 135f,
     val meshPaletteArgb: List<Long> = listOf(
-        0xFFE467C8,
-        0xFF39D2E6,
-        0xFFE29356,
+        0xFF3FD3E6,
+        0xFF2FA98C,
+        0xFFC9A2E8,
         0xFF3B76F6,
-        0xFFD964B8
+        0xFFE4E2DC
     ),
     val meshSoftness: Int = 60,
     val meshDrift: DriftSpeed = DriftSpeed.SLOW,
@@ -230,9 +231,9 @@ data class SurfaceConfig(
     val noiseScale: Int = 48,
     val ditherAlgorithm: DitherAlgorithm = DitherAlgorithm.BAYER_4,
     val ditherPaletteArgb: List<Long> = listOf(
-        0xFF23C4E8,
-        0xFFE05CB8,
-        0xFF0A111A
+        0xFF3FD3E6,
+        0xFFC9A2E8,
+        0xFF0E0E10
     ),
     val ditherCellSize: Int = 3,
     val ditherSpread: Int = 70,

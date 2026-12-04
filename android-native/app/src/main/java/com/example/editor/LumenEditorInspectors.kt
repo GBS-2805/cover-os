@@ -172,6 +172,37 @@ fun LumenStyleInspector(
         }
 
         when (config.fillMode) {
+            StyleFillMode.THERMAL -> {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text("Ramp", fontFamily = SpaceGroteskFontFamily, fontSize = 12.sp, color = lumen.inkSecondary)
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(22.dp)
+                            .clip(CircleShape)
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(
+                                        Color(0xFF0B2777),
+                                        Color(0xFF2C4898),
+                                        Color(0xFF3854A4),
+                                        Color(0xFF40BA9D)
+                                    )
+                                )
+                            )
+                    )
+                }
+                LumenLabeledSlider(
+                    label = "Grain",
+                    valueText = "${config.grain}",
+                    value = config.grain / 100f,
+                    onValueChange = { onUpdateGrain((it * 100).roundToInt()) }
+                )
+            }
             StyleFillMode.SOLID -> {
                 val solids = listOf(0xFF0A0B0DL, 0xFF16181DL, 0xFF1F1612L, 0xFF0F1B1CL, 0xFF1C1726L, 0xFFEFECE6L)
                 Row(
@@ -210,7 +241,7 @@ fun LumenStyleInspector(
                         val active = config.gradientVariant == variant
                         val stops = config.gradientStops.sortedBy { it.position }
                             .map { Color(it.colorArgb.toInt()) }
-                            .ifEmpty { listOf(Color(0xFF1A0D07), Color(0xFFE38B3A)) }
+                            .ifEmpty { listOf(Color(0xFF0E0E10), Color(0xFF2FA98C)) }
                         Box(
                             modifier = Modifier
                                 .weight(1f)
@@ -449,7 +480,7 @@ fun LumenStyleInspector(
                     onValueChange = { onUpdateDitherCellSize((1 + it * 7f).roundToInt().coerceIn(1, 8)) }
                 )
                 LumenLabeledSlider(
-                    label = "Spread",
+                    label = "Density",
                     valueText = "${config.ditherSpread}%",
                     value = config.ditherSpread / 100f,
                     onValueChange = { onUpdateDitherSpread((it * 100).roundToInt()) }
@@ -702,7 +733,7 @@ private fun InteractiveGradientStopBar(
     val lumen = FlipTheme.lumen
     val stops = config.gradientStops.sortedBy { it.position }
     val brushStops = stops.map { it.position.coerceIn(0f, 1f) to Color(it.colorArgb.toInt()) }
-        .ifEmpty { listOf(0f to Color.Black, 1f to Color(0xFFE38B3A)) }
+        .ifEmpty { listOf(0f to Color.Black, 1f to Color(0xFF2FA98C)) }
 
     Box(
         modifier = Modifier
@@ -1120,7 +1151,7 @@ fun LumenPieceDetailInspector(
 
         when (detailTab) {
             PieceDetailTab.FILL -> {
-                val tints = listOf(0xFFF5F5F7L, 0xFFF29E4CL, 0xFF39D2E6L, 0xFFE467C8L, 0xFFD8F34EL)
+                val tints = listOf(0xFFF5F5F7L, 0xFFB6E83AL, 0xFF39D2E6L, 0xFFC9A2E8L, 0xFFD8F34EL)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(10.dp),

@@ -34,6 +34,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
@@ -146,6 +148,151 @@ fun LumenSettingsScreen(
                     }
                 }
 
+                SettingsSectionHeader("LOOK")
+                SettingsGroupCard {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        StyleFillMode.entries.forEach { mode ->
+                            val active = settings.coverDefaultFill == mode
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .height(30.dp)
+                                    .clip(RoundedCornerShape(8.dp))
+                                    .background(fillSwatchBrush(mode))
+                                    .border(
+                                        if (active) 2.dp else 0.75.dp,
+                                        if (active) lumen.pillActiveBg else lumen.hairline,
+                                        RoundedCornerShape(8.dp)
+                                    )
+                                    .springClickable { onUpdateSettings { it.copy(coverDefaultFill = mode) } }
+                            )
+                        }
+                    }
+
+                    SettingsCycleRow(
+                        label = "Cover default fill",
+                        value = settings.coverDefaultFill.label,
+                        onClick = {
+                            val all = StyleFillMode.entries
+                            val next = all[(all.indexOf(settings.coverDefaultFill) + 1) % all.size]
+                            onUpdateSettings { it.copy(coverDefaultFill = next) }
+                        }
+                    )
+                    SettingsCycleRow(
+                        label = "Main default fill",
+                        value = settings.mainDefaultFill.label,
+                        onClick = {
+                            val all = StyleFillMode.entries
+                            val next = all[(all.indexOf(settings.mainDefaultFill) + 1) % all.size]
+                            onUpdateSettings { it.copy(mainDefaultFill = next) }
+                        }
+                    )
+                    SettingsToggleRow(
+                        label = "Start monochrome",
+                        checked = settings.startMonochrome,
+                        onCheckedChange = { v -> onUpdateSettings { it.copy(startMonochrome = v) } },
+                        testTag = "settings_monochrome_toggle"
+                    )
+                    SettingsToggleRow(
+                        label = "Inherit to Main",
+                        checked = settings.inheritToMain,
+                        onCheckedChange = { v -> onUpdateSettings { it.copy(inheritToMain = v) } },
+                        testTag = "settings_inherit_main_toggle",
+                        showDivider = false
+                    )
+                }
+
+                SettingsSectionHeader("MOTION")
+                SettingsGroupCard {
+                    SettingsCycleRow(
+                        label = "Motion level",
+                        value = settings.motionLevel,
+                        onClick = {
+                            val opts = listOf("Full", "Reduced", "Off")
+                            val next = opts[(opts.indexOf(settings.motionLevel) + 1) % opts.size]
+                            onUpdateSettings { it.copy(motionLevel = next) }
+                        }
+                    )
+                    SettingsToggleRow(
+                        label = "Motion on AOD",
+                        checked = settings.motionOnAod,
+                        onCheckedChange = { v -> onUpdateSettings { it.copy(motionOnAod = v) } },
+                        testTag = "settings_motion_aod_toggle"
+                    )
+                    SettingsCycleRow(
+                        label = "Motion speed",
+                        value = "${settings.motionSpeedPercent}%",
+                        onClick = {
+                            val opts = listOf(75, 100, 125, 150)
+                            val next = opts[(opts.indexOf(settings.motionSpeedPercent) + 1) % opts.size]
+                            onUpdateSettings { it.copy(motionSpeedPercent = next) }
+                        },
+                        showDivider = false
+                    )
+                }
+
+                SettingsSectionHeader("DATA")
+                SettingsGroupCard {
+                    SettingsCycleRow(
+                        label = "Freshness",
+                        value = settings.freshness,
+                        onClick = {
+                            val opts = listOf("On wake", "1 min", "Live")
+                            val next = opts[(opts.indexOf(settings.freshness) + 1) % opts.size]
+                            onUpdateSettings { it.copy(freshness = next) }
+                        }
+                    )
+                    SettingsCycleRow(
+                        label = "Areas on",
+                        value = "${settings.areasOnCount} of 16",
+                        onClick = {
+                            val opts = listOf(8, 12, 16)
+                            val next = opts[(opts.indexOf(settings.areasOnCount) + 1) % opts.size]
+                            onUpdateSettings { it.copy(areasOnCount = next) }
+                        }
+                    )
+                    SettingsToggleRow(
+                        label = "Battery saver",
+                        subtitle = "caps fps, drops blur and grain",
+                        checked = settings.batterySaver,
+                        onCheckedChange = { v -> onUpdateSettings { it.copy(batterySaver = v) } },
+                        testTag = "settings_battery_saver_toggle",
+                        showDivider = false
+                    )
+                }
+
+                SettingsSectionHeader("PRESETS")
+                SettingsGroupCard {
+                    SettingsCycleRow(
+                        label = "Shuffle scope",
+                        value = settings.shuffleScope,
+                        onClick = {
+                            val opts = listOf("Whole look", "Style only", "Pieces only")
+                            val next = opts[(opts.indexOf(settings.shuffleScope) + 1) % opts.size]
+                            onUpdateSettings { it.copy(shuffleScope = next) }
+                        }
+                    )
+                    SettingsToggleRow(
+                        label = "Lock composition",
+                        checked = settings.lockComposition,
+                        onCheckedChange = { v -> onUpdateSettings { it.copy(lockComposition = v) } },
+                        testTag = "settings_lock_comp_toggle"
+                    )
+                    SettingsCycleRow(
+                        label = "Auto-rotate looks",
+                        value = settings.autoRotateLooks,
+                        onClick = {
+                            val opts = listOf("Off", "Hourly", "Daily")
+                            val next = opts[(opts.indexOf(settings.autoRotateLooks) + 1) % opts.size]
+                            onUpdateSettings { it.copy(autoRotateLooks = next) }
+                        },
+                        showDivider = false
+                    )
+                }
+
                 SettingsSectionHeader("COVER WAKE & LAUNCHER")
                 SettingsGroupCard {
                     SettingsToggleRow(
@@ -220,129 +367,6 @@ fun LumenSettingsScreen(
                             }
                         },
                         testTag = "settings_switch_home_row",
-                        showDivider = false
-                    )
-                }
-
-                SettingsSectionHeader("FACES")
-                SettingsGroupCard {
-                    SettingsCycleRow(
-                        label = "Cover default fill",
-                        value = settings.coverDefaultFill.label,
-                        onClick = {
-                            val all = StyleFillMode.entries
-                            val next = all[(all.indexOf(settings.coverDefaultFill) + 1) % all.size]
-                            onUpdateSettings { it.copy(coverDefaultFill = next) }
-                        }
-                    )
-                    SettingsCycleRow(
-                        label = "Main default fill",
-                        value = settings.mainDefaultFill.label,
-                        onClick = {
-                            val all = StyleFillMode.entries
-                            val next = all[(all.indexOf(settings.mainDefaultFill) + 1) % all.size]
-                            onUpdateSettings { it.copy(mainDefaultFill = next) }
-                        }
-                    )
-                    SettingsToggleRow(
-                        label = "Start monochrome",
-                        checked = settings.startMonochrome,
-                        onCheckedChange = { v -> onUpdateSettings { it.copy(startMonochrome = v) } },
-                        testTag = "settings_monochrome_toggle"
-                    )
-                    SettingsToggleRow(
-                        label = "Inherit to Main",
-                        checked = settings.inheritToMain,
-                        onCheckedChange = { v -> onUpdateSettings { it.copy(inheritToMain = v) } },
-                        testTag = "settings_inherit_main_toggle",
-                        showDivider = false
-                    )
-                }
-
-                SettingsSectionHeader("DATA")
-                SettingsGroupCard {
-                    SettingsCycleRow(
-                        label = "Freshness",
-                        value = settings.freshness,
-                        onClick = {
-                            val opts = listOf("On wake", "1 min", "Live")
-                            val next = opts[(opts.indexOf(settings.freshness) + 1) % opts.size]
-                            onUpdateSettings { it.copy(freshness = next) }
-                        }
-                    )
-                    SettingsCycleRow(
-                        label = "Areas on",
-                        value = "${settings.areasOnCount} of 16",
-                        onClick = {
-                            val opts = listOf(8, 12, 16)
-                            val next = opts[(opts.indexOf(settings.areasOnCount) + 1) % opts.size]
-                            onUpdateSettings { it.copy(areasOnCount = next) }
-                        }
-                    )
-                    SettingsToggleRow(
-                        label = "Battery saver",
-                        subtitle = "caps fps, drops blur and grain",
-                        checked = settings.batterySaver,
-                        onCheckedChange = { v -> onUpdateSettings { it.copy(batterySaver = v) } },
-                        testTag = "settings_battery_saver_toggle",
-                        showDivider = false
-                    )
-                }
-
-                SettingsSectionHeader("MOTION")
-                SettingsGroupCard {
-                    SettingsCycleRow(
-                        label = "Motion level",
-                        value = settings.motionLevel,
-                        onClick = {
-                            val opts = listOf("Full", "Reduced", "Off")
-                            val next = opts[(opts.indexOf(settings.motionLevel) + 1) % opts.size]
-                            onUpdateSettings { it.copy(motionLevel = next) }
-                        }
-                    )
-                    SettingsToggleRow(
-                        label = "Motion on AOD",
-                        checked = settings.motionOnAod,
-                        onCheckedChange = { v -> onUpdateSettings { it.copy(motionOnAod = v) } },
-                        testTag = "settings_motion_aod_toggle"
-                    )
-                    SettingsCycleRow(
-                        label = "Motion speed",
-                        value = "${settings.motionSpeedPercent}%",
-                        onClick = {
-                            val opts = listOf(75, 100, 125, 150)
-                            val next = opts[(opts.indexOf(settings.motionSpeedPercent) + 1) % opts.size]
-                            onUpdateSettings { it.copy(motionSpeedPercent = next) }
-                        },
-                        showDivider = false
-                    )
-                }
-
-                SettingsSectionHeader("PRESETS")
-                SettingsGroupCard {
-                    SettingsCycleRow(
-                        label = "Shuffle scope",
-                        value = settings.shuffleScope,
-                        onClick = {
-                            val opts = listOf("Whole look", "Style only", "Pieces only")
-                            val next = opts[(opts.indexOf(settings.shuffleScope) + 1) % opts.size]
-                            onUpdateSettings { it.copy(shuffleScope = next) }
-                        }
-                    )
-                    SettingsToggleRow(
-                        label = "Lock composition",
-                        checked = settings.lockComposition,
-                        onCheckedChange = { v -> onUpdateSettings { it.copy(lockComposition = v) } },
-                        testTag = "settings_lock_comp_toggle"
-                    )
-                    SettingsCycleRow(
-                        label = "Auto-rotate looks",
-                        value = settings.autoRotateLooks,
-                        onClick = {
-                            val opts = listOf("Off", "Hourly", "Daily")
-                            val next = opts[(opts.indexOf(settings.autoRotateLooks) + 1) % opts.size]
-                            onUpdateSettings { it.copy(autoRotateLooks = next) }
-                        },
                         showDivider = false
                     )
                 }
@@ -432,34 +456,73 @@ fun LumenSettingsScreen(
                     )
                 }
 
-                val activeFeedsSummary = buildList {
-                    if (liveStatus.clockLive) add("Clock")
-                    if (liveStatus.batteryLive) add("Battery")
-                    if (liveStatus.lightSensorPresent) add("Light")
-                    if (liveStatus.hingeSensorPresent) add("Hinge")
-                    if (liveStatus.stepsSensorLive) add("Steps")
-                    if (liveStatus.soundMicLive) add("Mic")
-                    if (liveStatus.weatherLive) add("Weather")
-                    if (liveStatus.calendarLive) add("Calendar")
-                }.joinToString(" · ")
-
-                Column(
-                    modifier = Modifier.padding(top = 4.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Text(
-                        text = "LIVE OS FEEDS · $activeFeedsSummary",
-                        fontFamily = JetBrainsMonoFontFamily,
-                        fontSize = 9.5.sp,
-                        color = lumen.inkSecondary
+                SettingsSectionHeader("LIVE FEEDS")
+                SettingsGroupCard {
+                    val feeds = listOf(
+                        "Clock" to liveStatus.clockLive,
+                        "Battery" to liveStatus.batteryLive,
+                        "Light" to liveStatus.lightSensorPresent,
+                        "Hinge" to liveStatus.hingeSensorPresent,
+                        "Steps" to liveStatus.stepsSensorLive,
+                        "Mic" to liveStatus.soundMicLive,
+                        "Weather" to liveStatus.weatherLive,
+                        "Calendar" to liveStatus.calendarLive
                     )
-                    Text(
-                        text = "applies live · nothing to save",
-                        fontFamily = JetBrainsMonoFontFamily,
-                        fontSize = 10.sp,
-                        color = lumen.inkMuted
-                    )
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        feeds.take(4).forEach { (name, on) ->
+                            Text(
+                                text = name,
+                                fontFamily = JetBrainsMonoFontFamily,
+                                fontSize = 9.5.sp,
+                                color = if (on) lumen.pillActiveInk else lumen.inkMuted,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(50))
+                                    .background(if (on) lumen.pillActiveBg else lumen.hairline.copy(alpha = 0.35f))
+                                    .border(0.75.dp, lumen.hairline, RoundedCornerShape(50))
+                                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                            )                        }
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(6.dp)
+                    ) {
+                        feeds.drop(4).forEach { (name, on) ->
+                            Text(
+                                text = name,
+                                fontFamily = JetBrainsMonoFontFamily,
+                                fontSize = 9.5.sp,
+                                color = if (on) lumen.pillActiveInk else lumen.inkMuted,
+                                modifier = Modifier
+                                    .clip(RoundedCornerShape(50))
+                                    .background(if (on) lumen.pillActiveBg else lumen.hairline.copy(alpha = 0.35f))
+                                    .border(0.75.dp, lumen.hairline, RoundedCornerShape(50))
+                                    .padding(horizontal = 10.dp, vertical = 5.dp)
+                            )                        }
+                    }
                 }
+                SettingsSectionHeader("ABOUT")
+                SettingsGroupCard {
+                    listOf(
+                        "DEVICE" to "GALAXY Z FLIP 7 · COVER 948x1048",
+                        "DOCUMENT" to "SCHEMA V3 · 15 BLOCK KINDS",
+                        "BUILD" to "LUMEN 0.1 · FLIPOS BASE"
+                    ).forEach { (k, v) ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 6.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Text(k, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, color = lumen.inkMuted)
+                            Text(v, fontFamily = JetBrainsMonoFontFamily, fontSize = 10.sp, color = lumen.inkSecondary)
+                        }
+                    }
+                }
+
+
             }
         }
     }
@@ -586,4 +649,14 @@ private fun SettingsToggleRow(
             HorizontalDivider(thickness = 0.5.dp, color = lumen.hairline)
         }
     }
+}
+
+private fun fillSwatchBrush(mode: StyleFillMode): Brush = when (mode) {
+    StyleFillMode.SOLID -> Brush.verticalGradient(listOf(Color(0xFF16181D), Color(0xFF101216)))
+    StyleFillMode.GRADIENT -> Brush.verticalGradient(listOf(Color(0xFF0E0E10), Color(0xFF2FA98C), Color(0xFFE4E2DC)))
+    StyleFillMode.MESH -> Brush.linearGradient(listOf(Color(0xFF3FD3E6), Color(0xFFC9A2E8), Color(0xFF3B76F6)))
+    StyleFillMode.NOISE -> Brush.verticalGradient(listOf(Color(0xFF0E0E10), Color(0xFF1C1F26)))
+    StyleFillMode.THERMAL -> Brush.verticalGradient(listOf(Color(0xFF0B2777), Color(0xFF2C4898), Color(0xFF3854A4), Color(0xFF40BA9D)))
+    StyleFillMode.DITHER -> Brush.horizontalGradient(listOf(Color(0xFF3FD3E6), Color(0xFF0E0E10), Color(0xFFC9A2E8)))
+    StyleFillMode.IMAGE -> Brush.linearGradient(listOf(Color(0xFF22252B), Color(0xFF101216)))
 }

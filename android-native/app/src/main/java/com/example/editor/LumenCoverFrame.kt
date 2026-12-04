@@ -1080,6 +1080,7 @@ private fun CoverGlassIconDock(
                                 .clip(CircleShape)
                                 .background(Color(0x36FFFFFF))
                                 .border(0.6.dp, Color(0x52FFFFFF), CircleShape)
+                                .testTag("cover_dock_${label.lowercase()}")
                                 .springClickable { onIconClick(label) },
                             contentAlignment = Alignment.Center
                         ) {
