@@ -65,8 +65,6 @@ import com.example.effects.MagneticButton
 import com.example.effects.RollingDigits
 import com.example.effects.SloshSlider
 import com.example.effects.springClickable
-import com.example.faces.EditorPosture
-import com.example.faces.EditorPrimaryTab
 import com.example.icons.FlipGlyph
 import com.example.icons.GlyphIcon
 import com.example.system.DisplayLayoutSpec
@@ -275,11 +273,6 @@ fun FlipOsApp(
                             activePresetName = activePresetName,
                             feeds = viewModel.feeds,
                             displaySpec = displaySpec,
-                            onBackToHome = { viewModel.navigateTo(AppDestination.HOME) },
-                            onOpenEditor = {
-                                viewModel.openEditor(EditorPosture.COVER, EditorPrimaryTab.STYLE)
-                            },
-                            onOpenSettings = { viewModel.navigateTo(AppDestination.SETTINGS) },
                             onOpenAppsDrawer = { viewModel.openAppsDrawer(true) },
                             onNoteClick = { viewModel.setShowNotesDialog(true) },
                             onQuickAction = viewModel::handleCoverQuickAction

@@ -1,48 +1,29 @@
 package com.example.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.example.editor.LumenCoverPreviewFrame
-import com.example.effects.springClickable
-import com.example.faces.CoverComposition
 import com.example.faces.LumenSettings
 import com.example.faces.SurfaceConfig
 import com.example.feeds.FeedContainer
-import com.example.icons.FlipGlyph
-import com.example.icons.GlyphIcon
 import com.example.system.DisplayLayoutSpec
 import com.example.theme.FlipTheme
-import com.example.theme.SpaceGroteskFontFamily
+
+/** The cover surface the swipe-up gesture is attached to; the Robolectric suite drives this tag. */
+const val COVER_SWIPE_SURFACE_TAG = "cover_swipe_surface"
 
 /**
  * Full-screen Cover OS surface optimized for the Galaxy Z Flip 7 Cover Display (948x1048).
- * Replaces captured/mockup preview framing with direct full-bleed live display rendering,
- * swipe-up Apps Drawer, and reachable frosted-glass navigation controls (Home, Apps, Edit, Set).
+ * Replaces captured/mockup preview framing with direct full-bleed live display rendering.
+ *
+ * The face's own controls carry the exits from here: the dock's Tips circle opens the editor, its
+ * Set circle opens settings, and a swipe up anywhere on the surface opens the Apps Drawer.
  */
 @Composable
 fun CoverScreen(
@@ -51,9 +32,6 @@ fun CoverScreen(
     activePresetName: String?,
     feeds: FeedContainer,
     displaySpec: DisplayLayoutSpec? = null,
-    onBackToHome: () -> Unit,
-    onOpenEditor: () -> Unit,
-    onOpenSettings: () -> Unit,
     onOpenAppsDrawer: () -> Unit,
     onNoteClick: () -> Unit,
     onQuickAction: (String) -> Unit,
@@ -65,6 +43,7 @@ fun CoverScreen(
         modifier = modifier
             .fillMaxSize()
             .background(lumen.canvas)
+            .testTag(COVER_SWIPE_SURFACE_TAG)
             .pointerInput(onOpenAppsDrawer) {
                 var dragAccum = 0f
                 detectVerticalDragGestures(
@@ -92,40 +71,6 @@ fun CoverScreen(
             onNoteClick = onNoteClick,
             onQuickActionClick = onQuickAction,
             modifier = Modifier.fillMaxSize()
-        )
-
-        // Always-reachable frosted OS controls so the user can smoothly jump to Main 21:9 Home, Apps, Editor, or Settings
-    }
-}
-
-@Composable
-private fun CoverLiveNavChip(
-    label: String,
-    glyph: FlipGlyph,
-    testTag: String,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Row(
-        modifier = modifier
-            .height(48.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(Color(0x6E101216))
-            .border(0.7.dp, Color.White.copy(alpha = 0.28f), RoundedCornerShape(14.dp))
-            .testTag(testTag)
-            .springClickable(onClick = onClick)
-            .padding(horizontal = 6.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        GlyphIcon(glyph = glyph, size = 11.dp, color = Color.White)
-        Text(
-            text = label,
-            fontFamily = SpaceGroteskFontFamily,
-            fontWeight = FontWeight.Medium,
-            fontSize = 10.sp,
-            color = Color.White,
-            modifier = Modifier.padding(start = 4.dp)
         )
     }
 }

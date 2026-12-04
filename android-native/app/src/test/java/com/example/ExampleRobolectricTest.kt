@@ -12,6 +12,8 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeUp
 import androidx.test.core.app.ApplicationProvider
 import androidx.window.layout.FoldingFeature
 import androidx.window.layout.WindowLayoutInfo
@@ -97,13 +99,13 @@ class ExampleRobolectricTest {
 
   @Test
   @Config(qualifiers = "w360dp-h390dp")
-  fun `cover display auto opens full bleed Cover Play and allows escaping to Home Edit Settings`() {
+  fun `cover display auto opens full bleed Cover Play and allows escaping to Home Apps Edit Settings`() {
     composeRule.mainClock.autoAdvance = false
     step(400L)
 
     // Cover Play reaches the rest of the OS without trapping the user: the dock's
-    // Tips and Set circles open the editor and settings. (The Apps Drawer hangs off
-    // the swipe-up gesture, which never settles the frozen clock in Robolectric.)
+    // Tips and Set circles open the editor and settings, and the swipe-up surface
+    // opens the Apps Drawer.
     composeRule.onNodeWithTag("cover_dock_tips").assertIsDisplayed()
     composeRule.onNodeWithTag("cover_dock_set").assertIsDisplayed().performClick()
     step(480L)
@@ -119,6 +121,11 @@ class ExampleRobolectricTest {
     composeRule.onNodeWithTag("cover_dock_tips").assertIsDisplayed().performClick()
     step(480L)
     composeRule.onNodeWithTag("editor_play_btn").assertIsDisplayed().performClick()
+    step(480L)
+
+    composeRule.onNodeWithTag("cover_swipe_surface").performTouchInput { swipeUp() }
+    step(480L)
+    composeRule.onNodeWithTag("apps_drawer_close_btn").assertIsDisplayed().performClick()
     step(480L)
     composeRule.onNodeWithTag("cover_dock_tips").assertIsDisplayed()
   }
