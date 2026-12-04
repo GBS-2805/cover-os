@@ -93,6 +93,10 @@ const FAST_GATES = [
   { name: 'import-fixture', cmd: ['bun', 'run', 'verify:import'], timeoutMs: 60_000 },
   { name: 'platform-contract', cmd: ['bun', 'run', 'verify:platform'], timeoutMs: 60_000 },
   { name: 'native-jvm-tests', cmd: ['bun', 'run', 'verify:jvm'], timeoutMs: 150_000 },
+  /* android-native is a separate Gradle project on JDK 21 / SDK 36.1, so it
+     gets its own unit: a Kotlin or Compose break must fail here, not be found
+     by whoever next opens that tree. */
+  { name: 'native-android-build', cmd: ['bun', 'run', 'verify:android-native'], timeoutMs: 300_000 },
   { name: 'docs-metadata', cmd: ['node', 'scripts/verify-docs-metadata.mjs', '--release', releaseJson], timeoutMs: 60_000 },
   { name: 'site-budget', cmd: ['bun', 'run', 'verify:site-budget'], timeoutMs: 30_000 },
   { name: 'handoff-links', cmd: ['bun', 'run', 'verify:handoff-links'], timeoutMs: 15_000 },
@@ -218,6 +222,9 @@ const COPY_EXCLUDES = [
   'site',
   'android/app/build',
   'android/.gradle',
+  'android-native/app/build',
+  'android-native/.gradle',
+  'android-native/build',
   '.gradle',
 ]
 

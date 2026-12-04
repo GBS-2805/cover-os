@@ -23,6 +23,7 @@
     "verify:gates:faults": "bun run scripts/verify-all.mjs --tier=faults",
     "verify:gates:release": "bun run scripts/verify-all.mjs --tier=release",
     "verify:jvm": "bun run scripts/verify-jvm.mjs",
+    "verify:android-native": "bun run scripts/verify-android-native.mjs",
     "verify:faults": "bash scripts/verify-release-gates.sh",
     "verify:import": "bun run scripts/verify-sl-import.mjs",
     "verify:capabilities": "bun run scripts/verify-capabilities.mjs",

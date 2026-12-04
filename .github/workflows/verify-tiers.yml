@@ -102,6 +102,66 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
 
+  # android-native is a second Gradle project on a newer toolchain than android/
+  # (JDK 21 and SDK 36.1 versus JDK 17 and SDK 34), so it gets its own runner
+  # instead of sharing the tier job's JAVA_HOME. It runs the same gate unit the
+  # fast tier runs locally, so a Kotlin or Compose break fails here rather than
+  # waiting for someone to open that tree.
+  android-native:
+    name: android-native (JDK 21, SDK 36.1)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android command-line tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK 36.1
+        run: |
+          set -euo pipefail
+          sdkmanager "platform-tools" "platforms;android-36.1" "build-tools;36.0.0"
+          sdkmanager --list_installed | grep -F "build-tools;36.0.0"
+          test -f "$ANDROID_HOME/platforms/android-36.1/android.jar"
+
+      - name: Cache Gradle
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-native-${{ runner.os }}-${{ hashFiles('android-native/gradle/wrapper/gradle-wrapper.properties', 'android-native/build.gradle.kts', 'android-native/app/build.gradle.kts', 'android-native/gradle/libs.versions.toml') }}
+          restore-keys: |
+            gradle-native-${{ runner.os }}-
+
+      # Builds the debug APK and runs the Robolectric suite; the gate fails on a
+      # Gradle error, an empty APK, a shrunken suite or a lost cover/main test.
+      - name: Run the android-native gate
+        run: bun run verify:android-native
+
+      - name: Upload the native test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-native-tests
+          path: |
+            android-native/app/build/test-results/testDebugUnitTest/*.xml
+            android-native/app/build/reports/tests/testDebugUnitTest
+          if-no-files-found: ignore
+          retention-days: 7
+
   # Screenshot drift is visual, so it gets its own runner: no JDK, Android SDK
   # or signing key is needed, only the pinned Chromium runtime the harness uses.
   baselines:

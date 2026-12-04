@@ -375,6 +375,7 @@ bun run typecheck
 bun run verify:suggestions:static  # fast-tier source/ranker guard; no build required
 bun run verify:suggestions         # browser migration, first-paint, reload and shared-storage proof
 (cd android && ./gradlew :app:testDebugUnitTest --no-daemon)  # 27 native JVM tests: widget host, surface resolution, fold rule, docs contract, WebView boundary
+bun run verify:android-native       # android-native debug APK + Robolectric suite; needs JDK 21 and SDK 36.1
 bun run build:native
 bash scripts/build-apk.sh
 $ANDROID_HOME/build-tools/34.0.0/apksigner verify --verbose artifacts/LumenOS-1.12.0.apk

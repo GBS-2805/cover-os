@@ -1,26 +1,28 @@
-# Task: 2026-12-04-android-native-import
+# Task: 2026-12-04-android-native-gate
 
-Request: "Bring the native Lumen sources into the repo as android-native, and the os has auto screen adjustment."
+Request: "Nothing in CI builds android-native yet, so it will rot. Add it to the verification pipeline the same way the JVM tests run, with JDK 21 and SDK 36.1, so a broken native build fails instead of going unnoticed."
 
-Restated: add the native Jetpack Compose Lumen project (the AI Studio export `flipos-dec-4-2026-9-34-08-am.zip`, 51 Kotlin files / 18,210 lines) to this repository under `android-native/`, with its Gradle build intact and its automatic cover-vs-main screen switching untouched, so the repo carries both the web OS and the native one.
+Restated: give `android-native` a gate script of the same shape as `scripts/verify-jvm.mjs` (build + test, minimum counts enforced), register it as a unit of the fast tier so `bun run verify:gates` covers it locally, and run it in GitHub Actions on the toolchain that tree needs — JDK 21 and Android SDK 36.1 — so a break fails the pipeline rather than sitting in the tree.
 
-Assumption (one line): "the os has auto screen adjustment" is a property of the native project I must preserve, not a new feature to build — the export already resolves cover (948 × 1048) vs main (21:9) from `smallestScreenWidthDp`, display id and fold posture.
+Assumption (one line): the tier workflow only runs the release and faults tiers, so the gate also needs its own CI job; the existing JDK 17 / SDK 34 job is left alone because `android/` (AGP 8.5.2) builds on that toolchain.
 
 ## Requirements
 
 | # | Requirement (the user's words) | Delivery | Evidence |
 | --- | --- | --- | --- |
-| 1 | "Bring the native Lumen sources into the repo as android-native" | this task | `android-native/` carries `app/src/**` (51 `.kt`, 18,210 lines), `Gradle` files, wrapper and resources; AI Studio artefacts (`public/assets/aistudio`, `.aistudio/`, build output, keystores) excluded; `cd android-native && ./gradlew :app:assembleDebug` exits 0 with an APK at `app/build/outputs/apk/debug/` |
-| 2 | "the os has auto screen adjustment" | this task | `system/DisplayScreenConfiguration.kt` + `system/FoldStateMonitor.kt` imported unchanged; `android-native` Robolectric suite passes 12/12 including `Z Flip 7 cover resolution 1048x948 renders full-screen CoverScreen instead of capture frame` and `DisplayScreenConfiguration class inspects smallestScreenWidthDp for Cover vs Main profiles` |
+| 1 | "Add it to the verification pipeline the same way the JVM tests run" | this task | `scripts/verify-android-native.mjs` builds + tests `android-native` and enforces minimum counts, registered as the `native-android-build` unit of the fast tier; `bun run verify:gates` reports 28/28 units |
+| 2 | "with JDK 21 and SDK 36.1" | this task | the gate resolves a JDK 21 (refuses 17 with a named error), checks `platforms/android-36.1` and `build-tools/36.0.0`, and the new `android-native` CI job installs exactly those; gate log names `Java 21` and `android-36.1` |
+| 3 | "so a broken native build fails instead of going unnoticed" | this task | `bun run verify:android-native` with a syntax error appended to `android-native/app/src/main/java/com/example/MainActivity.kt` → exit 1 with `:app:compileDebugKotlin FAILED` and "build or tests failed (exit 1)"; restored → exit 0, `OK: … passed 12 tests` |
 
 ## Steps
 
-1. Copy the project into `android-native/`, dropping the 19 MB AI Studio image dump, the `.aistudio/` brain logs, `app/build`, `.gradle`, and the throwaway debug keystore; restore the executable bit on `gradlew`.
-2. Add `android-native/README.md`: what this tree is, that it is the native Compose implementation next to the WebView `android/` wrapper, how to build and test it, and where the automatic screen switching lives.
-3. Extend `.gitignore` with this tree's build caches, keystores and local SDK paths.
-4. Verify: `./gradlew :app:assembleDebug` and `:app:testDebugUnitTest` from `android-native/`, plus `bun run verify:plan` and the full `bun run verify:gates` for the web OS.
+1. Write `scripts/verify-android-native.mjs` (JDK 21 + SDK 36.1 checks, debug keystore generation, `assembleDebug` + `testDebugUnitTest`, APK size and test-count assertions including the two cover/main switching tests) and the `verify:android-native` script.
+2. Register the unit in `scripts/verify-all.mjs`, and exclude the tree's build caches from fault-tier shard copies.
+3. Add the `android-native` job to `.github/workflows/verify-tiers.yml` with JDK 21, SDK 36.1 and the Gradle cache.
+4. Update the counts that name the unit total (`AGENTS.md`, `CONSTRAINTS.md`) and the README verify list.
+5. Verify: `bun run verify:android-native`, the injected-fault run, `bun run verify:plan`, and the full `bun run verify:gates`.
 
 ## Notes
 
-- The zip is an AI Studio export: its `gradlew` arrives without the executable bit, it ships no keystore, and its Robolectric suite needs Java 21 (`@Config(sdk = [36])`), so those are documented in the README rather than silently patched.
-- Nothing in `src/`, `android/` (the WebView wrapper) or the web build changes; this is an addition of a second, independent implementation.
+- The gate generates `android-native/debug.keystore` when it is missing; the export signs its debug build from that file and it is gitignored, so CI has to mint it exactly as the README instructs.
+- JDK 21 is not taken from `JAVA_HOME` blindly: the gate checks the major version, because a Gradle run under 17 fails with Robolectric's "requires Java 21" wall instead of a useful message.

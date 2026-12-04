@@ -43,7 +43,7 @@ Every row names the command that produces the verdict. A row with a number and n
 |---|---|---|---|
 | Types | zero errors | `bun run typecheck` | every edit |
 | Cover contract | zero failures | `bun run verify:cover` | every cover edit |
-| Repo gates | 27/27 units pass, including the browser harness (zero failures, zero console errors) | `bun run verify:gates` | task end |
+| Repo gates | 28/28 units pass, including the browser harness (zero failures, zero console errors) | `bun run verify:gates` | task end |
 | OS surface counts | 44 checks: capabilities with a renderer, screens, one icon grid, four Home type sizes, contrast per edition, zero placeholder strings | `bun run verify:os` | every OS-surface edit |
 | Live plan | the scope table names every requirement, and each row is `this task`, `failed` or `later` with the user's quoted approval | `bun run verify:plan` | task start |
 | Docs metadata | README and handoff match the release record | `node scripts/verify-docs-metadata.mjs --release "artifacts/LumenOS-$(node -p "require('./version.json').versionName").release.json"` | task end |
