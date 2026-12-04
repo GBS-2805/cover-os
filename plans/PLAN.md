@@ -1,19 +1,26 @@
-# Task: 2026-12-03-cover-sheet-measurements
+# Task: 2026-12-04-android-native-import
 
-Request: "The camera circles were traced by eye — confirm them against the second sheet, or take exact numbers from me, and fix the constants and gate if they're off. Also decide the dock: the sheet says y 820 but the code draws 826." — then: "I dont have the camera numbers so just put it over your image and match it"
+Request: "Bring the native Lumen sources into the repo as android-native, and the os has auto screen adjustment."
 
-Restated: stop eyeballing the sheet. Measure the sheet's own 948 × 1048 render and its `cover_grid.json` source, land the measured lens circles and dock box in `geometry.ts`, and pin them in the gate.
+Restated: add the native Jetpack Compose Lumen project (the AI Studio export `flipos-dec-4-2026-9-34-08-am.zip`, 51 Kotlin files / 18,210 lines) to this repository under `android-native/`, with its Gradle build intact and its automatic cover-vs-main screen switching untouched, so the repo carries both the web OS and the native one.
+
+Assumption (one line): "the os has auto screen adjustment" is a property of the native project I must preserve, not a new feature to build — the export already resolves cover (948 × 1048) vs main (21:9) from `smallestScreenWidthDp`, display id and fold posture.
 
 ## Requirements
 
 | # | Requirement (the user's words) | Delivery | Evidence |
 | --- | --- | --- | --- |
-| 1 | "confirm them against the second sheet … and fix the constants and gate if they're off" | this task | measured from `cover_grid_1x.png` (Drive file `1LsgeXfwcKg4k6xRlToXK36CVAEN4mQLJ`, 948 × 1048): ring edges x 582–698 / 742–858, y 860–976 → centres `(640, 918)` / `(800, 918)`, outer radius 58.5; `bun run verify:cover` pins them |
-| 2 | "decide the dock: the sheet says y 820 but the code draws 826" | this task | the sheet's own data says **826**: `cover_grid.json` dock `y 826` and the rendered panel measures 36–482 / 826–1008. My 820 came from misreading the label, so the dock is back at 826 with its 40 px band |
-| 3 | "just put it over your image and match it" | this task | `artifacts/cover-overlay.png` — the sheet PNG blended 50/50 over the rendered face at 948 × 1048, viewed: grid lines, dock panel and both rings land on the rendered ones |
+| 1 | "Bring the native Lumen sources into the repo as android-native" | this task | `android-native/` carries `app/src/**` (51 `.kt`, 18,210 lines), `Gradle` files, wrapper and resources; AI Studio artefacts (`public/assets/aistudio`, `.aistudio/`, build output, keystores) excluded; `cd android-native && ./gradlew :app:assembleDebug` exits 0 with an APK at `app/build/outputs/apk/debug/` |
+| 2 | "the os has auto screen adjustment" | this task | `system/DisplayScreenConfiguration.kt` + `system/FoldStateMonitor.kt` imported unchanged; `android-native` Robolectric suite passes 12/12 including `Z Flip 7 cover resolution 1048x948 renders full-screen CoverScreen instead of capture frame` and `DisplayScreenConfiguration class inspects smallestScreenWidthDp for Cover vs Main profiles` |
+
+## Steps
+
+1. Copy the project into `android-native/`, dropping the 19 MB AI Studio image dump, the `.aistudio/` brain logs, `app/build`, `.gradle`, and the throwaway debug keystore; restore the executable bit on `gradlew`.
+2. Add `android-native/README.md`: what this tree is, that it is the native Compose implementation next to the WebView `android/` wrapper, how to build and test it, and where the automatic screen switching lives.
+3. Extend `.gitignore` with this tree's build caches, keystores and local SDK paths.
+4. Verify: `./gradlew :app:assembleDebug` and `:app:testDebugUnitTest` from `android-native/`, plus `bun run verify:plan` and the full `bun run verify:gates` for the web OS.
 
 ## Notes
 
-- The sheet prints the keep-out box and the grid; the circles were only ever in the render, which is why the trace drifted 20 px. Measuring the PNG is the confirmation the user asked for.
-- A radius of 58.5 is the sheet's measured outer edge (117 px across), not a rounded design token; the gate pins the half-pixel so a future edit cannot quietly round it.
-- The sheet's printed dock label says `y820`, but its own drawing measures 36–482 / 826–1008 and `cover_grid.json` says 826. The label is the outlier, so the code keeps 826.
+- The zip is an AI Studio export: its `gradlew` arrives without the executable bit, it ships no keystore, and its Robolectric suite needs Java 21 (`@Config(sdk = [36])`), so those are documented in the README rather than silently patched.
+- Nothing in `src/`, `android/` (the WebView wrapper) or the web build changes; this is an addition of a second, independent implementation.

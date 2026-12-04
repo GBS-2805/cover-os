@@ -362,6 +362,10 @@ src/os/
   apps/demo.tsx                   Demo-only sample apps (lazy chunk)
   screens/, components/, apps/    Cover UI
 scripts/build-apk.sh              aapt2/javac/d8/apksigner build without Gradle
+android-native/
+  README.md                       Native Jetpack Compose implementation (AI Studio import), build, tests, auto screen switching
+  app/src/main/java/com/example/  Compose screens, editor, blocks, faces, effects, fold/display system
+  app/build.gradle.kts            Gradle build (AGP 9.1.1, compileSdk 36.1, package com.aistudio.flipos.xkqmzp)
 ```
 
 ## Verify
